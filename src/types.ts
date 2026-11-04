@@ -9,15 +9,9 @@ export const OPTIONAL_CATEGORIES: readonly OptionalCategory[] = ['functional', '
 /** Languages shipped with the package. Any other language can be added through `translations`. */
 export type BuiltInLanguage = 'sl' | 'en' | 'de' | 'it' | 'hr';
 
-export type ServiceKey =
-  | 'ga4'
-  | 'gtm'
-  | 'googleAds'
-  | 'metaPixel'
-  | 'hotjar'
-  | 'clarity'
-  | 'youtube'
-  | 'googleMaps';
+import type { TrackerId } from './trackers';
+
+export type ServiceKey = TrackerId;
 
 /** What the visitor did, as recorded in the consent log. */
 export type ConsentAction = 'accept_all' | 'reject_all' | 'custom';
@@ -43,8 +37,18 @@ export interface DVConsentConfig {
   languages?: string[];
   /** Where to detect the language from. Default: 'document' (the <html lang> attribute). */
   autoDetectLanguage?: 'document' | 'browser';
-  /** Service presets in use. Categories shown in the banner are derived from them. */
+  /**
+   * Services in use. Optional: with `autoBlock` (default) Kockica detects known trackers on the page itself.
+   * List services here only for trackers it cannot see before the banner opens (e.g. loaded much later).
+   */
   services?: ServiceKey[];
+  /** Detect and block known trackers automatically until consent. Default: true. */
+  autoBlock?: boolean;
+  /**
+   * Google tags (GA4, Google Ads): 'advanced' (default) loads them and lets Consent Mode v2 keep them cookieless
+   * until consent; 'basic' blocks them until consent like any other tracker.
+   */
+  googleMode?: 'advanced' | 'basic';
   /** Extra optional categories to show even without a preset (e.g. your own scripts). */
   categories?: OptionalCategory[];
   /** Send Google Consent Mode v2 signals (default + update). Default: true. */

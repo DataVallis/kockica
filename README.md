@@ -1,23 +1,84 @@
 # Kockica — cookie consent by Data Vallis
 
-`@datavallis/consent` · Cookie consent for EU sites by [Data Vallis](https://datavallis.com): a GDPR / ePrivacy / ZEKom-2 ready banner,
-Google Consent Mode v2, presets for common services, consent-gated iframes and an optional consent log.
+`@datavallis/consent` · Drop-in cookie consent for EU sites by [Data Vallis](https://datavallis.com). Add one script tag:
+Kockica finds the trackers on the page, blocks them until the visitor agrees, builds the banner's categories and the
+cookie table for your policy page by itself. GDPR / ePrivacy / ZEKom-2 ready, Google Consent Mode v2 built in.
 Built on the MIT-licensed [vanilla-cookieconsent](https://github.com/orestbida/cookieconsent) (see `NOTICE`).
 
 > Default texts are drafts and must be reviewed by a data-protection lawyer before commercial use.
 > This package helps you comply; it is not legal advice.
 
-## What it does out of the box
+## Quick start
 
-- **Opt-in.** Nothing optional runs before consent. No pre-ticked boxes.
-- **Accept all / Reject all / Settings** on the first layer, Accept and Reject with identical styling (EDPB Cookie Banner Taskforce).
-- **Controller and purposes** named on the first layer (ZEKom-2, art. 225/1).
-- **Google Consent Mode v2:** all signals `denied` by default, updated on every choice (`ad_storage`, `ad_user_data`, `ad_personalization`, `analytics_storage`, …).
-- **Withdrawal** as easy as consent: a small, single-colour button (Data Vallis cubes) or your own footer link reopens the settings; rejecting clears the services' cookies.
-- **Consent log:** one record per choice sent to your endpoint, with no IP or other personal data from the browser.
-- **Languages:** sl, en, de, it, hr built in; add any other language with `translations`.
+First thing in `<head>`, before any other tag:
 
-## Install — npm (React, Next.js, any bundler)
+```html
+<script
+  src="https://cdn.jsdelivr.net/npm/@datavallis/consent@0.2/dist/kockica.min.js"
+  data-site-id="my-site"
+  data-controller="Example Ltd., Ljubljana"
+  data-policy-url="/cookie-policy"
+  data-languages="en,de"
+></script>
+```
+
+That is all. Leave your Google Analytics, Meta Pixel, YouTube embeds etc. exactly as they are.
+On your cookie policy page, add the table:
+
+```html
+<div data-kockica-cookie-table></div>
+```
+
+## What it does by itself
+
+- **Finds known trackers** — Google Analytics, Google Ads, Google Tag Manager, Meta Pixel, Hotjar, Microsoft Clarity,
+  LinkedIn Insight, TikTok Pixel, YouTube, Vimeo, Google Maps — in the page's HTML and in tags added later from
+  JavaScript (GTM, pixel snippets).
+- **Blocks them until consent.** Scripts do not run, embeds do not load, no cookies are set. After consent they start;
+  on the next page they start immediately.
+- **Google tags** stay loaded and are kept cookieless by **Consent Mode v2** until consent (`googleMode: 'advanced'`, Google's
+  recommended setup). Set `googleMode: 'basic'` to block them like everything else.
+- **Builds the banner from what it found:** only the categories the site really uses (functional, analytics, advertising).
+- **Cookie tables:** the shortcode above renders one table per category (cookie, provider, purpose, duration), and the
+  same tables appear in the banner's settings. Purposes and durations are localised.
+- **Compliant defaults:** opt-in, no pre-ticked boxes, *Accept all* / *Reject all* / *Settings* on the first layer with
+  identical styling (EDPB Cookie Banner Taskforce), controller and purposes named on the first layer (ZEKom-2, art. 225/1).
+- **Withdrawal** as easy as consent: a small single-colour button (Data Vallis cubes) or your own footer link.
+- **Consent log** (optional): one record per choice sent to your endpoint, with no IP or other personal data from the browser.
+- **Languages:** en, sl, de, it, hr built in; add any other language with `translations`.
+
+### Limits of automatic blocking
+
+A browser starts loading an `<iframe src>` that is written in the HTML the moment it reads it, before any script can
+react, and its preload scanner may fetch a `<script src>` early. Kockica aborts the iframe at once and never lets a
+blocked script run, so no content loads, nothing renders and no cookie is set — but that very first request may already
+have reached the provider. For zero requests before consent, tag such elements yourself (next section). Trackers that
+Kockica does not know are not blocked automatically; tag them the same way.
+
+The cookie table shows what Kockica knows about the page it runs on. Tags that appear on only some pages are listed once
+a visitor has them in the browser, or when you add them to `services`.
+
+## Tagging elements yourself (optional)
+
+```html
+<script type="text/plain" data-category="analytics" src="https://example.com/stats.js"></script>
+<iframe data-kockica-category="marketing" data-src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Video"></iframe>
+```
+
+Without consent a gated iframe shows a placeholder with an "Allow and show" button.
+
+## Changing consent later
+
+A small single-colour button with the Data Vallis cubes sits in the bottom-left corner (`revisitPosition: 'right'` moves it).
+Prefer a link? Set `revisitButton: false` (CDN: `data-revisit-button="false"`) and add, typically in the footer:
+
+```html
+<a href="#" data-kockica-preferences>Cookie settings</a>
+```
+
+The law needs withdrawal to be always available and as easy as consent; a footer link on every page meets that.
+
+## npm (React, Next.js, any bundler)
 
 ```bash
 npm i @datavallis/consent
@@ -29,16 +90,14 @@ import '@datavallis/consent/style.css';
 
 initConsent({
   siteId: 'my-site',
-  controller: { name: 'Primer d.o.o., Ljubljana' },
-  policyUrl: '/politika-piskotkov',
-  languages: ['sl', 'en', 'de'],
-  services: ['ga4', 'metaPixel', 'youtube'],
-  logEndpoint: 'https://consent-log.example.com/v1/records',
+  controller: { name: 'Example Ltd., Ljubljana' },
+  policyUrl: '/cookie-policy',
+  languages: ['en', 'de'],
 });
 ```
 
-Call it once, client-side, as early as possible. With server rendering, also put the Consent Mode defaults
-into `<head>` **before** Google Tag Manager so they are set even before the bundle loads:
+Call it once, client-side, as early as possible. With server rendering, put the Consent Mode defaults into `<head>`
+before Google Tag Manager:
 
 ```tsx
 // app/layout.tsx (Next.js App Router)
@@ -50,71 +109,21 @@ import { consentModeDefaultsSnippet } from '@datavallis/consent';
 </head>
 ```
 
-## Install — one script tag (WordPress, Wix, static sites)
-
-First in `<head>`, before GTM and any blocked script:
-
-```html
-<script
-  src="https://cdn.jsdelivr.net/npm/@datavallis/consent@0.1/dist/kockica.min.js"
-  data-site-id="my-site"
-  data-controller="Primer d.o.o."
-  data-policy-url="/politika-piskotkov"
-  data-languages="sl,en"
-  data-services="ga4,googleMaps"
-  data-log-endpoint="https://consent-log.example.com/v1/records"
-></script>
-```
-
-The stylesheet `style.css` next to the script is loaded automatically. `window.Kockica.getApi()` returns the API.
-
-## Changing consent later
-
-By default a small single-colour button with the Data Vallis cubes sits in the bottom-left corner (`revisitPosition: 'right'`
-moves it). If a site does not want it, set `revisitButton: false` (CDN: `data-revisit-button="false"`) and add a link anywhere,
-typically in the footer — any element with `data-kockica-preferences` opens the settings:
-
-```html
-<a href="#" data-kockica-preferences>Nastavitve piškotkov</a>
-```
-
-The law needs withdrawal to be always available and as easy as consent; a footer link on every page meets that.
-
-## Blocking scripts until consent
-
-Change the script's `type` to `text/plain` and add the category (and optionally the service):
-
-```html
-<script type="text/plain" data-category="analytics" data-service="ga4"
-        src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script>
-<script type="text/plain" data-category="marketing" data-service="metaPixel">
-  /* Meta Pixel snippet */
-</script>
-```
-
-Google tags can also stay unblocked and be governed by Consent Mode v2 instead; that is Google's recommended setup.
-
-## Consent-gated iframes (YouTube, Google Maps)
-
-Use `data-src`, **never** `src`, so nothing loads before consent:
-
-```html
-<iframe data-kockica-category="marketing" data-src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Video"></iframe>
-```
-
-Without consent a placeholder with an "Allow and show" button is displayed instead.
+In a single-page app, tags your code adds after start-up are caught as well.
 
 ## Options
 
 | Option | Default | |
 | --- | --- | --- |
 | `siteId` | — (required) | Sent with every log record |
-| `controller.name` | — (required) | Shown in the banner |
+| `controller.name` | — (required) | Shown in the banner and the cookie table |
 | `policyUrl` | — (required) | Linked from the banner |
 | `languages` | `['sl', 'en']` | First = fallback |
 | `autoDetectLanguage` | `'document'` | Or `'browser'` |
-| `services` | `[]` | `ga4`, `gtm`, `googleAds`, `metaPixel`, `hotjar`, `clarity`, `youtube`, `googleMaps` |
-| `categories` | derived | Extra of `functional`, `analytics`, `marketing` |
+| `autoBlock` | `true` | Detect and block known trackers |
+| `googleMode` | `'advanced'` | `'basic'` blocks Google tags until consent |
+| `services` | detected | Add trackers Kockica cannot see on load: `ga4`, `gtm`, `googleAds`, `metaPixel`, `hotjar`, `clarity`, `linkedinInsight`, `tiktokPixel`, `youtube`, `vimeo`, `googleMaps` |
+| `categories` | detected | Extra of `functional`, `analytics`, `marketing` |
 | `consentMode` | `true` | Google Consent Mode v2 |
 | `logEndpoint` | none | HTTPS URL; logging is off without it |
 | `revision` | `0` | Bump to ask everyone again |
@@ -123,11 +132,12 @@ Without consent a placeholder with an "Allow and show" button is displayed inste
 | `layout` / `position` | `'box'` / `'bottom left'` | `'bar'` / `'bottom'` |
 | `revisitButton` | `true` | Small floating settings button |
 | `revisitPosition` | `'left'` | `'right'` |
-| `branding` | `true` | "Omogoča Kockica · Data Vallis" credit in the banner footer (nofollow) |
+| `branding` | `true` | "Powered by Kockica · Data Vallis" credit in the banner footer (nofollow) |
 | `respectGpc` | `false` | Honour Global Privacy Control |
 | `translations` | — | Per-language overrides, merged over built-in texts |
 | `onChange` | — | `(state) => void` after every choice |
 
+Script tag: the same options as `data-*` attributes (`data-google-mode="basic"`, `data-auto-block="false"`, `data-services="ga4,vimeo"` …).
 Languages without a built-in pack (e.g. `fr`) fall back to English for any text you do not override.
 
 ## Consent log contract
@@ -142,10 +152,10 @@ Languages without a built-in pack (e.g. `fr`) fall back to English for any text 
   "action": "accept_all | reject_all | custom",
   "accepted": ["necessary", "analytics"],
   "rejected": ["marketing"],
-  "language": "sl",
-  "page": "https://example.com/kontakt",
+  "language": "en",
+  "page": "https://example.com/contact",
   "timestamp": "2026-11-04T09:00:00.000Z",
-  "sdkVersion": "0.1.1"
+  "sdkVersion": "0.2.0"
 }
 ```
 
@@ -157,12 +167,10 @@ The server adds the truncated IP and country. The receiving service is a separat
 npm ci
 npm run check            # lint + typecheck + unit tests + build
 npx playwright install chromium && npm run test:e2e
-npm run demo             # http://localhost:4321/demo/
+npm run demo             # http://localhost:4321/demo/  ·  auto-detection: /demo/auto.html
 ```
 
-Publishing: `docs/runbooks/publish-npm.md`.
-
-Project rules: `docs/DEVELOPMENT-RULES.md`. Current state: `docs/HANDOFF.md`.
+Publishing: `docs/runbooks/publish-npm.md`. Project rules: `docs/DEVELOPMENT-RULES.md`. Current state: `docs/HANDOFF.md`.
 
 ## License
 

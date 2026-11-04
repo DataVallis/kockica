@@ -30,6 +30,8 @@ Package only. Demo: `npm run demo` → http://localhost:4321/demo/. CDN after pu
 `https://cdn.jsdelivr.net/npm/@datavallis/consent@0.1/dist/kockica.min.js`.
 
 ## Done
+- 2026-11-04 — TASK-009 (0.2.0): automatic tracker detection + blocking, cookie table shortcode, `googleMode` (owner chose 'advanced'). 155 unit + 36 E2E green. PR on `feat/TASK-009-auto-detect`.
+- 2026-11-04 — 0.1.1 published by the owner (placeholders). Still to do: `npm unpublish` 0.1.0 and 0.0.0-stage.
 - 2026-11-04 — 0.1.0 published to npm by the owner. README contained real company names → 0.1.1 prepared with placeholders; plan: publish 0.1.1, then `npm unpublish @datavallis/consent@0.1.0` (allowed within 72 h). Registry also lists `0.0.0-stage` (origin unknown — owner to confirm).
 - 2026-11-04 — Kockica rename (ADR-014, ADR-016), discreet single-colour revisit button + footer-link option (ADR-015), release workflow (ADR-017). 88 unit + 20 E2E green.
 - 2026-11-04 — TASK-005: official cubes mark (colour, black, white in `assets/`), palette from the logo.
@@ -48,8 +50,8 @@ Package only. Demo: `npm run demo` → http://localhost:4321/demo/. CDN after pu
 Cookie scanner, dashboard, IAB TCF, geo-targeting (from the original CookieYes-style plan).
 
 ## Next
-TASK-003 publish (owner, runbook ready) → TASK-004 pilot on datavallis.com → TASK-002 consent log service.
-Latest TASK: TASK-008 · Latest ADR: ADR-017
+Owner: merge TASK-009 PR, publish 0.2.0 → TASK-004 pilot on datavallis.com (one script tag, nothing else) → TASK-010 site scanner → TASK-002 consent log service.
+Latest TASK: TASK-010 · Latest ADR: ADR-022
 
 ## Open items
 - A multilingual pilot site will need 10 more languages beyond the 5 built in.

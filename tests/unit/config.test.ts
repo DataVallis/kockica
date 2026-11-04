@@ -106,7 +106,7 @@ describe('buildCookieConsentConfig — compliance defaults', () => {
   });
 
   it('clears the preset cookies of a category on reject', () => {
-    expect(cc.categories.analytics?.autoClear?.cookies.map((c) => String(c.name))).toEqual(['/^_ga/', '_gid']);
+    expect(cc.categories.analytics?.autoClear?.cookies.map((c) => String(c.name))).toEqual(['_ga', '/^_ga_/', '_gid']);
     expect(cc.categories.marketing?.services?.metaPixel?.label).toBe('Meta Pixel');
   });
 

@@ -48,4 +48,13 @@ export const de: LanguageTexts = {
   revisitLabel: 'Cookie-Einstellungen',
   iframeNotice: 'Für diesen Inhalt ist eine Einwilligung in „{category}“ erforderlich.',
   iframeButton: 'Zulassen und anzeigen',
+  tableName: 'Cookie',
+  tableProvider: 'Anbieter',
+  tablePurpose: 'Zweck',
+  tableDuration: 'Dauer',
+  session: 'Sitzung',
+  consentCookiePurpose: 'Speichert Ihre Cookie-Auswahl.',
+  otherCookiesTitle: 'Weitere Cookies',
+  otherCookiesNote: 'Cookies dieser Website, die Kockica nicht erkennt. Wenden Sie sich für Details an den Verantwortlichen.',
+  noCookies: 'Auf dieser Seite wurden keine einwilligungspflichtigen Cookies erkannt.',
 };

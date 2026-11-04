@@ -1,11 +1,13 @@
 import * as CookieConsent from 'vanilla-cookieconsent';
-import { buildCookieConsentConfig, offeredCategories, resolveConfig } from './config';
+import { startAutoBlocking } from './autoblock';
+import { buildCookieConsentConfig, COOKIE_NAME, offeredCategories, resolveConfig, withDetected } from './config';
+import { buildCookieRows, renderCookieTables, visibleCookieNames, type CookieRows } from './cookie-table';
 import { setConsentModeDefaults, updateConsentMode } from './consent-mode';
 import { applyIframes } from './iframes';
 import { buildLogRecord, sendLogRecord } from './log';
 import { bindPreferenceLinks, mountRevisitButton, unmountRevisitButton } from './revisit';
 import { SERVICE_PRESETS } from './services';
-import { toState } from './state';
+import { readStoredCategories, toState } from './state';
 import { textsFor } from './translations';
 import type { CategoryName, ConsentState, DVConsentApi, DVConsentConfig, ServiceKey } from './types';
 
@@ -23,6 +25,8 @@ export type { ConsentLogRecord } from './log';
 export type { LanguageTexts } from './translations';
 export { consentModeDefaultsSnippet, toConsentMode } from './consent-mode';
 export { SERVICE_PRESETS } from './services';
+export { TRACKERS } from './trackers';
+export type { Tracker, TrackerId } from './trackers';
 export { BUILT_IN_TEXTS } from './translations';
 export { DVConsentConfigError } from './config';
 export { PACKAGE_VERSION } from './log';
@@ -39,20 +43,55 @@ export function initConsent(config: DVConsentConfig): DVConsentApi {
     return api;
   }
   const resolved = resolveConfig(config);
-  const offered = offeredCategories(resolved);
   if (resolved.consentMode) setConsentModeDefaults();
 
+  // What the visitor allowed so far (read straight from the cookie, before the engine starts).
+  let accepted: string[] = readStoredCategories(COOKIE_NAME, resolved.revision) ?? ['necessary'];
+  let effective = resolved;
+  let offered = offeredCategories(effective);
   let current: ConsentState | null = null;
+  let ready = false;
 
   const currentLanguage = (): string => {
-    const code = CookieConsent.getCookie('languageCode') || document.documentElement.lang || resolved.languages[0] || 'en';
+    const code = (ready && CookieConsent.getCookie('languageCode')) || document.documentElement.lang || resolved.languages[0] || 'en';
     return code.slice(0, 2).toLowerCase();
   };
 
+  const rowsFor = (language: string): CookieRows =>
+    buildCookieRows({
+      language,
+      trackers: effective.services,
+      consentCookie: { name: COOKIE_NAME, days: resolved.expiresAfterDays },
+      siteProvider: resolved.controllerName,
+      visibleCookies: visibleCookieNames(),
+    });
+
+  const renderTables = (): void => {
+    const lang = currentLanguage();
+    renderCookieTables(rowsFor(lang), lang);
+  };
+
+  // Auto-blocking starts now, synchronously, so it is in place before the parser reaches the site's tags.
+  const blocker = resolved.autoBlock
+    ? startAutoBlocking({
+        isAllowed: (category) => accepted.includes(category),
+        shouldBlock: (tracker) => !tracker.neverBlock && !(tracker.google && resolved.googleMode === 'advanced'),
+        onDetect: (tracker) => {
+          if (!ready) return;
+          if (!effective.services.includes(tracker.id)) effective = { ...effective, services: [...effective.services, tracker.id] };
+          renderTables();
+        },
+        onIframeBlocked: () => renderIframes(accepted, currentLanguage()),
+      })
+    : null;
+
   const refresh = (cookie: CookieConsent.CookieValue): ConsentState => {
     current = toState(offered, cookie);
+    accepted = [...current.accepted];
+    blocker?.release(accepted);
     if (resolved.consentMode) updateConsentMode(current.accepted);
     renderIframes(current.accepted, currentLanguage());
+    renderTables();
     if (resolved.revisitButton) {
       const button = mountRevisitButton(textsFor(currentLanguage()).revisitLabel, () => CookieConsent.showPreferences());
       button.classList.toggle('kockica-revisit--right', resolved.revisitPosition === 'right');
@@ -65,27 +104,36 @@ export function initConsent(config: DVConsentConfig): DVConsentApi {
     config.onChange?.(state);
   };
 
-  const ccConfig = buildCookieConsentConfig(resolved, {
-    onConsent: ({ cookie }) => {
-      refresh(cookie);
-    },
-    onFirstConsent: ({ cookie }) => {
-      record(refresh(cookie));
-    },
-    onChange: ({ cookie }) => {
-      record(refresh(cookie));
-    },
-  });
-
-  // Consent Mode defaults are set synchronously above. The banner, script unblocking and iframes wait for the
-  // DOM: when loaded from <head>, the blocked <script type="text/plain"> tags and iframes are not parsed yet.
-  // Footer links etc.: <a href="#" data-kockica-preferences>Nastavitve piškotkov</a>
+  // Footer links etc.: <a href="#" data-kockica-preferences>Cookie settings</a>
   bindPreferenceLinks(() => CookieConsent.showPreferences());
 
+  // The banner, script unblocking, iframes and tables wait for the DOM: loaded from <head>, the page's tags and
+  // iframes are not parsed yet, and the trackers found by then decide which categories the banner offers.
   onDomReady(() => {
+    effective = withDetected(resolved, blocker?.detected() ?? []);
+    offered = offeredCategories(effective);
+    const ccConfig = buildCookieConsentConfig(
+      effective,
+      {
+        onConsent: ({ cookie }) => {
+          refresh(cookie);
+        },
+        onFirstConsent: ({ cookie }) => {
+          record(refresh(cookie));
+        },
+        onChange: ({ cookie }) => {
+          record(refresh(cookie));
+        },
+      },
+      rowsFor,
+    );
     void CookieConsent.run(ccConfig).then(() => {
-      // Before any choice: keep gated iframes empty and show their placeholders.
-      if (!CookieConsent.validConsent()) renderIframes(['necessary'], currentLanguage());
+      ready = true;
+      if (!CookieConsent.validConsent()) {
+        // Before any choice: keep gated iframes empty and show their placeholders.
+        renderIframes(['necessary'], currentLanguage());
+        renderTables();
+      }
     });
   });
 
@@ -100,6 +148,7 @@ export function initConsent(config: DVConsentConfig): DVConsentApi {
     getState: () => current,
     reset: () => {
       CookieConsent.reset(true);
+      blocker?.stop();
       unmountRevisitButton();
       current = null;
       api = null;

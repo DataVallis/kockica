@@ -30,6 +30,9 @@ A Data Vallis-branded, EU-compliant cookie banner for client websites: npm packa
 | Withdrawal clears optional cookies | e2e "withdrawal" |
 | Controller and purposes on the first layer | unit translations + e2e "first visit" |
 | HTML in config cannot inject markup | unit translations |
+| Known trackers in unmodified HTML/JS never run before consent | e2e auto-detect "before consent", "Reject all" |
+| Returning visitor's accepted trackers start on load | e2e auto-detect "returning visitor" |
+| Cookie table lists detected cookies | unit cookie-table + e2e "cookie table shortcode" |
 
 ## Commands
 - `npm run check` — lint, typecheck, unit tests, build.

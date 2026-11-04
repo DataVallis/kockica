@@ -1,6 +1,7 @@
 import type * as CC from 'vanilla-cookieconsent';
 import { escapeHtml, safeUrl } from '../html';
-import type { BuiltInLanguage, OptionalCategory } from '../types';
+import type { CookieRows } from '../cookie-table';
+import type { BuiltInLanguage, CategoryName, OptionalCategory } from '../types';
 import { de } from './de';
 import { en } from './en';
 import { hr } from './hr';
@@ -26,6 +27,8 @@ export interface BuildContext {
   policyUrl: string;
   categories: OptionalCategory[];
   branding: boolean;
+  /** Cookie rows per category; adds a cookie table to each section of the settings layer. */
+  cookieRows?: CookieRows;
 }
 
 /** "a", "a in b", "a, b in c" */
@@ -60,17 +63,35 @@ export function buildTranslation(texts: LanguageTexts, ctx: BuildContext): CC.Tr
   const footerParts = [`<a href="${policyHref}">${escapeHtml(texts.policyTitle)}</a>`];
   if (ctx.branding) footerParts.push(brandingHtml(texts));
 
+  const table = (category: CategoryName): { cookieTable: CC.CookieTable } | Record<string, never> => {
+    const rows = ctx.cookieRows?.[category];
+    if (!rows?.length) return {};
+    return {
+      cookieTable: {
+        headers: { name: texts.tableName, provider: texts.tableProvider, purpose: texts.tablePurpose, duration: texts.tableDuration },
+        body: rows.map((r) => ({
+          name: escapeHtml(r.name),
+          provider: escapeHtml(r.provider),
+          purpose: escapeHtml(r.purpose),
+          duration: escapeHtml(r.duration),
+        })),
+      },
+    };
+  };
+
   const sections: CC.Section[] = [
     { title: texts.introTitle, description: escapeHtml(texts.introDescription) },
     {
       title: texts.necessaryTitle,
       description: escapeHtml(texts.necessaryDescription),
       linkedCategory: 'necessary',
+      ...table('necessary'),
     },
     ...ctx.categories.map((c) => ({
       title: texts.categories[c].title,
       description: escapeHtml(texts.categories[c].description),
       linkedCategory: c,
+      ...table(c),
     })),
     {
       title: texts.moreTitle,

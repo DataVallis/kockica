@@ -31,6 +31,8 @@ export function configFromScript(el: HTMLScriptElement): DVConsentConfig {
   if (d.revisitPosition === 'right') config.revisitPosition = 'right';
   if (d.branding === 'false') config.branding = false;
   if (d.respectGpc === 'true') config.respectGpc = true;
+  if (d.autoBlock === 'false') config.autoBlock = false;
+  if (d.googleMode === 'basic') config.googleMode = 'basic';
   return config;
 }
 
