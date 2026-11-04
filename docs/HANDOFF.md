@@ -31,6 +31,7 @@ Package only. Demo: `npm run demo` → http://localhost:4321/demo/. CDN after pu
 `https://cdn.jsdelivr.net/npm/@datavallis/consent@0.1/dist/kockica.min.js`.
 
 ## Done
+- 2026-11-04 — 0.3.2 (PR `docs/agents-md`): `AI-INSTALL.md` in the package, linked from README, for AI agents installing Kockica on a site. Merging it is the first automatic release (ADR-024).
 - 2026-11-04 — 0.3.1 published by the owner (manually). Trusted publishing connected (DataVallis/kockica, release.yml, npm publish allowed); first release through it: the next version bump merged into `dev` (merge = release, ADR-024). Beachrex integration prompt handed to the owner's dev agent (remove CookieYes, install Kockica).
 - 2026-11-04 — 0.3.0 published by the owner. 0.3.1 (PR `fix/spa-cookie-table`): tables / gated iframes added by a client-side router; README Next.js setup. Next: Beachrex (Next.js) on dev.
 - 2026-11-04 — TASK-011 (0.3.0): 19 languages, per-page lazy language loading (ADR-023). 257 unit + 78 E2E green. PR on `feat/TASK-011-all-languages`; owner publishes 0.3.0.

@@ -8,6 +8,12 @@ Built on the MIT-licensed [vanilla-cookieconsent](https://github.com/orestbida/c
 > Default texts are drafts and must be reviewed by a data-protection lawyer before commercial use.
 > This package helps you comply; it is not legal advice.
 
+## Installing with an AI agent
+
+Give your coding agent this page's link and the line: *"Install Kockica on this site."*
+Agents: follow [`AI-INSTALL.md`](https://unpkg.com/@datavallis/consent/AI-INSTALL.md) (also in this package:
+`node_modules/@datavallis/consent/AI-INSTALL.md`) — survey, remove the old banner, install, test, report.
+
 ## Quick start
 
 First thing in `<head>`, before any other tag:
