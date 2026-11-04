@@ -39,6 +39,10 @@ A unit test checks all 15 paths match the asset and no brand colour is used. Acc
 the second layer. Sites that set `revisitButton: false` must have such a link on every page.
 
 ## Iframes
+Single-page apps: after the engine starts, `watchPage()` (src/index.ts) observes added nodes and re-runs the cookie
+tables and iframe gating when a `[data-kockica-cookie-table]` or `iframe[data-kockica-category]` appears (one batch per
+microtask). Covered by `init.test.ts` and the late-table E2E.
+
 `iframe[data-kockica-category][data-src]`: without consent, no `src`, hidden, with a `.kockica-iframe-placeholder` after it
 (notice + "Allow and show"). With consent, `src` = `data-src`. Withdrawing removes `src` again.
 

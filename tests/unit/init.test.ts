@@ -32,3 +32,22 @@ describe('initConsent (jsdom)', () => {
     expect(a).toBe(b);
   });
 });
+
+describe('single-page apps (Next.js, React Router …)', () => {
+  it('fills a cookie table and shows a gated iframe placeholder that appear after a client-side navigation', async () => {
+    document.documentElement.lang = 'sl';
+    initConsent({ siteId: 'spa', controller: { name: 'Test d.o.o.' }, policyUrl: '/p', services: ['youtube'] });
+    await vi.waitFor(() => expect(document.querySelector('#cc-main .cm')).not.toBeNull());
+
+    // The router swaps the page content without a reload.
+    const page = document.createElement('main');
+    page.innerHTML =
+      '<div data-kockica-cookie-table></div><iframe data-kockica-category="marketing" data-src="https://www.youtube-nocookie.com/embed/x"></iframe>';
+    document.body.appendChild(page);
+
+    await vi.waitFor(() => expect(page.querySelector('[data-kockica-cookie-table] table')).not.toBeNull());
+    expect(page.textContent).toContain('kockica_consent');
+    await vi.waitFor(() => expect(page.querySelector('.kockica-iframe-placeholder')).not.toBeNull());
+    expect(page.querySelector('iframe')?.hasAttribute('src')).toBe(false);
+  });
+});

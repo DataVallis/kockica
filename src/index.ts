@@ -1,7 +1,7 @@
 import * as CookieConsent from 'vanilla-cookieconsent';
 import { startAutoBlocking } from './autoblock';
 import { buildCookieConsentConfig, COOKIE_NAME, offeredCategories, pickLanguage, resolveConfig, withDetected } from './config';
-import { buildCookieRows, renderCookieTables, visibleCookieNames, type CookieRows } from './cookie-table';
+import { buildCookieRows, renderCookieTables, TABLE_ATTRIBUTE, visibleCookieNames, type CookieRows } from './cookie-table';
 import { setConsentModeDefaults, updateConsentMode } from './consent-mode';
 import { applyIframes } from './iframes';
 import { buildLogRecord, sendLogRecord } from './log';
@@ -51,6 +51,7 @@ export function initConsent(config: DVConsentConfig): DVConsentApi {
   let offered = offeredCategories(effective);
   let current: ConsentState | null = null;
   let ready = false;
+  let pageWatcher: MutationObserver | null = null;
 
   // One language per page view: the one the page is in. Its pack loads now, in parallel with the page;
   // blocking below does not wait for it.
@@ -136,6 +137,10 @@ export function initConsent(config: DVConsentConfig): DVConsentApi {
     );
     void CookieConsent.run(ccConfig).then(() => {
       ready = true;
+      pageWatcher = watchPage(() => {
+        renderTables();
+        renderIframes(accepted, currentLanguage());
+      });
       if (!CookieConsent.validConsent()) {
         // Before any choice: keep gated iframes empty and show their placeholders.
         renderIframes(['necessary'], currentLanguage());
@@ -156,12 +161,37 @@ export function initConsent(config: DVConsentConfig): DVConsentApi {
     reset: () => {
       CookieConsent.reset(true);
       blocker?.stop();
+      pageWatcher?.disconnect();
       unmountRevisitButton();
       current = null;
       api = null;
     },
   };
   return api;
+}
+
+const WATCHED = `[${TABLE_ATTRIBUTE}], iframe[data-kockica-category]`;
+
+/**
+ * Single-page apps (Next.js, React Router …) swap page content without a reload. Cookie tables and consent-gated
+ * iframes that appear later are filled / gated as soon as they are added. Batched per microtask.
+ */
+function watchPage(update: () => void): MutationObserver {
+  let queued = false;
+  const observer = new MutationObserver((records) => {
+    if (queued) return;
+    const relevant = records.some((r) =>
+      Array.from(r.addedNodes).some((n) => n instanceof Element && (n.matches(WATCHED) || n.querySelector(WATCHED) !== null)),
+    );
+    if (!relevant) return;
+    queued = true;
+    queueMicrotask(() => {
+      queued = false;
+      update();
+    });
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  return observer;
 }
 
 function onDomReady(fn: () => void): void {
