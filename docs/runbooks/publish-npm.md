@@ -13,7 +13,10 @@ npm run check                  # must end with no errors
 npx playwright install chromium && npm run test:e2e
 npm publish --access public    # scoped packages are private by default; 2FA code is asked
 ```
-Check: https://www.npmjs.com/package/@datavallis/consent shows version 0.1.0.
+Check: https://www.npmjs.com/package/@datavallis/consent shows the new version.
+jsDelivr may answer "Failed to fetch version info" for a few minutes after the very first publish (it caches the earlier
+404). unpkg works at once: `https://unpkg.com/@datavallis/consent@<version>/dist/kockica.min.js`. To refresh jsDelivr open
+`https://purge.jsdelivr.net/npm/@datavallis/consent@<version>/dist/kockica.min.js`.
 
 ## 2. Connect GitHub Actions (trusted publishing) — once
 1. https://www.npmjs.com/package/@datavallis/consent → **Settings** → **Trusted publishing** → **GitHub Actions**.
@@ -29,6 +32,10 @@ npm version patch              # 0.1.0 → 0.1.1, creates commit + tag v0.1.1
 git push origin main --follow-tags
 ```
 The `Release` workflow checks that the tag matches `package.json`, runs all tests, and publishes.
+
+## Never put real client names in README or examples
+The README is published on npmjs.com with every version and cannot be edited afterwards. Use `my-site`, `Primer d.o.o.`, `example.com`.
+If it happens: publish a fixed patch, then `npm unpublish @datavallis/consent@<bad version>` (only within 72 h of publishing).
 
 ## 4. CDN for script-tag installs (no extra hosting)
 jsDelivr mirrors npm automatically:

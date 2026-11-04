@@ -1,6 +1,6 @@
 {
   "name": "@datavallis/consent",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Data Vallis cookie consent: GDPR / ZEKom-2 ready banner, Google Consent Mode v2, service presets and consent log, built on vanilla-cookieconsent.",
   "license": "MIT",
   "author": "Data Vallis d.o.o. <https://datavallis.com>",
@@ -22,7 +22,8 @@
     "dist",
     "README.md",
     "LICENSE",
-    "NOTICE"
+    "NOTICE",
+    "CHANGELOG.md"
   ],
   "sideEffects": [
     "*.css"

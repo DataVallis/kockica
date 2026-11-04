@@ -1,7 +1,7 @@
 # Product spec — Kockica (cookie consent by Data Vallis)
 
 ## Who it is for
-- **Site owners** (Data Vallis clients: hotels, tourism, small businesses, Beachrex) who must comply with GDPR / ePrivacy / ZEKom-2.
+- **Site owners** (Data Vallis clients: hotels, tourism, small businesses) who must comply with GDPR / ePrivacy / ZEKom-2.
 - **Data Vallis** (installer): one consistent banner on every client site, a reference and a recurring service (consent log, maintenance).
 - **Visitors:** a clear, honest choice that is easy to change.
 
