@@ -39,11 +39,11 @@ describe.each(Object.entries(BUILT_IN_TEXTS))('language pack %s', (lang, texts) 
 });
 
 describe('buildTranslation', () => {
-  const ctx = { controllerName: 'Beachrex d.o.o.', policyUrl: 'https://beachrex.com/cookies', categories: ['analytics', 'marketing'] as const, branding: true };
+  const ctx = { controllerName: 'Primer d.o.o.', policyUrl: 'https://example.com/cookies', categories: ['analytics', 'marketing'] as const, branding: true };
   const t = buildTranslation(BUILT_IN_TEXTS.sl, { ...ctx, categories: [...ctx.categories] });
 
   it('names the controller and the purposes on the first layer (ZEKom-2, 225/1)', () => {
-    expect(t.consentModal.description).toContain('Upravljavec: Beachrex d.o.o.');
+    expect(t.consentModal.description).toContain('Upravljavec: Primer d.o.o.');
     expect(t.consentModal.description).toContain('merjenje obiska in oglaševanje');
   });
 
@@ -53,7 +53,7 @@ describe('buildTranslation', () => {
   });
 
   it('links the policy and credits Data Vallis with rel=nofollow', () => {
-    expect(t.consentModal.footer).toContain('href="https://beachrex.com/cookies">Politika piškotkov</a>');
+    expect(t.consentModal.footer).toContain('href="https://example.com/cookies">Politika piškotkov</a>');
     expect(t.consentModal.footer).toContain('rel="nofollow noopener"');
     expect(t.consentModal.footer).toContain('Data Vallis');
   });

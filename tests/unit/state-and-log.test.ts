@@ -1,4 +1,5 @@
-import { buildLogRecord, sendLogRecord } from '../../src/log';
+import { readFileSync } from 'node:fs';
+import { buildLogRecord, PACKAGE_VERSION, sendLogRecord } from '../../src/log';
 import { consentAction, toState } from '../../src/state';
 import type { CategoryName } from '../../src/types';
 
@@ -43,21 +44,26 @@ describe('toState', () => {
 });
 
 describe('consent log', () => {
+  it('reports the package.json version, not a hard-coded one', () => {
+    const { version } = JSON.parse(readFileSync('package.json', 'utf8')) as { version: string };
+    expect(PACKAGE_VERSION).toBe(version);
+  });
+
   const state = toState(offered, cookie);
 
   it('builds a record without query string, hash or personal data', () => {
-    const record = buildLogRecord('beachrex', state, { origin: 'https://beachrex.com', pathname: '/plaze/piran' });
+    const record = buildLogRecord('my-site', state, { origin: 'https://example.com', pathname: '/kontakt' });
     expect(record).toEqual({
-      siteId: 'beachrex',
+      siteId: 'my-site',
       consentId: cookie.consentId,
       revision: 2,
       action: 'custom',
       accepted: ['necessary', 'analytics'],
       rejected: ['marketing'],
       language: 'sl',
-      page: 'https://beachrex.com/plaze/piran',
+      page: 'https://example.com/kontakt',
       timestamp: '2026-11-04T09:00:00.000Z',
-      sdkVersion: '0.1.0',
+      sdkVersion: PACKAGE_VERSION,
     });
     expect(Object.keys(record)).not.toContain('ip');
     expect(Object.keys(record)).not.toContain('userAgent');

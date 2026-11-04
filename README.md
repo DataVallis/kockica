@@ -28,8 +28,8 @@ import { initConsent } from '@datavallis/consent';
 import '@datavallis/consent/style.css';
 
 initConsent({
-  siteId: 'beachrex',
-  controller: { name: 'Beachrex d.o.o., Ljubljana' },
+  siteId: 'my-site',
+  controller: { name: 'Primer d.o.o., Ljubljana' },
   policyUrl: '/politika-piskotkov',
   languages: ['sl', 'en', 'de'],
   services: ['ga4', 'metaPixel', 'youtube'],
@@ -57,8 +57,8 @@ First in `<head>`, before GTM and any blocked script:
 ```html
 <script
   src="https://cdn.jsdelivr.net/npm/@datavallis/consent@0.1/dist/kockica.min.js"
-  data-site-id="korosica"
-  data-controller="Hotel Korošica d.o.o."
+  data-site-id="my-site"
+  data-controller="Primer d.o.o."
   data-policy-url="/politika-piskotkov"
   data-languages="sl,en"
   data-services="ga4,googleMaps"
@@ -136,16 +136,16 @@ Languages without a built-in pack (e.g. `fr`) fall back to English for any text 
 
 ```json
 {
-  "siteId": "beachrex",
+  "siteId": "my-site",
   "consentId": "8c0e…",
   "revision": 0,
   "action": "accept_all | reject_all | custom",
   "accepted": ["necessary", "analytics"],
   "rejected": ["marketing"],
   "language": "sl",
-  "page": "https://beachrex.com/plaze/piran",
+  "page": "https://example.com/kontakt",
   "timestamp": "2026-11-04T09:00:00.000Z",
-  "sdkVersion": "0.1.0"
+  "sdkVersion": "0.1.1"
 }
 ```
 

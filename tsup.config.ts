@@ -1,4 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'tsup';
+
+const { version } = JSON.parse(readFileSync('./package.json', 'utf8')) as { version: string };
+const define = { __KOCKICA_VERSION__: JSON.stringify(version) };
 
 export default defineConfig([
   // npm package: ESM + CJS + types; vanilla-cookieconsent stays an external dependency.
@@ -6,6 +10,7 @@ export default defineConfig([
     entry: { index: 'src/index.ts' },
     format: ['esm', 'cjs'],
     dts: true,
+    define,
     sourcemap: true,
     clean: true,
     target: 'es2020',
@@ -14,6 +19,7 @@ export default defineConfig([
   {
     entry: { kockica: 'src/cdn.ts' },
     format: ['iife'],
+    define,
     globalName: 'Kockica',
     minify: true,
     sourcemap: true,

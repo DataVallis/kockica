@@ -1,6 +1,9 @@
 import type { ConsentState } from './types';
 
-export const PACKAGE_VERSION = '0.1.0';
+declare const __KOCKICA_VERSION__: string;
+
+/** Injected from package.json at build time (tsup / vitest `define`), so it cannot drift. */
+export const PACKAGE_VERSION: string = typeof __KOCKICA_VERSION__ === 'string' ? __KOCKICA_VERSION__ : '0.0.0-dev';
 
 /**
  * One consent record. No IP, user agent or other personal data is sent from the browser;

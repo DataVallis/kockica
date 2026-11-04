@@ -2,9 +2,9 @@ import { buildCookieConsentConfig, deepMerge, DVConsentConfigError, resolveConfi
 import type { DVConsentConfig } from '../../src/types';
 
 const base: DVConsentConfig = {
-  siteId: 'beachrex',
-  controller: { name: 'Beachrex d.o.o.' },
-  policyUrl: 'https://beachrex.com/cookies',
+  siteId: 'my-site',
+  controller: { name: 'Primer d.o.o.' },
+  policyUrl: 'https://example.com/cookies',
 };
 const noop = { onFirstConsent: () => {}, onConsent: () => {}, onChange: () => {} };
 
@@ -122,8 +122,8 @@ describe('buildCookieConsentConfig — compliance defaults', () => {
   });
 
   it('shares consent across subdomains when cookieDomain is set', () => {
-    const withDomain = buildCookieConsentConfig(resolveConfig({ ...base, cookieDomain: '.beachrex.com' }), noop);
-    expect(withDomain.cookie?.domain).toBe('.beachrex.com');
+    const withDomain = buildCookieConsentConfig(resolveConfig({ ...base, cookieDomain: '.example.com' }), noop);
+    expect(withDomain.cookie?.domain).toBe('.example.com');
   });
 
   it('falls back to English texts for a language without a built-in pack and merges overrides', () => {
