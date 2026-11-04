@@ -1,7 +1,6 @@
 import { escapeHtml } from './html';
 import { matchCookie, TRACKERS, type Duration, type TrackerId } from './trackers';
 import { textsFor } from './translations';
-import { isBuiltInLanguage } from './translations';
 import type { CategoryName } from './types';
 
 /**
@@ -45,7 +44,6 @@ export function formatDuration(duration: Duration, language: string, sessionLabe
 export function buildCookieRows(input: TableInput): CookieRows {
   const lang = input.language;
   const texts = textsFor(lang);
-  const purposeLang = isBuiltInLanguage(lang) ? lang : 'en';
   const rows: CookieRows = {};
   const add = (category: CategoryName | 'other', row: CookieRow): void => {
     const list = (rows[category] ??= []);
@@ -72,7 +70,7 @@ export function buildCookieRows(input: TableInput): CookieRows {
       add(tracker.category, {
         name: cookie.display,
         provider: cookie.firstParty ? tracker.provider : `${tracker.provider} (${tracker.label})`,
-        purpose: tracker.purpose[purposeLang],
+        purpose: texts.trackerPurposes[tracker.id],
         duration: formatDuration(cookie.duration, lang, texts.session),
       });
     }

@@ -1,0 +1,65 @@
+{
+  "consentTitle": "Sütik ezen a webhelyen",
+  "consentDescription": "A webhely működéséhez szükséges sütiket használunk. Hozzájárulása esetén {purposes} céljára is használnánk sütiket, beleértve harmadik felek sütijeit is. Döntését bármikor módosíthatja vagy visszavonhatja az oldal alsó sarkában található gombbal.",
+  "consentDescriptionNecessaryOnly": "Csak a webhely működéséhez szükséges sütiket használjuk. Ezekhez nincs szükség az Ön hozzájárulására.",
+  "controllerLine": "Adatkezelő: {controller}.",
+  "acceptAll": "Összes elfogadása",
+  "rejectAll": "Összes elutasítása",
+  "preferences": "Beállítások",
+  "save": "Választás mentése",
+  "close": "Bezárás",
+  "serviceCounter": "szolgáltatás|szolgáltatás",
+  "preferencesTitle": "Sütibeállítások",
+  "introTitle": "Hogyan használjuk a sütiket",
+  "introDescription": "A sütik kis fájlok, amelyeket egy webhely a böngészőjében tárol. Az alábbiakban kiválaszthatja, melyeket engedélyezi. A szükséges sütik mindig be vannak kapcsolva.",
+  "necessaryTitle": "Szükséges sütik",
+  "necessaryDescription": "A webhely biztonságos működéséhez és a sütikkel kapcsolatos döntése megjegyzéséhez szükségesek. Nem igényelnek hozzájárulást.",
+  "categories": {
+    "functional": {
+      "title": "Funkcionális sütik",
+      "description": "További funkciókat tesznek lehetővé, például beágyazott térképeket és megjegyzett beállításokat.",
+      "purpose": "további funkciók"
+    },
+    "analytics": {
+      "title": "Statisztikai sütik",
+      "description": "Segítenek megérteni, hogyan használják a látogatók a webhelyet (például mely oldalakat látogatják a legtöbben), hogy fejleszthessük.",
+      "purpose": "látogatásmérés"
+    },
+    "marketing": {
+      "title": "Hirdetési sütik",
+      "description": "Hirdetési partnerek és beágyazott tartalmak (például videók) szolgáltatói használják relevánsabb hirdetések megjelenítésére és hatékonyságuk mérésére. Nyomon követhetik az Ön más webhelyeken tett látogatásait.",
+      "purpose": "hirdetések"
+    }
+  },
+  "moreTitle": "További információ",
+  "moreDescription": "A sütikről és az Ön jogairól bővebben a {policyLink} olvashat.",
+  "policyLinkText": "sütikezelési tájékoztatónkban",
+  "policyTitle": "Sütikezelési tájékoztató",
+  "and": "és",
+  "poweredBy": "Működteti:",
+  "revisitLabel": "Sütibeállítások",
+  "iframeNotice": "A tartalom megjelenítéséhez hozzájárulás szükséges a(z) „{category}” kategóriához.",
+  "iframeButton": "Engedélyezés és megjelenítés",
+  "tableName": "Süti",
+  "tableProvider": "Szolgáltató",
+  "tablePurpose": "Cél",
+  "tableDuration": "Időtartam",
+  "session": "Munkamenet",
+  "consentCookiePurpose": "Tárolja a sütikkel kapcsolatos döntését.",
+  "otherCookiesTitle": "Egyéb sütik",
+  "otherCookiesNote": "A webhely olyan sütijei, amelyeket a Kockica nem ismer fel. A részletekért forduljon az adatkezelőhöz.",
+  "noCookies": "Ezen az oldalon nem találtunk hozzájárulást igénylő sütit.",
+  "trackerPurposes": {
+    "ga4": "Megkülönbözteti a látogatókat és a látogatásokat a webhelyhasználati statisztikákhoz.",
+    "gtm": "Betölti a webhely címkéit. Maga nem helyez el sütit; minden címke tiszteletben tartja az Ön döntését.",
+    "googleAds": "Méri, mely hirdetések vezetnek látogatásokhoz és konverziókhoz, és lehetővé teszi a remarketinget.",
+    "metaPixel": "Méri a Facebook- és Instagram-hirdetéseket, és relevánsabb hirdetéseket jelenít meg.",
+    "hotjar": "Rögzíti, hogyan használják a látogatók az oldalakat (kattintás, görgetés), hogy fejleszthessük őket.",
+    "clarity": "Rögzíti, hogyan használják a látogatók az oldalakat (kattintás, görgetés), hogy fejleszthessük őket.",
+    "linkedinInsight": "Méri a LinkedIn-hirdetéseket, és célközönségeket épít hozzájuk.",
+    "tiktokPixel": "Méri a TikTok-hirdetéseket, és relevánsabb hirdetéseket jelenít meg.",
+    "youtube": "Lejátssza a beágyazott videókat, és hirdetési célból nyomon követheti a megtekintést.",
+    "vimeo": "Lejátssza a beágyazott videókat, és számolja a megtekintéseket.",
+    "googleMaps": "Megjeleníti a beágyazott térképeket, és megjegyzi a térkép beállításait."
+  }
+}

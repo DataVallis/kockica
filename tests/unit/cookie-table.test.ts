@@ -1,6 +1,11 @@
 import { buildCookieConsentConfig, resolveConfig, withDetected } from '../../src/config';
 import { buildCookieRows, formatDuration, renderCookieTables, renderTableHtml } from '../../src/cookie-table';
 import { readStoredCategories } from '../../src/state';
+import { loadLanguage } from '../../src/translations';
+
+beforeAll(async () => {
+  await loadLanguage('sl');
+});
 
 const input = {
   language: 'en',
@@ -47,8 +52,8 @@ describe('cookie rows', () => {
     expect(renderTableHtml(rows, 'sl')).toContain('<th scope="col">Piškotek</th>');
   });
 
-  it('falls back to English purposes for other languages', () => {
-    const rows = buildCookieRows({ ...input, language: 'fr' });
+  it('falls back to English purposes for languages without a pack', () => {
+    const rows = buildCookieRows({ ...input, language: 'ja' });
     expect(rows.analytics?.[0]?.purpose).toMatch(/^Distinguishes visitors/);
   });
 });

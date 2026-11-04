@@ -1,0 +1,65 @@
+{
+  "consentTitle": "Cookies på dette website",
+  "consentDescription": "Vi bruger nødvendige cookies, som websitet har brug for for at fungere. Med dit samtykke vil vi også bruge cookies til {purposes}, herunder cookies fra tredjeparter. Du kan til enhver tid ændre eller trække dit valg tilbage med knappen i sidens nederste hjørne.",
+  "consentDescriptionNecessaryOnly": "Vi bruger kun nødvendige cookies, som websitet har brug for for at fungere. De kræver ikke dit samtykke.",
+  "controllerLine": "Dataansvarlig: {controller}.",
+  "acceptAll": "Accepter alle",
+  "rejectAll": "Afvis alle",
+  "preferences": "Indstillinger",
+  "save": "Gem valg",
+  "close": "Luk",
+  "serviceCounter": "tjeneste|tjenester",
+  "preferencesTitle": "Cookieindstillinger",
+  "introTitle": "Sådan bruger vi cookies",
+  "introDescription": "Cookies er små filer, som et website gemmer i din browser. Vælg nedenfor, hvilke du tillader. Nødvendige cookies er altid slået til.",
+  "necessaryTitle": "Nødvendige cookies",
+  "necessaryDescription": "Nødvendige for at websitet kan fungere sikkert og huske dit cookievalg. De kræver ikke samtykke.",
+  "categories": {
+    "functional": {
+      "title": "Funktionelle cookies",
+      "description": "Gør ekstra funktioner mulige, f.eks. indlejrede kort og gemte indstillinger.",
+      "purpose": "ekstra funktioner"
+    },
+    "analytics": {
+      "title": "Statistikcookies",
+      "description": "Hjælper os med at forstå, hvordan besøgende bruger websitet (f.eks. hvilke sider der besøges mest), så vi kan forbedre det.",
+      "purpose": "måling af besøg"
+    },
+    "marketing": {
+      "title": "Marketingcookies",
+      "description": "Bruges af annoncepartnere og udbydere af indlejret indhold (f.eks. videoer) til at vise mere relevante annoncer og måle deres effekt. De kan følge dine besøg på andre websites.",
+      "purpose": "annoncering"
+    }
+  },
+  "moreTitle": "Mere information",
+  "moreDescription": "Læs mere om cookies og dine rettigheder i vores {policyLink}.",
+  "policyLinkText": "cookiepolitik",
+  "policyTitle": "Cookiepolitik",
+  "and": "og",
+  "poweredBy": "Leveret af",
+  "revisitLabel": "Cookieindstillinger",
+  "iframeNotice": "Visning af dette indhold kræver samtykke til »{category}«.",
+  "iframeButton": "Tillad og vis",
+  "tableName": "Cookie",
+  "tableProvider": "Udbyder",
+  "tablePurpose": "Formål",
+  "tableDuration": "Varighed",
+  "session": "Session",
+  "consentCookiePurpose": "Gemmer dit cookievalg.",
+  "otherCookiesTitle": "Andre cookies",
+  "otherCookiesNote": "Cookies på dette website, som Kockica ikke genkender. Kontakt den dataansvarlige for detaljer.",
+  "noCookies": "Der blev ikke fundet cookies, som kræver samtykke, på denne side.",
+  "trackerPurposes": {
+    "ga4": "Skelner mellem besøgende og besøg til statistik over brugen af websitet.",
+    "gtm": "Indlæser websitets tags. Sætter ikke selv cookies; hvert tag følger dit valg.",
+    "googleAds": "Måler, hvilke annoncer der fører til besøg og konverteringer, og muliggør retargeting.",
+    "metaPixel": "Måler annoncer på Facebook og Instagram og viser mere relevante annoncer.",
+    "hotjar": "Registrerer, hvordan besøgende bruger siderne (klik, rulning), så de kan forbedres.",
+    "clarity": "Registrerer, hvordan besøgende bruger siderne (klik, rulning), så de kan forbedres.",
+    "linkedinInsight": "Måler annoncer på LinkedIn og opbygger målgrupper til dem.",
+    "tiktokPixel": "Måler annoncer på TikTok og viser mere relevante annoncer.",
+    "youtube": "Afspiller indlejrede videoer og kan følge visninger til annoncering.",
+    "vimeo": "Afspiller indlejrede videoer og tæller visninger.",
+    "googleMaps": "Viser indlejrede kort og husker kortindstillinger."
+  }
+}

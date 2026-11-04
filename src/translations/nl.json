@@ -1,0 +1,65 @@
+{
+  "consentTitle": "Cookies op deze website",
+  "consentDescription": "Wij gebruiken noodzakelijke cookies die de website nodig heeft om te werken. Met uw toestemming gebruiken wij ook cookies voor {purposes}, waaronder cookies van derden. U kunt uw keuze op elk moment wijzigen of intrekken met de knop in de benedenhoek van de pagina.",
+  "consentDescriptionNecessaryOnly": "Wij gebruiken alleen noodzakelijke cookies die de website nodig heeft om te werken. Hiervoor is geen toestemming nodig.",
+  "controllerLine": "Verwerkingsverantwoordelijke: {controller}.",
+  "acceptAll": "Alles accepteren",
+  "rejectAll": "Alles weigeren",
+  "preferences": "Instellingen",
+  "save": "Keuze opslaan",
+  "close": "Sluiten",
+  "serviceCounter": "dienst|diensten",
+  "preferencesTitle": "Cookie-instellingen",
+  "introTitle": "Hoe wij cookies gebruiken",
+  "introDescription": "Cookies zijn kleine bestanden die een website in uw browser opslaat. Kies hieronder welke u toestaat. Noodzakelijke cookies staan altijd aan.",
+  "necessaryTitle": "Noodzakelijke cookies",
+  "necessaryDescription": "Nodig om de website veilig te laten werken en uw cookiekeuze te onthouden. Hiervoor is geen toestemming nodig.",
+  "categories": {
+    "functional": {
+      "title": "Functionele cookies",
+      "description": "Maken extra functies mogelijk, zoals ingesloten kaarten en onthouden instellingen.",
+      "purpose": "extra functies"
+    },
+    "analytics": {
+      "title": "Analytische cookies",
+      "description": "Helpen ons te begrijpen hoe bezoekers de website gebruiken (bijvoorbeeld welke pagina’s het meest worden bezocht), zodat we die kunnen verbeteren.",
+      "purpose": "het meten van bezoeken"
+    },
+    "marketing": {
+      "title": "Advertentiecookies",
+      "description": "Worden gebruikt door advertentiepartners en aanbieders van ingesloten inhoud (zoals video’s) om relevantere advertenties te tonen en de resultaten ervan te meten. Ze kunnen uw bezoeken aan andere websites volgen.",
+      "purpose": "advertenties"
+    }
+  },
+  "moreTitle": "Meer informatie",
+  "moreDescription": "Lees meer over cookies en uw rechten in ons {policyLink}.",
+  "policyLinkText": "cookiebeleid",
+  "policyTitle": "Cookiebeleid",
+  "and": "en",
+  "poweredBy": "Mogelijk gemaakt door",
+  "revisitLabel": "Cookie-instellingen",
+  "iframeNotice": "Voor het tonen van deze inhoud is toestemming voor ‘{category}’ nodig.",
+  "iframeButton": "Toestaan en tonen",
+  "tableName": "Cookie",
+  "tableProvider": "Aanbieder",
+  "tablePurpose": "Doel",
+  "tableDuration": "Looptijd",
+  "session": "Sessie",
+  "consentCookiePurpose": "Slaat uw cookiekeuze op.",
+  "otherCookiesTitle": "Overige cookies",
+  "otherCookiesNote": "Cookies op deze website die Kockica niet herkent. Neem voor details contact op met de verwerkingsverantwoordelijke.",
+  "noCookies": "Op deze pagina zijn geen cookies gevonden waarvoor toestemming nodig is.",
+  "trackerPurposes": {
+    "ga4": "Onderscheidt bezoekers en bezoeken voor statistieken over het gebruik van de website.",
+    "gtm": "Laadt de tags van de website. Plaatst zelf geen cookies; elke tag respecteert uw keuze.",
+    "googleAds": "Meet welke advertenties tot bezoeken en conversies leiden en maakt remarketing mogelijk.",
+    "metaPixel": "Meet advertenties op Facebook en Instagram en toont relevantere advertenties.",
+    "hotjar": "Legt vast hoe bezoekers de pagina’s gebruiken (klikken, scrollen) om ze te verbeteren.",
+    "clarity": "Legt vast hoe bezoekers de pagina’s gebruiken (klikken, scrollen) om ze te verbeteren.",
+    "linkedinInsight": "Meet advertenties op LinkedIn en bouwt er doelgroepen voor op.",
+    "tiktokPixel": "Meet advertenties op TikTok en toont relevantere advertenties.",
+    "youtube": "Speelt ingesloten video’s af en kan het kijkgedrag volgen voor advertenties.",
+    "vimeo": "Speelt ingesloten video’s af en telt weergaven.",
+    "googleMaps": "Toont ingesloten kaarten en onthoudt kaartvoorkeuren."
+  }
+}

@@ -1,6 +1,6 @@
 import * as CookieConsent from 'vanilla-cookieconsent';
 import { startAutoBlocking } from './autoblock';
-import { buildCookieConsentConfig, COOKIE_NAME, offeredCategories, resolveConfig, withDetected } from './config';
+import { buildCookieConsentConfig, COOKIE_NAME, offeredCategories, pickLanguage, resolveConfig, withDetected } from './config';
 import { buildCookieRows, renderCookieTables, visibleCookieNames, type CookieRows } from './cookie-table';
 import { setConsentModeDefaults, updateConsentMode } from './consent-mode';
 import { applyIframes } from './iframes';
@@ -8,7 +8,7 @@ import { buildLogRecord, sendLogRecord } from './log';
 import { bindPreferenceLinks, mountRevisitButton, unmountRevisitButton } from './revisit';
 import { SERVICE_PRESETS } from './services';
 import { readStoredCategories, toState } from './state';
-import { textsFor } from './translations';
+import { loadLanguage, textsFor } from './translations';
 import type { CategoryName, ConsentState, DVConsentApi, DVConsentConfig, ServiceKey } from './types';
 
 export type {
@@ -27,7 +27,7 @@ export { consentModeDefaultsSnippet, toConsentMode } from './consent-mode';
 export { SERVICE_PRESETS } from './services';
 export { TRACKERS } from './trackers';
 export type { Tracker, TrackerId } from './trackers';
-export { BUILT_IN_TEXTS } from './translations';
+export { BUILT_IN_LANGUAGES, EN_TEXTS, loadLanguage } from './translations';
 export { DVConsentConfigError } from './config';
 export { PACKAGE_VERSION } from './log';
 
@@ -52,10 +52,14 @@ export function initConsent(config: DVConsentConfig): DVConsentApi {
   let current: ConsentState | null = null;
   let ready = false;
 
-  const currentLanguage = (): string => {
-    const code = (ready && CookieConsent.getCookie('languageCode')) || document.documentElement.lang || resolved.languages[0] || 'en';
-    return code.slice(0, 2).toLowerCase();
-  };
+  // One language per page view: the one the page is in. Its pack loads now, in parallel with the page;
+  // blocking below does not wait for it.
+  const language = pickLanguage(resolved.languages, resolved.autoDetectLanguage, {
+    documentLang: document.documentElement.lang,
+    browserLang: typeof navigator === 'undefined' ? '' : navigator.language,
+  });
+  const textsReady = loadLanguage(language);
+  const currentLanguage = (): string => language;
 
   const rowsFor = (language: string): CookieRows =>
     buildCookieRows({
@@ -109,7 +113,9 @@ export function initConsent(config: DVConsentConfig): DVConsentApi {
 
   // The banner, script unblocking, iframes and tables wait for the DOM: loaded from <head>, the page's tags and
   // iframes are not parsed yet, and the trackers found by then decide which categories the banner offers.
-  onDomReady(() => {
+  onDomReady(() => void textsReady.then(start));
+
+  function start(): void {
     effective = withDetected(resolved, blocker?.detected() ?? []);
     offered = offeredCategories(effective);
     const ccConfig = buildCookieConsentConfig(
@@ -126,6 +132,7 @@ export function initConsent(config: DVConsentConfig): DVConsentApi {
         },
       },
       rowsFor,
+      language,
     );
     void CookieConsent.run(ccConfig).then(() => {
       ready = true;
@@ -135,7 +142,7 @@ export function initConsent(config: DVConsentConfig): DVConsentApi {
         renderTables();
       }
     });
-  });
+  }
 
   api = {
     acceptedCategory: (name: CategoryName) => name === 'necessary' || CookieConsent.acceptedCategory(name),

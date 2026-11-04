@@ -1,0 +1,65 @@
+{
+  "consentTitle": "Cookies neste site",
+  "consentDescription": "Utilizamos cookies necessários para o funcionamento do site. Com o seu consentimento, utilizaríamos também cookies para {purposes}, incluindo cookies de terceiros. Pode alterar ou retirar a sua escolha a qualquer momento através do botão no canto inferior da página.",
+  "consentDescriptionNecessaryOnly": "Utilizamos apenas cookies necessários para o funcionamento do site. Não requerem o seu consentimento.",
+  "controllerLine": "Responsável pelo tratamento: {controller}.",
+  "acceptAll": "Aceitar todos",
+  "rejectAll": "Rejeitar todos",
+  "preferences": "Definições",
+  "save": "Guardar escolha",
+  "close": "Fechar",
+  "serviceCounter": "serviço|serviços",
+  "preferencesTitle": "Definições de cookies",
+  "introTitle": "Como utilizamos cookies",
+  "introDescription": "Os cookies são pequenos ficheiros que um site guarda no seu navegador. Escolha abaixo quais permite. Os cookies necessários estão sempre ativos.",
+  "necessaryTitle": "Cookies necessários",
+  "necessaryDescription": "Indispensáveis para o funcionamento seguro do site e para guardar a sua escolha de cookies. Não requerem consentimento.",
+  "categories": {
+    "functional": {
+      "title": "Cookies funcionais",
+      "description": "Permitem funcionalidades adicionais, como mapas incorporados e a memorização das suas definições.",
+      "purpose": "funcionalidades adicionais"
+    },
+    "analytics": {
+      "title": "Cookies analíticos",
+      "description": "Ajudam-nos a perceber como os visitantes utilizam o site (por exemplo, que páginas são mais visitadas) para o melhorarmos.",
+      "purpose": "a medição de visitas"
+    },
+    "marketing": {
+      "title": "Cookies de publicidade",
+      "description": "Utilizados por parceiros de publicidade e fornecedores de conteúdos incorporados (como vídeos) para mostrar anúncios mais relevantes e medir o seu desempenho. Podem acompanhar as suas visitas a outros sites.",
+      "purpose": "publicidade"
+    }
+  },
+  "moreTitle": "Mais informações",
+  "moreDescription": "Saiba mais sobre cookies e os seus direitos na nossa {policyLink}.",
+  "policyLinkText": "política de cookies",
+  "policyTitle": "Política de cookies",
+  "and": "e",
+  "poweredBy": "Com tecnologia",
+  "revisitLabel": "Definições de cookies",
+  "iframeNotice": "Para mostrar este conteúdo é necessário o seu consentimento para «{category}».",
+  "iframeButton": "Permitir e mostrar",
+  "tableName": "Cookie",
+  "tableProvider": "Fornecedor",
+  "tablePurpose": "Finalidade",
+  "tableDuration": "Duração",
+  "session": "Sessão",
+  "consentCookiePurpose": "Guarda a sua escolha de cookies.",
+  "otherCookiesTitle": "Outros cookies",
+  "otherCookiesNote": "Cookies deste site que a Kockica não reconhece. Contacte o responsável pelo tratamento para mais informações.",
+  "noCookies": "Não foram detetados nesta página cookies que necessitem de consentimento.",
+  "trackerPurposes": {
+    "ga4": "Distingue visitantes e visitas para as estatísticas de utilização do site.",
+    "gtm": "Carrega as etiquetas do site. Não define cookies por si; cada etiqueta respeita a sua escolha.",
+    "googleAds": "Mede que anúncios levam a visitas e conversões e permite o remarketing.",
+    "metaPixel": "Mede anúncios no Facebook e no Instagram e mostra anúncios mais relevantes.",
+    "hotjar": "Regista como os visitantes utilizam as páginas (cliques, deslocamento) para as melhorar.",
+    "clarity": "Regista como os visitantes utilizam as páginas (cliques, deslocamento) para as melhorar.",
+    "linkedinInsight": "Mede anúncios no LinkedIn e cria públicos para eles.",
+    "tiktokPixel": "Mede anúncios no TikTok e mostra anúncios mais relevantes.",
+    "youtube": "Reproduz os vídeos incorporados e pode acompanhar a sua visualização para fins publicitários.",
+    "vimeo": "Reproduz os vídeos incorporados e conta as visualizações.",
+    "googleMaps": "Mostra os mapas incorporados e memoriza as preferências do mapa."
+  }
+}

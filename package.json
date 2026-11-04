@@ -1,6 +1,6 @@
 {
   "name": "@datavallis/consent",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Data Vallis cookie consent: GDPR / ZEKom-2 ready banner, Google Consent Mode v2, service presets and consent log, built on vanilla-cookieconsent.",
   "license": "MIT",
   "author": "Data Vallis d.o.o. <https://datavallis.com>",
@@ -38,7 +38,7 @@
     "data-vallis"
   ],
   "scripts": {
-    "build": "tsup && node scripts/build-css.mjs",
+    "build": "tsup && node scripts/build-css.mjs && node scripts/build-langs.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

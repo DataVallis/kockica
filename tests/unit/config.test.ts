@@ -1,5 +1,10 @@
-import { buildCookieConsentConfig, deepMerge, DVConsentConfigError, resolveConfig } from '../../src/config';
+import { buildCookieConsentConfig, deepMerge, DVConsentConfigError, pickLanguage, resolveConfig } from '../../src/config';
+import { loadLanguage } from '../../src/translations';
 import type { DVConsentConfig } from '../../src/types';
+
+beforeAll(async () => {
+  await loadLanguage('sl');
+});
 
 const base: DVConsentConfig = {
   siteId: 'my-site',
@@ -83,6 +88,18 @@ describe('resolveConfig — defaults', () => {
   });
 });
 
+describe('pickLanguage', () => {
+  const langs = ['en', 'de', 'hr'];
+  it.each([
+    ['document', 'de-AT', 'x', 'de'],
+    ['document', 'fr', 'de', 'en'],
+    ['document', '', 'de', 'en'],
+    ['browser', 'en', 'HR-hr', 'hr'],
+  ] as const)('%s, html lang %j, browser %j → %s', (detect, documentLang, browserLang, expected) => {
+    expect(pickLanguage(langs, detect, { documentLang, browserLang })).toBe(expected);
+  });
+});
+
 describe('buildCookieConsentConfig — compliance defaults', () => {
   const cc = buildCookieConsentConfig(resolveConfig({ ...base, services: ['ga4', 'metaPixel', 'googleMaps'] }), noop);
 
@@ -121,6 +138,13 @@ describe('buildCookieConsentConfig — compliance defaults', () => {
     expect(Object.keys(cc.language.translations)).toEqual(['sl', 'en']);
   });
 
+  it('builds only the page language when told to (one pack per page view)', () => {
+    const one = buildCookieConsentConfig(resolveConfig({ ...base, languages: ['sl', 'en'] }), noop, undefined, 'sl');
+    expect(one.language.default).toBe('sl');
+    expect(one.language.autoDetect).toBeUndefined();
+    expect(Object.keys(one.language.translations)).toEqual(['sl']);
+  });
+
   it('shares consent across subdomains when cookieDomain is set', () => {
     const withDomain = buildCookieConsentConfig(resolveConfig({ ...base, cookieDomain: '.example.com' }), noop);
     expect(withDomain.cookie?.domain).toBe('.example.com');
@@ -130,12 +154,12 @@ describe('buildCookieConsentConfig — compliance defaults', () => {
     const cfg = buildCookieConsentConfig(
       resolveConfig({
         ...base,
-        languages: ['fr'],
-        translations: { fr: { consentModal: { title: 'Cookies sur ce site', acceptAllBtn: 'Tout accepter' } } },
+        languages: ['ja'],
+        translations: { ja: { consentModal: { title: 'Cookies sur ce site', acceptAllBtn: 'Tout accepter' } } },
       }),
       noop,
     );
-    const fr = cfg.language.translations.fr as { consentModal: { title: string; acceptAllBtn: string; acceptNecessaryBtn: string } };
+    const fr = cfg.language.translations.ja as { consentModal: { title: string; acceptAllBtn: string; acceptNecessaryBtn: string } };
     expect(fr.consentModal.title).toBe('Cookies sur ce site');
     expect(fr.consentModal.acceptAllBtn).toBe('Tout accepter');
     expect(fr.consentModal.acceptNecessaryBtn).toBe('Reject all');

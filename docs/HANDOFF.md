@@ -31,6 +31,8 @@ Package only. Demo: `npm run demo` → http://localhost:4321/demo/. CDN after pu
 `https://cdn.jsdelivr.net/npm/@datavallis/consent@0.1/dist/kockica.min.js`.
 
 ## Done
+- 2026-11-04 — TASK-011 (0.3.0): 19 languages, per-page lazy language loading (ADR-023). 257 unit + 78 E2E green. PR on `feat/TASK-011-all-languages`; owner publishes 0.3.0.
+- 2026-11-04 — datavallis.com pilot live (owner, `data-languages="en"`).
 - 2026-11-04 — 0.2.0 published by the owner (npm `latest`, jsDelivr lists it). Registry now: 0.1.1, 0.2.0 (0.1.0 and 0.0.0-stage unpublished). Node 22.18+ required for development (PR #3).
 - 2026-11-04 — TASK-009 (0.2.0): automatic tracker detection + blocking, cookie table shortcode, `googleMode` (owner chose 'advanced'). 155 unit + 36 E2E green. PR on `feat/TASK-009-auto-detect`.
 - 2026-11-04 — 0.1.1 published by the owner (placeholders). Still to do: `npm unpublish` 0.1.0 and 0.0.0-stage.
@@ -52,7 +54,7 @@ Package only. Demo: `npm run demo` → http://localhost:4321/demo/. CDN after pu
 Cookie scanner, dashboard, IAB TCF, geo-targeting (from the original CookieYes-style plan).
 
 ## Next
-Next: TASK-004 pilot on datavallis.com (one script tag, nothing else) → TASK-010 site scanner → TASK-002 consent log service.
+Next: owner merges TASK-011 PR, publishes 0.3.0 → multilingual client site → TASK-004 pilot on datavallis.com (one script tag, nothing else) → TASK-010 site scanner → TASK-002 consent log service.
 Latest TASK: TASK-010 · Latest ADR: ADR-022
 
 ## Open items

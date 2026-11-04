@@ -1,8 +1,8 @@
-import type { BuiltInLanguage, OptionalCategory } from './types';
+import type { OptionalCategory } from './types';
 
 /**
  * Known third-party trackers: how to recognise them (script / iframe URLs), what category they belong to,
- * which cookies they set and what for. Single source of truth for auto-blocking, the banner's categories,
+ * which cookies they set. What each one is for, per language, lives in the language packs (`trackerPurposes`). Single source of truth for auto-blocking, the banner's categories,
  * cookie erasing on reject and the cookie tables.
  *
  * Durations are as documented by each provider (verify when the provider changes them).
@@ -47,7 +47,6 @@ export interface Tracker {
   scripts: RegExp[];
   iframes: RegExp[];
   cookies: TrackerCookie[];
-  purpose: Record<BuiltInLanguage, string>;
   onAccept?: () => void;
   onReject?: () => void;
 }
@@ -77,13 +76,6 @@ export const TRACKERS: readonly Tracker[] = [
       { name: /^_ga_/, display: '_ga_*', duration: years(2), firstParty: true },
       { name: '_gid', display: '_gid', duration: days(1), firstParty: true },
     ],
-    purpose: {
-      en: 'Distinguishes visitors and visits to produce statistics on how the site is used.',
-      sl: 'Razlikuje obiskovalce in obiske za statistiko uporabe strani.',
-      de: 'Unterscheidet Besucher und Besuche, um Statistiken zur Nutzung der Website zu erstellen.',
-      it: 'Distingue visitatori e visite per produrre statistiche sull’uso del sito.',
-      hr: 'Razlikuje posjetitelje i posjete radi statistike korištenja stranice.',
-    },
   },
   {
     id: 'gtm',
@@ -95,13 +87,6 @@ export const TRACKERS: readonly Tracker[] = [
     scripts: [/googletagmanager\.com\/gtm\.js/i],
     iframes: [/googletagmanager\.com\/ns\.html/i],
     cookies: [],
-    purpose: {
-      en: 'Loads the site’s tags. Sets no cookies itself; each tag follows your choice.',
-      sl: 'Nalaga oznake strani. Sam ne nastavlja piškotkov; vsaka oznaka upošteva vašo izbiro.',
-      de: 'Lädt die Tags der Website. Setzt selbst keine Cookies; jedes Tag folgt Ihrer Auswahl.',
-      it: 'Carica i tag del sito. Non imposta cookie; ogni tag rispetta la tua scelta.',
-      hr: 'Učitava oznake stranice. Sam ne postavlja kolačiće; svaka oznaka poštuje vaš izbor.',
-    },
   },
   {
     id: 'googleAds',
@@ -117,13 +102,6 @@ export const TRACKERS: readonly Tracker[] = [
     ],
     iframes: [/doubleclick\.net\//i],
     cookies: [{ name: /^_gcl_/, display: '_gcl_*', duration: months(3), firstParty: true }],
-    purpose: {
-      en: 'Measures which ads lead to visits and conversions and enables remarketing.',
-      sl: 'Meri, kateri oglasi vodijo do obiskov in konverzij, in omogoča ponovno oglaševanje.',
-      de: 'Misst, welche Anzeigen zu Besuchen und Conversions führen, und ermöglicht Remarketing.',
-      it: 'Misura quali annunci portano a visite e conversioni e consente il remarketing.',
-      hr: 'Mjeri koji oglasi dovode do posjeta i konverzija te omogućuje ponovno oglašavanje.',
-    },
   },
   {
     id: 'metaPixel',
@@ -136,13 +114,6 @@ export const TRACKERS: readonly Tracker[] = [
       { name: '_fbp', display: '_fbp', duration: months(3), firstParty: true },
       { name: '_fbc', display: '_fbc', duration: months(3), firstParty: true },
     ],
-    purpose: {
-      en: 'Measures ads on Facebook and Instagram and shows more relevant ads.',
-      sl: 'Meri oglase na Facebooku in Instagramu ter prikazuje ustreznejše oglase.',
-      de: 'Misst Anzeigen auf Facebook und Instagram und zeigt relevantere Anzeigen.',
-      it: 'Misura gli annunci su Facebook e Instagram e mostra annunci più pertinenti.',
-      hr: 'Mjeri oglase na Facebooku i Instagramu te prikazuje relevantnije oglase.',
-    },
     onAccept: () => call('fbq', 'consent', 'grant'),
     onReject: () => call('fbq', 'consent', 'revoke'),
   },
@@ -157,13 +128,6 @@ export const TRACKERS: readonly Tracker[] = [
       { name: /^_hjSessionUser_/, display: '_hjSessionUser_*', duration: years(1), firstParty: true },
       { name: /^_hjSession_/, display: '_hjSession_*', duration: minutes(30), firstParty: true },
     ],
-    purpose: {
-      en: 'Records how visitors use pages (clicks, scrolling) to improve them.',
-      sl: 'Beleži, kako obiskovalci uporabljajo strani (kliki, drsenje), da jih izboljšamo.',
-      de: 'Erfasst, wie Besucher Seiten nutzen (Klicks, Scrollen), um sie zu verbessern.',
-      it: 'Registra come i visitatori usano le pagine (clic, scorrimento) per migliorarle.',
-      hr: 'Bilježi kako posjetitelji koriste stranice (klikovi, pomicanje) radi poboljšanja.',
-    },
   },
   {
     id: 'clarity',
@@ -176,13 +140,6 @@ export const TRACKERS: readonly Tracker[] = [
       { name: '_clck', display: '_clck', duration: years(1), firstParty: true },
       { name: '_clsk', display: '_clsk', duration: days(1), firstParty: true },
     ],
-    purpose: {
-      en: 'Records how visitors use pages (clicks, scrolling) to improve them.',
-      sl: 'Beleži, kako obiskovalci uporabljajo strani (kliki, drsenje), da jih izboljšamo.',
-      de: 'Erfasst, wie Besucher Seiten nutzen (Klicks, Scrollen), um sie zu verbessern.',
-      it: 'Registra come i visitatori usano le pagine (clic, scorrimento) per migliorarle.',
-      hr: 'Bilježi kako posjetitelji koriste stranice (klikovi, pomicanje) radi poboljšanja.',
-    },
     onAccept: () => call('clarity', 'consent', true),
     onReject: () => call('clarity', 'consent', false),
   },
@@ -194,13 +151,6 @@ export const TRACKERS: readonly Tracker[] = [
     scripts: [/snap\.licdn\.com\//i, /px\.ads\.linkedin\.com\//i],
     iframes: [],
     cookies: [{ name: 'li_sugr', display: 'li_sugr', duration: months(3), firstParty: true }],
-    purpose: {
-      en: 'Measures LinkedIn ads and builds audiences for them.',
-      sl: 'Meri oglase na LinkedInu in zanje gradi ciljne skupine.',
-      de: 'Misst LinkedIn-Anzeigen und erstellt Zielgruppen dafür.',
-      it: 'Misura gli annunci LinkedIn e crea pubblici per essi.',
-      hr: 'Mjeri oglase na LinkedInu i za njih gradi ciljne skupine.',
-    },
   },
   {
     id: 'tiktokPixel',
@@ -210,13 +160,6 @@ export const TRACKERS: readonly Tracker[] = [
     scripts: [/analytics\.tiktok\.com\//i],
     iframes: [],
     cookies: [{ name: '_ttp', display: '_ttp', duration: months(13), firstParty: true }],
-    purpose: {
-      en: 'Measures TikTok ads and shows more relevant ads.',
-      sl: 'Meri oglase na TikToku in prikazuje ustreznejše oglase.',
-      de: 'Misst TikTok-Anzeigen und zeigt relevantere Anzeigen.',
-      it: 'Misura gli annunci TikTok e mostra annunci più pertinenti.',
-      hr: 'Mjeri oglase na TikToku i prikazuje relevantnije oglase.',
-    },
   },
   {
     id: 'youtube',
@@ -229,13 +172,6 @@ export const TRACKERS: readonly Tracker[] = [
       { name: 'VISITOR_INFO1_LIVE', display: 'VISITOR_INFO1_LIVE', duration: months(6), firstParty: false },
       { name: 'YSC', display: 'YSC', duration: null, firstParty: false },
     ],
-    purpose: {
-      en: 'Plays embedded videos and may track viewing for advertising.',
-      sl: 'Predvaja vgrajene videe in lahko spremlja ogledovanje za oglaševanje.',
-      de: 'Spielt eingebettete Videos ab und kann das Ansehen für Werbung erfassen.',
-      it: 'Riproduce i video incorporati e può tracciarne la visione a fini pubblicitari.',
-      hr: 'Reproducira ugrađene videozapise i može pratiti gledanje radi oglašavanja.',
-    },
   },
   {
     id: 'vimeo',
@@ -245,13 +181,6 @@ export const TRACKERS: readonly Tracker[] = [
     scripts: [/player\.vimeo\.com\/api/i],
     iframes: [/player\.vimeo\.com\/video\//i],
     cookies: [{ name: 'vuid', display: 'vuid', duration: years(2), firstParty: false }],
-    purpose: {
-      en: 'Plays embedded videos and counts views.',
-      sl: 'Predvaja vgrajene videe in šteje oglede.',
-      de: 'Spielt eingebettete Videos ab und zählt Aufrufe.',
-      it: 'Riproduce i video incorporati e ne conta le visualizzazioni.',
-      hr: 'Reproducira ugrađene videozapise i broji preglede.',
-    },
   },
   {
     id: 'googleMaps',
@@ -261,13 +190,6 @@ export const TRACKERS: readonly Tracker[] = [
     scripts: [/maps\.googleapis\.com\/maps\/api\/js/i],
     iframes: [/google\.[a-z.]+\/maps\/embed/i, /maps\.google\.[a-z.]+\//i],
     cookies: [{ name: 'NID', display: 'NID', duration: months(6), firstParty: false }],
-    purpose: {
-      en: 'Shows embedded maps and remembers map preferences.',
-      sl: 'Prikazuje vgrajene zemljevide in si zapomni nastavitve zemljevida.',
-      de: 'Zeigt eingebettete Karten an und merkt sich Karteneinstellungen.',
-      it: 'Mostra le mappe incorporate e ricorda le preferenze della mappa.',
-      hr: 'Prikazuje ugrađene karte i pamti postavke karte.',
-    },
   },
 ];
 

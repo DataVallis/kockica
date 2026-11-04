@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kockica — languages</title>
+    <!-- Demo only: ?lang=pl sets <html lang> before Kockica reads it, as a multilingual site's template would. -->
+    <script>
+      document.documentElement.lang = new URLSearchParams(location.search).get('lang') || 'en';
+    </script>
+    <script
+      src="../dist/kockica.min.js"
+      data-site-id="demo-languages"
+      data-controller="Example Ltd., Ljubljana"
+      data-policy-url="/cookie-policy"
+      data-languages="en,sl,de,hr,it,fr,es,pt,nl,da,pl,cs,sk,hu,bg,uk,ru,el,sq"
+      data-services="ga4,metaPixel"
+    ></script>
+  </head>
+  <body>
+    <main style="max-width: 40rem; margin: 2rem auto; font: 16px/1.5 system-ui, sans-serif; padding: 0 1rem">
+      <h1>Languages</h1>
+      <p>
+        <a href="?lang=en">en</a> · <a href="?lang=sl">sl</a> · <a href="?lang=de">de</a> · <a href="?lang=hr">hr</a> ·
+        <a href="?lang=it">it</a> · <a href="?lang=fr">fr</a> · <a href="?lang=es">es</a> · <a href="?lang=pt">pt</a> ·
+        <a href="?lang=nl">nl</a> · <a href="?lang=da">da</a> · <a href="?lang=pl">pl</a> · <a href="?lang=cs">cs</a> ·
+        <a href="?lang=sk">sk</a> · <a href="?lang=hu">hu</a> · <a href="?lang=bg">bg</a> · <a href="?lang=uk">uk</a> ·
+        <a href="?lang=ru">ru</a> · <a href="?lang=el">el</a> · <a href="?lang=sq">sq</a>
+      </p>
+      <p>Clear cookies to see the banner again: <a href="#" data-kockica-preferences>Cookie settings</a></p>
+      <div data-kockica-cookie-table></div>
+    </main>
+  </body>
+</html>

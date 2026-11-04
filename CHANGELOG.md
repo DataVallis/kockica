@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 — 2026-11-04
+- **19 built-in languages:** en, sl, de, hr, it, fr, es, pt, nl, da, pl, cs, sk, hu, bg, uk, ru, el, sq (new texts are
+  drafts for native-speaker / lawyer review).
+- A page loads only its own language: English is bundled, the others are separate files (CDN: `lang/<code>.json` next to
+  `kockica.min.js`, ~1.5 KB each; npm: code-split chunks). The CDN script got smaller: 21.7 KB gzip (was 26.2 KB).
+- The banner shows the page's language (`<html lang>`, or the browser language with `autoDetectLanguage: 'browser'`).
+- **Breaking (npm API):** `BUILT_IN_TEXTS` removed; use `BUILT_IN_LANGUAGES`, `EN_TEXTS` and `loadLanguage(code)`.
+  Tracker purposes moved from `TRACKERS[i].purpose` to the language packs (`trackerPurposes`).
+- Development needs Node 22.18+ (`.nvmrc`).
+
 ## 0.2.0 — 2026-11-04
 - **Automatic tracker detection and blocking** (`autoBlock`, default on): GA4, Google Ads, GTM, Meta Pixel, Hotjar,
   Clarity, LinkedIn Insight, TikTok Pixel, YouTube, Vimeo, Google Maps — in HTML and in tags added from JavaScript.

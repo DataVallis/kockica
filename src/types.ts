@@ -7,7 +7,7 @@ export type CategoryName = 'necessary' | OptionalCategory;
 export const OPTIONAL_CATEGORIES: readonly OptionalCategory[] = ['functional', 'analytics', 'marketing'];
 
 /** Languages shipped with the package. Any other language can be added through `translations`. */
-export type BuiltInLanguage = 'sl' | 'en' | 'de' | 'it' | 'hr';
+export type { BuiltInLanguage } from './translations/languages';
 
 import type { TrackerId } from './trackers';
 

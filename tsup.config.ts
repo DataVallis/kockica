@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { defineConfig } from 'tsup';
 
 const { version } = JSON.parse(readFileSync('./package.json', 'utf8')) as { version: string };
@@ -30,5 +31,18 @@ export default defineConfig([
       js: '/*! Kockica — @datavallis/consent (c) Data Vallis d.o.o., MIT. Includes vanilla-cookieconsent (c) 2020-2025 Orest Bida, MIT — https://github.com/orestbida/cookieconsent */',
     },
     outExtension: () => ({ js: '.min.js' }),
+    // Language packs are fetched as lang/<code>.json instead of bundled (ADR-023).
+    esbuildPlugins: [
+      {
+        name: 'kockica-cdn-language-loader',
+        setup(build) {
+          build.onResolve({ filter: /\/translations\/load$|^\.\/load$/ }, (args) =>
+            args.importer.includes('translations') || args.path.includes('translations')
+              ? { path: resolve(dirname(args.importer), args.path.replace(/load$/, 'load-cdn.ts')) }
+              : undefined,
+          );
+        },
+      },
+    ],
   },
 ]);

@@ -14,7 +14,7 @@ First thing in `<head>`, before any other tag:
 
 ```html
 <script
-  src="https://cdn.jsdelivr.net/npm/@datavallis/consent@0.2/dist/kockica.min.js"
+  src="https://cdn.jsdelivr.net/npm/@datavallis/consent@0.3/dist/kockica.min.js"
   data-site-id="my-site"
   data-controller="Example Ltd., Ljubljana"
   data-policy-url="/cookie-policy"
@@ -45,7 +45,8 @@ On your cookie policy page, add the table:
   identical styling (EDPB Cookie Banner Taskforce), controller and purposes named on the first layer (ZEKom-2, art. 225/1).
 - **Withdrawal** as easy as consent: a small single-colour button (Data Vallis cubes) or your own footer link.
 - **Consent log** (optional): one record per choice sent to your endpoint, with no IP or other personal data from the browser.
-- **Languages:** en, sl, de, it, hr built in; add any other language with `translations`.
+- **19 languages built in:** en, sl, de, hr, it, fr, es, pt, nl, da, pl, cs, sk, hu, bg, uk, ru, el, sq. A page loads only
+  its own language (~1.5 KB); add any other language with `translations`.
 
 ### Limits of automatic blocking
 
@@ -118,7 +119,7 @@ In a single-page app, tags your code adds after start-up are caught as well.
 | `siteId` | — (required) | Sent with every log record |
 | `controller.name` | — (required) | Shown in the banner and the cookie table |
 | `policyUrl` | — (required) | Linked from the banner |
-| `languages` | `['sl', 'en']` | First = fallback |
+| `languages` | `['sl', 'en']` | Languages your site has; the banner follows `<html lang>`. First = fallback |
 | `autoDetectLanguage` | `'document'` | Or `'browser'` |
 | `autoBlock` | `true` | Detect and block known trackers |
 | `googleMode` | `'advanced'` | `'basic'` blocks Google tags until consent |
@@ -138,7 +139,9 @@ In a single-page app, tags your code adds after start-up are caught as well.
 | `onChange` | — | `(state) => void` after every choice |
 
 Script tag: the same options as `data-*` attributes (`data-google-mode="basic"`, `data-auto-block="false"`, `data-services="ga4,vimeo"` …).
-Languages without a built-in pack (e.g. `fr`) fall back to English for any text you do not override.
+List only the languages your site really has: the banner speaks the page's language (`<html lang>`), or the first one
+listed if the page's language is not in the list. Languages without a built-in pack (e.g. `ja`) fall back to English for
+any text you do not override. Self-hosting the CDN build? Copy `kockica.min.js`, `style.css` and the `lang/` folder together.
 
 ## Consent log contract
 
@@ -155,7 +158,7 @@ Languages without a built-in pack (e.g. `fr`) fall back to English for any text 
   "language": "en",
   "page": "https://example.com/contact",
   "timestamp": "2026-11-04T09:00:00.000Z",
-  "sdkVersion": "0.2.0"
+  "sdkVersion": "0.3.0"
 }
 ```
 

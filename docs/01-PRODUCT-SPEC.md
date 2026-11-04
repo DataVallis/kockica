@@ -22,7 +22,7 @@
 | Category shown when | a configured service uses it, or it is listed in `categories` |
 | Consent Mode signals | functional → functionality_storage, personalization_storage · analytics → analytics_storage · marketing → ad_storage, ad_user_data, ad_personalization · security_storage always granted |
 | Log `action` | `accept_all` = every offered optional category · `reject_all` = none · `custom` = some |
-| Built-in languages | sl, en, de, it, hr; other languages via `translations` (fallback English) |
+| Built-in languages | 19: en, sl, de, hr, it, fr, es, pt, nl, da, pl, cs, sk, hu, bg, uk, ru, el, sq — English bundled, the rest loaded per page (ADR-023); other languages via `translations` (fallback English) |
 | Branding | "Omogoča Kockica · Data Vallis" credit, nofollow, can be turned off |
 | Revisit button | 36 px, single colour, translucent; can be turned off when the site has a footer link |
 
