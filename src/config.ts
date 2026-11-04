@@ -2,6 +2,7 @@ import type * as CC from 'vanilla-cookieconsent';
 import type { CookieRows } from './cookie-table';
 import { SERVICE_PRESETS, isServiceKey } from './services';
 import { buildTranslation, textsFor } from './translations';
+import { aliasLanguage, normalizeLanguage } from './translations/languages';
 import {
   OPTIONAL_CATEGORIES,
   type CategoryName,
@@ -73,7 +74,7 @@ export function resolveConfig(config: DVConsentConfig): ResolvedConfig {
   ]);
   const categories = OPTIONAL_CATEGORIES.filter((c) => wanted.has(c));
 
-  const languages = (config.languages ?? ['sl', 'en']).map((l) => l.trim().toLowerCase()).filter(Boolean);
+  const languages = (config.languages ?? ['sl', 'en']).map(aliasLanguage).filter(Boolean);
   if (languages.length === 0) throw new DVConsentConfigError('"languages" must contain at least one language.');
 
   const revision = config.revision ?? 0;
@@ -112,7 +113,7 @@ export function resolveConfig(config: DVConsentConfig): ResolvedConfig {
     revisitPosition: config.revisitPosition === 'right' ? 'right' : 'left',
     branding: config.branding ?? true,
     respectGpc: config.respectGpc ?? false,
-    translations: config.translations ?? {},
+    translations: Object.fromEntries(Object.entries(config.translations ?? {}).map(([k, v]) => [aliasLanguage(k), v])),
   };
 }
 
@@ -165,7 +166,7 @@ export function pickLanguage(
   source: { documentLang: string; browserLang: string },
 ): string {
   const raw = detect === 'browser' ? source.browserLang : source.documentLang;
-  const code = (raw || '').slice(0, 2).toLowerCase();
+  const code = normalizeLanguage(raw || '');
   return languages.includes(code) ? code : (languages[0] as string);
 }
 

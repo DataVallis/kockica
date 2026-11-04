@@ -16,7 +16,7 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
 });
 
-const LANGS = ['en', 'sl', 'de', 'hr', 'it', 'fr', 'es', 'pt', 'nl', 'da', 'pl', 'cs', 'sk', 'hu', 'bg', 'uk', 'ru', 'el', 'sq'];
+const LANGS = ['en', 'sl', 'de', 'hr', 'it', 'fr', 'es', 'pt', 'nl', 'da', 'pl', 'cs', 'sk', 'hu', 'bg', 'uk', 'ru', 'el', 'sq', 'sv', 'fi', 'nb'];
 
 for (const lang of LANGS) {
   test(`banner in ${lang}`, async ({ page }) => {
@@ -58,4 +58,9 @@ test('a cookie table added later by a client-side router is filled (Next.js, Rea
   await expect(page.locator('#later table').first()).toBeVisible();
   await expect(page.locator('#later')).toContainText('kockica_consent');
   await expect(page.locator('#later th').first()).toHaveText('Cookie');
+});
+
+test('a Norwegian page marked lang="no" gets the Bokmål pack', async ({ page }) => {
+  await page.goto('/demo/languages.html?lang=no');
+  await expect(page.locator('#cc-main .cm .cm__title')).toHaveText(pack('nb').consentTitle);
 });

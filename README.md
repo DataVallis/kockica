@@ -20,7 +20,7 @@ First thing in `<head>`, before any other tag:
 
 ```html
 <script
-  src="https://cdn.jsdelivr.net/npm/@datavallis/consent@0.3/dist/kockica.min.js"
+  src="https://cdn.jsdelivr.net/npm/@datavallis/consent@0.4/dist/kockica.min.js"
   data-site-id="my-site"
   data-controller="Example Ltd., Ljubljana"
   data-policy-url="/cookie-policy"
@@ -51,7 +51,7 @@ On your cookie policy page, add the table:
   identical styling (EDPB Cookie Banner Taskforce), controller and purposes named on the first layer (ZEKom-2, art. 225/1).
 - **Withdrawal** as easy as consent: a small single-colour button (Data Vallis cubes) or your own footer link.
 - **Consent log** (optional): one record per choice sent to your endpoint, with no IP or other personal data from the browser.
-- **19 languages built in:** en, sl, de, hr, it, fr, es, pt, nl, da, pl, cs, sk, hu, bg, uk, ru, el, sq. A page loads only
+- **22 languages built in:** en, sl, de, hr, it, fr, es, pt, nl, da, pl, cs, sk, hu, bg, uk, ru, el, sq, sv, fi, nb (`no` / `nn` pages get Bokmål). A page loads only
   its own language (~1.5 KB); add any other language with `translations`.
 
 ### Limits of automatic blocking

@@ -1,0 +1,65 @@
+{
+  "consentTitle": "Informasjonskapsler på dette nettstedet",
+  "consentDescription": "Vi bruker nødvendige informasjonskapsler som nettstedet trenger for å fungere. Med ditt samtykke vil vi også bruke informasjonskapsler til {purposes}, inkludert informasjonskapsler fra tredjeparter. Du kan når som helst endre eller trekke tilbake valget ditt med knappen nederst i hjørnet av siden.",
+  "consentDescriptionNecessaryOnly": "Vi bruker bare nødvendige informasjonskapsler som nettstedet trenger for å fungere. De krever ikke samtykke fra deg.",
+  "controllerLine": "Behandlingsansvarlig: {controller}.",
+  "acceptAll": "Godta alle",
+  "rejectAll": "Avvis alle",
+  "preferences": "Innstillinger",
+  "save": "Lagre valg",
+  "close": "Lukk",
+  "serviceCounter": "tjeneste|tjenester",
+  "preferencesTitle": "Innstillinger for informasjonskapsler",
+  "introTitle": "Slik bruker vi informasjonskapsler",
+  "introDescription": "Informasjonskapsler er små filer som et nettsted lagrer i nettleseren din. Velg nedenfor hvilke du tillater. Nødvendige informasjonskapsler er alltid på.",
+  "necessaryTitle": "Nødvendige informasjonskapsler",
+  "necessaryDescription": "Trengs for at nettstedet skal fungere sikkert og huske valget ditt for informasjonskapsler. De krever ikke samtykke.",
+  "categories": {
+    "functional": {
+      "title": "Funksjonelle informasjonskapsler",
+      "description": "Gjør ekstra funksjoner mulig, for eksempel innebygde kart og lagrede innstillinger.",
+      "purpose": "ekstra funksjoner"
+    },
+    "analytics": {
+      "title": "Analyseinformasjonskapsler",
+      "description": "Hjelper oss å forstå hvordan besøkende bruker nettstedet (for eksempel hvilke sider som besøkes mest), slik at vi kan forbedre det.",
+      "purpose": "måling av besøk"
+    },
+    "marketing": {
+      "title": "Markedsføringsinformasjonskapsler",
+      "description": "Brukes av annonsepartnere og leverandører av innebygd innhold (for eksempel videoer) til å vise mer relevante annonser og måle effekten av dem. De kan spore besøkene dine på andre nettsteder.",
+      "purpose": "annonsering"
+    }
+  },
+  "moreTitle": "Mer informasjon",
+  "moreDescription": "Les mer om informasjonskapsler og rettighetene dine i {policyLink}.",
+  "policyLinkText": "retningslinjene våre for informasjonskapsler",
+  "policyTitle": "Retningslinjer for informasjonskapsler",
+  "and": "og",
+  "poweredBy": "Levert av",
+  "revisitLabel": "Innstillinger for informasjonskapsler",
+  "iframeNotice": "Visning av dette innholdet krever samtykke til «{category}».",
+  "iframeButton": "Tillat og vis",
+  "tableName": "Informasjonskapsel",
+  "tableProvider": "Leverandør",
+  "tablePurpose": "Formål",
+  "tableDuration": "Varighet",
+  "session": "Økt",
+  "consentCookiePurpose": "Lagrer valget ditt for informasjonskapsler.",
+  "otherCookiesTitle": "Andre informasjonskapsler",
+  "otherCookiesNote": "Informasjonskapsler på dette nettstedet som Kockica ikke kjenner igjen. Kontakt behandlingsansvarlig for mer informasjon.",
+  "noCookies": "Ingen informasjonskapsler som krever samtykke, ble funnet på denne siden.",
+  "trackerPurposes": {
+    "ga4": "Skiller mellom besøkende og besøk for statistikk over bruken av nettstedet.",
+    "gtm": "Laster inn nettstedets tagger. Setter ingen informasjonskapsler selv; hver tagg følger valget ditt.",
+    "googleAds": "Måler hvilke annonser som fører til besøk og konverteringer, og muliggjør remarketing.",
+    "metaPixel": "Måler annonser på Facebook og Instagram og viser mer relevante annonser.",
+    "hotjar": "Registrerer hvordan besøkende bruker sidene (klikk, rulling) for å forbedre dem.",
+    "clarity": "Registrerer hvordan besøkende bruker sidene (klikk, rulling) for å forbedre dem.",
+    "linkedinInsight": "Måler annonser på LinkedIn og bygger målgrupper for dem.",
+    "tiktokPixel": "Måler annonser på TikTok og viser mer relevante annonser.",
+    "youtube": "Spiller av innebygde videoer og kan spore visninger for annonsering.",
+    "vimeo": "Spiller av innebygde videoer og teller visninger.",
+    "googleMaps": "Viser innebygde kart og husker kartinnstillinger."
+  }
+}

@@ -1,13 +1,13 @@
 # UI and texts — how it works today (Built)
 
 ## Language packs
-19 packs: `src/translations/<lang>.json`, plain `LanguageTexts` (no HTML) including `trackerPurposes` for the cookie
+22 packs: `src/translations/<lang>.json`, plain `LanguageTexts` (no HTML) including `trackerPurposes` for the cookie
 tables. `languages.ts` lists them. English is imported statically (`EN_TEXTS`); `loadLanguage(code)` loads any other pack
 once and never rejects (failure → warning + English). Loader per build (ADR-023): `load.ts` = dynamic `import()` per pack
 (npm, code-split), `load-cdn.ts` = `fetch(<script folder>/lang/<code>.json)`; tsup swaps them for the CDN build and
 `scripts/build-langs.mjs` writes `dist/lang/`.
 
-`initConsent` picks one language per page view (`pickLanguage`: `<html lang>` or browser language if listed, else the
+`initConsent` picks one language per page view (`pickLanguage`, codes normalised by `normalizeLanguage`; Norwegian `no`/`nn` → `nb`: `<html lang>` or browser language if listed, else the
 first configured), starts loading its pack at once and builds the engine config for that language only, at DOM ready
 after the pack arrived. Auto-blocking does not wait for it.
 
