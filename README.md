@@ -163,6 +163,8 @@ The server adds the truncated IP and country. The receiving service is a separat
 
 ## Development
 
+Needs **Node 22.18+** (see `.nvmrc`; `nvm use` picks it up). The published package itself has no Node requirement — it runs in the browser.
+
 ```bash
 npm ci
 npm run check            # lint + typecheck + unit tests + build

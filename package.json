@@ -60,7 +60,11 @@
     "typescript-eslint": "^8.72.1",
     "vitest": "^5.1.0"
   },
-  "engines": {
-    "node": ">=20"
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=22.18.0",
+      "onFail": "error"
+    }
   }
 }
