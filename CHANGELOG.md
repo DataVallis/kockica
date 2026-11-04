@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 — 2026-11-04
+- `AI-INSTALL.md` in the package: step-by-step install procedure for AI coding agents (survey, remove the old banner,
+  install, trackers, policy page, tests, report). README links it, so an npm link is enough to hand the job to an agent.
+- First release published automatically on merge (ADR-024).
+
 ## 0.3.1 — 2026-11-04
 - Fix for single-page apps (Next.js, React Router …): a cookie table (`data-kockica-cookie-table`) or a consent-gated
   iframe that appears after a client-side navigation is now filled / gated right away (was: only on full page loads).
