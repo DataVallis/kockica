@@ -6,8 +6,8 @@ You were asked to add Kockica (`@datavallis/consent`) to a project. Follow these
 package is the full reference (options, Next.js, limits); this file is the procedure.
 
 Kockica is a cookie consent banner: it detects and blocks known trackers until the visitor consents, runs Google
-Consent Mode v2, builds the cookie table for the policy page and speaks 19 languages
-(en, sl, de, hr, it, fr, es, pt, nl, da, pl, cs, sk, hu, bg, uk, ru, el, sq).
+Consent Mode v2, builds the cookie table for the policy page and speaks 22 languages
+(en, sl, de, hr, it, fr, es, pt, nl, da, pl, cs, sk, hu, bg, uk, ru, el, sq, sv, fi, nb; `no` / `nn` map to `nb`).
 
 Work on a branch and deploy to a development/staging environment only. Never deploy to production yourself.
 
@@ -85,7 +85,7 @@ First element in `<head>`:
 
 ```html
 <script
-  src="https://cdn.jsdelivr.net/npm/@datavallis/consent@0.3/dist/kockica.min.js"
+  src="https://cdn.jsdelivr.net/npm/@datavallis/consent@0.4/dist/kockica.min.js"
   data-site-id="my-site"
   data-controller="Example Ltd., Ljubljana"
   data-policy-url="/cookie-policy"
@@ -93,7 +93,7 @@ First element in `<head>`:
 ></script>
 ```
 
-Replace `0.3` with the current major.minor (`npm view @datavallis/consent version`). On multilingual sites, output the page's own policy URL in
+Replace `0.4` with the current major.minor (`npm view @datavallis/consent version`). On multilingual sites, output the page's own policy URL in
 `data-policy-url` from the template. List only languages the site really has.
 
 ## 4. Trackers and embeds

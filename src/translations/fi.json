@@ -1,0 +1,65 @@
+{
+  "consentTitle": "Evästeet tällä sivustolla",
+  "consentDescription": "Käytämme välttämättömiä evästeitä, joita sivusto tarvitsee toimiakseen. Suostumuksellasi käyttäisimme myös muita evästeitä, myös kolmansien osapuolten evästeitä, seuraaviin tarkoituksiin: {purposes}. Voit muuttaa tai peruuttaa valintasi milloin tahansa sivun alakulman painikkeella.",
+  "consentDescriptionNecessaryOnly": "Käytämme vain välttämättömiä evästeitä, joita sivusto tarvitsee toimiakseen. Ne eivät edellytä suostumustasi.",
+  "controllerLine": "Rekisterinpitäjä: {controller}.",
+  "acceptAll": "Hyväksy kaikki",
+  "rejectAll": "Hylkää kaikki",
+  "preferences": "Asetukset",
+  "save": "Tallenna valinta",
+  "close": "Sulje",
+  "serviceCounter": "palvelu|palvelua",
+  "preferencesTitle": "Evästeasetukset",
+  "introTitle": "Miten käytämme evästeitä",
+  "introDescription": "Evästeet ovat pieniä tiedostoja, jotka verkkosivusto tallentaa selaimeesi. Valitse alta, mitkä sallit. Välttämättömät evästeet ovat aina käytössä.",
+  "necessaryTitle": "Välttämättömät evästeet",
+  "necessaryDescription": "Tarvitaan sivuston turvalliseen toimintaan ja evästevalintasi muistamiseen. Eivät edellytä suostumusta.",
+  "categories": {
+    "functional": {
+      "title": "Toiminnalliset evästeet",
+      "description": "Mahdollistavat lisätoimintoja, kuten upotetut kartat ja tallennetut asetukset.",
+      "purpose": "lisätoiminnot"
+    },
+    "analytics": {
+      "title": "Analytiikkaevästeet",
+      "description": "Auttavat meitä ymmärtämään, miten kävijät käyttävät sivustoa (esimerkiksi mitä sivuja katsotaan eniten), jotta voimme parantaa sitä.",
+      "purpose": "kävijämäärien mittaus"
+    },
+    "marketing": {
+      "title": "Markkinointievästeet",
+      "description": "Mainoskumppanit ja upotetun sisällön (kuten videoiden) tarjoajat käyttävät niitä osuvampien mainosten näyttämiseen ja niiden tehon mittaamiseen. Ne voivat seurata käyntejäsi muilla sivustoilla.",
+      "purpose": "mainonta"
+    }
+  },
+  "moreTitle": "Lisätietoja",
+  "moreDescription": "Lue lisää evästeistä ja oikeuksistasi {policyLink}.",
+  "policyLinkText": "evästekäytännöstämme",
+  "policyTitle": "Evästekäytäntö",
+  "and": "ja",
+  "poweredBy": "Palvelun tarjoaa",
+  "revisitLabel": "Evästeasetukset",
+  "iframeNotice": "Tämän sisällön näyttäminen edellyttää suostumusta luokkaan ”{category}”.",
+  "iframeButton": "Salli ja näytä",
+  "tableName": "Eväste",
+  "tableProvider": "Tarjoaja",
+  "tablePurpose": "Tarkoitus",
+  "tableDuration": "Kesto",
+  "session": "Istunto",
+  "consentCookiePurpose": "Tallentaa evästevalintasi.",
+  "otherCookiesTitle": "Muut evästeet",
+  "otherCookiesNote": "Tämän sivuston evästeitä, joita Kockica ei tunnista. Lisätietoja saat rekisterinpitäjältä.",
+  "noCookies": "Tällä sivulla ei havaittu suostumusta edellyttäviä evästeitä.",
+  "trackerPurposes": {
+    "ga4": "Erottaa kävijät ja käynnit sivuston käyttötilastoja varten.",
+    "gtm": "Lataa sivuston tagit. Ei itse aseta evästeitä; jokainen tagi noudattaa valintaasi.",
+    "googleAds": "Mittaa, mitkä mainokset johtavat käynteihin ja konversioihin, ja mahdollistaa uudelleenmarkkinoinnin.",
+    "metaPixel": "Mittaa Facebook- ja Instagram-mainoksia ja näyttää osuvampia mainoksia.",
+    "hotjar": "Tallentaa, miten kävijät käyttävät sivuja (klikkaukset, vieritys), jotta voimme parantaa niitä.",
+    "clarity": "Tallentaa, miten kävijät käyttävät sivuja (klikkaukset, vieritys), jotta voimme parantaa niitä.",
+    "linkedinInsight": "Mittaa LinkedIn-mainoksia ja luo niille kohdeyleisöjä.",
+    "tiktokPixel": "Mittaa TikTok-mainoksia ja näyttää osuvampia mainoksia.",
+    "youtube": "Toistaa upotettuja videoita ja voi seurata katselua mainontaa varten.",
+    "vimeo": "Toistaa upotettuja videoita ja laskee katselukerrat.",
+    "googleMaps": "Näyttää upotetut kartat ja muistaa kartan asetukset."
+  }
+}

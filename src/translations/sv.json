@@ -1,0 +1,65 @@
+{
+  "consentTitle": "Cookies på den här webbplatsen",
+  "consentDescription": "Vi använder nödvändiga cookies som webbplatsen behöver för att fungera. Med ditt samtycke skulle vi också använda cookies för {purposes}, inklusive cookies från tredje part. Du kan när som helst ändra eller återkalla ditt val med knappen i sidans nedre hörn.",
+  "consentDescriptionNecessaryOnly": "Vi använder bara nödvändiga cookies som webbplatsen behöver för att fungera. De kräver inte ditt samtycke.",
+  "controllerLine": "Personuppgiftsansvarig: {controller}.",
+  "acceptAll": "Godkänn alla",
+  "rejectAll": "Avvisa alla",
+  "preferences": "Inställningar",
+  "save": "Spara val",
+  "close": "Stäng",
+  "serviceCounter": "tjänst|tjänster",
+  "preferencesTitle": "Cookieinställningar",
+  "introTitle": "Så använder vi cookies",
+  "introDescription": "Cookies är små filer som en webbplats sparar i din webbläsare. Välj nedan vilka du tillåter. Nödvändiga cookies är alltid på.",
+  "necessaryTitle": "Nödvändiga cookies",
+  "necessaryDescription": "Krävs för att webbplatsen ska fungera säkert och komma ihåg ditt cookieval. De kräver inte samtycke.",
+  "categories": {
+    "functional": {
+      "title": "Funktionella cookies",
+      "description": "Möjliggör extra funktioner, till exempel inbäddade kartor och sparade inställningar.",
+      "purpose": "extra funktioner"
+    },
+    "analytics": {
+      "title": "Analyscookies",
+      "description": "Hjälper oss att förstå hur besökare använder webbplatsen (till exempel vilka sidor som besöks mest) så att vi kan förbättra den.",
+      "purpose": "besöksmätning"
+    },
+    "marketing": {
+      "title": "Marknadsföringscookies",
+      "description": "Används av annonspartner och leverantörer av inbäddat innehåll (till exempel videor) för att visa mer relevanta annonser och mäta deras effekt. De kan följa dina besök på andra webbplatser.",
+      "purpose": "annonsering"
+    }
+  },
+  "moreTitle": "Mer information",
+  "moreDescription": "Läs mer om cookies och dina rättigheter i vår {policyLink}.",
+  "policyLinkText": "cookiepolicy",
+  "policyTitle": "Cookiepolicy",
+  "and": "och",
+  "poweredBy": "Drivs av",
+  "revisitLabel": "Cookieinställningar",
+  "iframeNotice": "För att visa detta innehåll krävs samtycke till ”{category}”.",
+  "iframeButton": "Tillåt och visa",
+  "tableName": "Cookie",
+  "tableProvider": "Leverantör",
+  "tablePurpose": "Syfte",
+  "tableDuration": "Lagringstid",
+  "session": "Session",
+  "consentCookiePurpose": "Sparar ditt cookieval.",
+  "otherCookiesTitle": "Övriga cookies",
+  "otherCookiesNote": "Cookies på den här webbplatsen som Kockica inte känner igen. Kontakta den personuppgiftsansvarige för mer information.",
+  "noCookies": "Inga cookies som kräver samtycke hittades på den här sidan.",
+  "trackerPurposes": {
+    "ga4": "Skiljer på besökare och besök för statistik över hur webbplatsen används.",
+    "gtm": "Laddar webbplatsens taggar. Sätter inga cookies själv; varje tagg följer ditt val.",
+    "googleAds": "Mäter vilka annonser som leder till besök och konverteringar och möjliggör retargeting.",
+    "metaPixel": "Mäter annonser på Facebook och Instagram och visar mer relevanta annonser.",
+    "hotjar": "Registrerar hur besökare använder sidorna (klick, scrollning) för att förbättra dem.",
+    "clarity": "Registrerar hur besökare använder sidorna (klick, scrollning) för att förbättra dem.",
+    "linkedinInsight": "Mäter annonser på LinkedIn och bygger målgrupper för dem.",
+    "tiktokPixel": "Mäter annonser på TikTok och visar mer relevanta annonser.",
+    "youtube": "Spelar upp inbäddade videor och kan följa tittandet för annonsering.",
+    "vimeo": "Spelar upp inbäddade videor och räknar visningar.",
+    "googleMaps": "Visar inbäddade kartor och kommer ihåg kartinställningar."
+  }
+}

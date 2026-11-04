@@ -100,6 +100,20 @@ describe('pickLanguage', () => {
   });
 });
 
+describe('Norwegian codes', () => {
+  it.each([
+    ['no', 'nb'],
+    ['nn-NO', 'nb'],
+    ['nb-NO', 'nb'],
+  ])('<html lang="%s"> shows the Bokmål pack', (documentLang, expected) => {
+    expect(pickLanguage(['en', 'nb'], 'document', { documentLang, browserLang: '' })).toBe(expected);
+  });
+
+  it('accepts "no" in the site\'s language list as Bokmål', () => {
+    expect(resolveConfig({ ...base, languages: ['en', 'no', 'nb'] }).languages).toEqual(['en', 'nb']);
+  });
+});
+
 describe('buildCookieConsentConfig — compliance defaults', () => {
   const cc = buildCookieConsentConfig(resolveConfig({ ...base, services: ['ga4', 'metaPixel', 'googleMaps'] }), noop);
 

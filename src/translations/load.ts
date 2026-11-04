@@ -24,6 +24,9 @@ const PACKS: Record<Exclude<BuiltInLanguage, 'en'>, () => Promise<{ default: unk
   ru: () => import('./ru.json'),
   el: () => import('./el.json'),
   sq: () => import('./sq.json'),
+  sv: () => import('./sv.json'),
+  fi: () => import('./fi.json'),
+  nb: () => import('./nb.json'),
 };
 
 export function importPack(code: Exclude<BuiltInLanguage, 'en'>): Promise<LanguageTexts> {
