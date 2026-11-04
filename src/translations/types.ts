@@ -44,4 +44,15 @@ export interface LanguageTexts {
   /** Shown instead of a blocked iframe. {category} = the category title. */
   iframeNotice: string;
   iframeButton: string;
+  /** Cookie table column headers. */
+  tableName: string;
+  tableProvider: string;
+  tablePurpose: string;
+  tableDuration: string;
+  /** Duration label for cookies deleted when the browser closes. */
+  session: string;
+  consentCookiePurpose: string;
+  otherCookiesTitle: string;
+  otherCookiesNote: string;
+  noCookies: string;
 }

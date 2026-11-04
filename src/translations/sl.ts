@@ -49,4 +49,13 @@ export const sl: LanguageTexts = {
   revisitLabel: 'Nastavitve piškotkov',
   iframeNotice: 'Za prikaz te vsebine je potrebna privolitev za kategorijo »{category}«.',
   iframeButton: 'Dovoli in prikaži',
+  tableName: 'Piškotek',
+  tableProvider: 'Ponudnik',
+  tablePurpose: 'Namen',
+  tableDuration: 'Trajanje',
+  session: 'Seja',
+  consentCookiePurpose: 'Shrani vašo izbiro o piškotkih.',
+  otherCookiesTitle: 'Drugi piškotki',
+  otherCookiesNote: 'Piškotki te strani, ki jih Kockica ne prepozna. Za podrobnosti se obrnite na upravljavca.',
+  noCookies: 'Na tej strani nismo zaznali piškotkov, ki bi potrebovali privolitev.',
 };

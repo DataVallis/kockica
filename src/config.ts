@@ -1,4 +1,5 @@
 import type * as CC from 'vanilla-cookieconsent';
+import type { CookieRows } from './cookie-table';
 import { SERVICE_PRESETS, isServiceKey } from './services';
 import { buildTranslation, textsFor } from './translations';
 import {
@@ -22,6 +23,10 @@ export interface ResolvedConfig {
   services: ServiceKey[];
   /** Optional categories shown, in fixed order: functional, analytics, marketing. */
   categories: OptionalCategory[];
+  /** Categories the site listed itself (kept when detected trackers are merged in). */
+  explicitCategories: OptionalCategory[];
+  autoBlock: boolean;
+  googleMode: 'advanced' | 'basic';
   consentMode: boolean;
   logEndpoint: string | null;
   revision: number;
@@ -93,6 +98,9 @@ export function resolveConfig(config: DVConsentConfig): ResolvedConfig {
     autoDetectLanguage: config.autoDetectLanguage ?? 'document',
     services: [...new Set(services)],
     categories,
+    explicitCategories: OPTIONAL_CATEGORIES.filter((c) => (config.categories ?? []).includes(c)),
+    autoBlock: config.autoBlock ?? true,
+    googleMode: config.googleMode === 'basic' ? 'basic' : 'advanced',
     consentMode: config.consentMode ?? true,
     logEndpoint,
     revision,
@@ -106,6 +114,20 @@ export function resolveConfig(config: DVConsentConfig): ResolvedConfig {
     respectGpc: config.respectGpc ?? false,
     translations: config.translations ?? {},
   };
+}
+
+/**
+ * Merge trackers detected on the page into the config: their services and categories are offered in the banner.
+ * Google Tag Manager can carry any tag, so it brings in analytics and marketing.
+ */
+export function withDetected(resolved: ResolvedConfig, detected: readonly ServiceKey[]): ResolvedConfig {
+  const services = [...new Set([...resolved.services, ...detected])];
+  const wanted = new Set<OptionalCategory>([...resolved.explicitCategories, ...services.map((s) => SERVICE_PRESETS[s].category)]);
+  if (services.includes('gtm')) {
+    wanted.add('analytics');
+    wanted.add('marketing');
+  }
+  return { ...resolved, services, categories: OPTIONAL_CATEGORIES.filter((c) => wanted.has(c)) };
 }
 
 /** Recursively merge plain objects; arrays and primitives in `override` replace the base. */
@@ -134,7 +156,11 @@ export interface Callbacks {
 }
 
 /** Build the vanilla-cookieconsent config. Pure: no DOM access, so it is unit-tested directly. */
-export function buildCookieConsentConfig(resolved: ResolvedConfig, callbacks: Callbacks): CC.CookieConsentConfig {
+export function buildCookieConsentConfig(
+  resolved: ResolvedConfig,
+  callbacks: Callbacks,
+  cookieRows?: (language: string) => CookieRows,
+): CC.CookieConsentConfig {
   const categories: Record<string, CC.Category> = {
     necessary: { enabled: true, readOnly: true },
   };
@@ -167,6 +193,7 @@ export function buildCookieConsentConfig(resolved: ResolvedConfig, callbacks: Ca
       policyUrl: resolved.policyUrl,
       categories: resolved.categories,
       branding: resolved.branding,
+      ...(cookieRows ? { cookieRows: cookieRows(lang) } : {}),
     });
     translations[lang] = deepMerge(base, resolved.translations[lang]);
   }

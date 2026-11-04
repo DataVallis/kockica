@@ -48,4 +48,13 @@ export const hr: LanguageTexts = {
   revisitLabel: 'Postavke kolačića',
   iframeNotice: 'Za prikaz ovog sadržaja potrebna je privola za kategoriju „{category}”.',
   iframeButton: 'Dopusti i prikaži',
+  tableName: 'Kolačić',
+  tableProvider: 'Pružatelj',
+  tablePurpose: 'Svrha',
+  tableDuration: 'Trajanje',
+  session: 'Sesija',
+  consentCookiePurpose: 'Sprema vaš izbor o kolačićima.',
+  otherCookiesTitle: 'Ostali kolačići',
+  otherCookiesNote: 'Kolačići ove stranice koje Kockica ne prepoznaje. Za pojedinosti se obratite voditelju obrade.',
+  noCookies: 'Na ovoj stranici nisu otkriveni kolačići za koje je potrebna privola.',
 };

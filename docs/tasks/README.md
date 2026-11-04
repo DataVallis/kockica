@@ -10,5 +10,7 @@
 | TASK-006 | `@datavallis/consent-react`: `<ConsentGate>`, `useConsent()`, Next.js SSR (no banner flicker for returning visitors) | 001 | Planned |
 | TASK-007 | Cookie table per category in the second layer (from presets + site-specific cookies) | 001 | Planned |
 | TASK-008 | WordPress plugin (thin wrapper around the CDN build) | 003 | Planned |
+| TASK-009 | Automatic tracker detection + blocking, cookie table shortcode, `googleMode` (0.2.0) | 001 | DONE (PR) |
+| TASK-010 | Site scanner: crawl all pages (Playwright), publish the full cookie list as JSON the table can read | 009 | Planned |
 
-Latest TASK: TASK-008 · Latest ADR: ADR-017
+Latest TASK: TASK-010 · Latest ADR: ADR-022

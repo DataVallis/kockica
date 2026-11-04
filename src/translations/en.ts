@@ -48,4 +48,13 @@ export const en: LanguageTexts = {
   revisitLabel: 'Cookie settings',
   iframeNotice: 'Showing this content requires consent to “{category}”.',
   iframeButton: 'Allow and show',
+  tableName: 'Cookie',
+  tableProvider: 'Provider',
+  tablePurpose: 'Purpose',
+  tableDuration: 'Duration',
+  session: 'Session',
+  consentCookiePurpose: 'Stores your cookie choice.',
+  otherCookiesTitle: 'Other cookies',
+  otherCookiesNote: 'Cookies on this site that Kockica does not recognise. Contact the controller for details.',
+  noCookies: 'No cookies that need consent were detected on this page.',
 };
