@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kockica — demo</title>
+
+    <!-- 1. Kockica: first in <head>, before any tag it controls. -->
+    <script
+      src="../dist/kockica.min.js"
+      data-site-id="demo"
+      data-controller="Data Vallis d.o.o., Maribor"
+      data-policy-url="/demo/politika-piskotkov.html"
+      data-languages="sl,en,de,it,hr"
+      data-services="ga4,metaPixel,youtube"
+      data-log-endpoint="http://localhost:4321/log"
+    ></script>
+
+    <!-- 2. Scripts that set cookies: type="text/plain" + data-category. They run only after consent. -->
+    <script type="text/plain" data-category="analytics" data-service="ga4" src="./fake-analytics.js"></script>
+    <script type="text/plain" data-category="marketing" data-service="metaPixel" src="./fake-pixel.js"></script>
+
+    <style>
+      body { font: 16px/1.5 system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; color: #141a26; }
+      code { background: #f2f4f8; padding: 2px 4px; border-radius: 4px; overflow-wrap: anywhere; }
+      iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; }
+      .status { padding: 12px; background: #f2f4f8; border-radius: 8px; }
+    </style>
+  </head>
+  <body>
+    <h1>Kockica</h1>
+    <p>Demo stran. Analitika in »Meta Pixel« sta lažna skripta, ki nastavita piškotek, ko ju dovolite.</p>
+
+    <p class="status">Piškotki strani: <code id="cookies">—</code></p>
+    <p><button type="button" id="open-prefs">Odpri nastavitve piškotkov</button></p>
+
+    <h2>Vgrajen video (oglaševalska kategorija)</h2>
+    <iframe data-kockica-category="marketing" data-src="./embed.html" title="Demo video"></iframe>
+    <div style="height: 80vh" aria-hidden="true"></div>
+
+    <footer style="margin-top: 24px; font-size: 14px">
+      © Demo · <a href="#" data-kockica-preferences>Nastavitve piškotkov</a>
+    </footer>
+
+    <script>
+      const out = document.getElementById('cookies');
+      const render = () => { out.textContent = document.cookie || '(brez)'; };
+      render();
+      setInterval(render, 500);
+      document.getElementById('open-prefs').addEventListener('click', () => window.Kockica.getApi()?.showPreferences());
+    </script>
+  </body>
+</html>

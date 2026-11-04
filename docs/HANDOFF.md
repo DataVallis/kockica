@@ -1,0 +1,54 @@
+# Handoff — state as of 2026-11-04 10:20 (Europe/Ljubljana)
+
+Product: **Kockica** — cookie consent by Data Vallis. npm package: `@datavallis/consent`.
+
+## Working mode
+**Proposed: Mode A (supervised)** — the owner creates the repo, commits, pushes, merges and publishes. Not yet confirmed.
+The agent asks the owner only for: accounts (GitHub, npm, DNS), secrets, product decisions, anything irreversible.
+
+## Git and CI specifics
+- Repository not created yet. Default branch will be `dev`; flow `feat/* → dev → main`; releases are tags `v*` on `main`.
+- CI: `.github/workflows/ci.yml` — npm ci, lint, typecheck, unit, build, bundle-size guard (≤ 25 KB gzip), Playwright E2E.
+- Release: `.github/workflows/release.yml` — npm trusted publishing (OIDC), no token. Setup in `docs/runbooks/publish-npm.md`.
+- Deny-list for agents: `npm publish`, DNS, ssh, `.env*`.
+
+## When to suggest a new session
+After 0.1.0 is published and the pilot site runs it, or ~3 hours of work.
+
+## Bootstrap a fresh session
+```bash
+npm ci
+npm run check
+npx playwright install chromium   # or: PW_CHANNEL=chrome with Google Chrome installed
+npm run test:e2e
+```
+Known quirk: E2E overrides `navigator.webdriver`, otherwise `hideFromBots` hides the banner.
+
+## Repo / environments
+Package only. Demo: `npm run demo` → http://localhost:4321/demo/. CDN after publish:
+`https://cdn.jsdelivr.net/npm/@datavallis/consent@0.1/dist/kockica.min.js`.
+
+## Done
+- 2026-11-04 — Kockica rename (ADR-014, ADR-016), discreet single-colour revisit button + footer-link option (ADR-015), release workflow (ADR-017). 88 unit + 20 E2E green.
+- 2026-11-04 — TASK-005: official cubes mark (colour, black, white in `assets/`), palette from the logo.
+- 2026-11-04 — TASK-001: package 0.1.0, compliance suite, docs. Feedback: `docs/tasks/TASK-001.feedback.md`.
+
+## Owner's open actions
+1. Create the GitHub repo (e.g. `datavallis/kockica`), push this folder, default branch `dev`. Check: first CI run is green.
+2. ~~npm organisation `@datavallis`~~ — done (davidtacer, 2FA on).
+3. First npm publish by hand, then connect trusted publishing — `docs/runbooks/publish-npm.md` §1–2.
+4. Lawyer review of the sl/en banner texts (`src/translations/sl.ts`, `en.ts`).
+5. Confirm working mode A/B and the `respectGpc` default (ADR-013).
+6. Approve the dependencies listed in the TASK-001 feedback.
+7. Later: DNS for `kockica.datavallis.com` (docs + demo page), then switch `CREDIT_URL`.
+
+## Parked ideas
+Cookie scanner, dashboard, IAB TCF, geo-targeting (from the original CookieYes-style plan).
+
+## Next
+TASK-003 publish (owner, runbook ready) → TASK-004 pilot on datavallis.com and Beachrex → TASK-002 consent log service.
+Latest TASK: TASK-008 · Latest ADR: ADR-017
+
+## Open items
+- Beachrex needs 10 more languages beyond the 5 built in.
+- Credit link points to datavallis.com until the subdomain exists.

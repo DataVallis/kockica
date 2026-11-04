@@ -1,0 +1,30 @@
+name: Release
+
+# Publishes @datavallis/consent to npm when a tag like v0.1.1 is pushed.
+# Uses npm trusted publishing (OIDC): no NPM_TOKEN secret. Set up once on npmjs.com — see docs/runbooks/publish-npm.md.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write # required for npm trusted publishing
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: npm ≥ 11.5.1 (needed for trusted publishing)
+        run: npm install -g npm@latest
+      - run: npm ci
+      - name: Tag must match package.json version
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm run check
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npm publish --access public

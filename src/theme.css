@@ -1,0 +1,180 @@
+/*
+ * Kockica (Data Vallis) theme for vanilla-cookieconsent (#cc-main) + revisit button + iframe placeholders.
+ * Colours are tokens; override any --kockica-* variable on :root to match a client's brand.
+ * Palette from the Data Vallis cubes mark (#1db682 teal, #84d860 green, #feef2f yellow).
+ * Contrast (WCAG 2.2): dark text on #1db682 = 6.7:1, on #84d860 = 9.9:1; #0f7a57 on white = 5.3:1.
+ * White text on the brand teal is only 2.6:1, so buttons use dark text.
+ */
+:root {
+  --kockica-primary: #1db682;
+  --kockica-primary-hover: #84d860;
+  --kockica-on-primary: #141a26;
+  /* Darker teal for links, toggles and focus: needs ≥ 3:1 (UI) / 4.5:1 (text) against white. */
+  --kockica-strong: #0f7a57;
+  --kockica-surface: #ffffff;
+  --kockica-surface-alt: #f2f4f8;
+  --kockica-text: #141a26;
+  --kockica-text-muted: #4a5468;
+  --kockica-border: #d5dae4;
+  --kockica-radius: 10px;
+  --kockica-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --kockica-focus: #0f7a57;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-kockica-theme='light']) {
+    --kockica-primary: #1db682;
+    --kockica-primary-hover: #84d860;
+    --kockica-on-primary: #0b1020;
+    --kockica-strong: #84d860;
+    --kockica-focus: #84d860;
+    --kockica-surface: #151a24;
+    --kockica-surface-alt: #1e2533;
+    --kockica-text: #eef1f7;
+    --kockica-text-muted: #aab3c5;
+    --kockica-border: #323b4d;
+  }
+}
+
+#cc-main {
+  --cc-font-family: var(--kockica-font);
+  --cc-modal-border-radius: var(--kockica-radius);
+  --cc-btn-border-radius: calc(var(--kockica-radius) - 4px);
+  --cc-bg: var(--kockica-surface);
+  --cc-primary-color: var(--kockica-text);
+  --cc-secondary-color: var(--kockica-text-muted);
+  --cc-link-color: var(--kockica-strong);
+  --cc-separator-border-color: var(--kockica-border);
+  --cc-footer-bg: var(--kockica-surface-alt);
+  --cc-footer-color: var(--kockica-text-muted);
+  --cc-footer-border-color: var(--kockica-border);
+
+  /* Equal weight: accept and reject use the same style (equalWeightButtons also makes them both primary). */
+  --cc-btn-primary-bg: var(--kockica-primary);
+  --cc-btn-primary-color: var(--kockica-on-primary);
+  --cc-btn-primary-border-color: var(--kockica-primary);
+  --cc-btn-primary-hover-bg: var(--kockica-primary-hover);
+  --cc-btn-primary-hover-color: var(--kockica-on-primary);
+  --cc-btn-primary-hover-border-color: var(--kockica-primary-hover);
+  --cc-btn-secondary-bg: var(--kockica-surface-alt);
+  --cc-btn-secondary-color: var(--kockica-text);
+  --cc-btn-secondary-border-color: var(--kockica-border);
+  --cc-btn-secondary-hover-bg: var(--kockica-border);
+  --cc-btn-secondary-hover-color: var(--kockica-text);
+  --cc-btn-secondary-hover-border-color: var(--kockica-border);
+
+  --cc-toggle-on-bg: var(--kockica-strong);
+  --cc-toggle-off-bg: var(--kockica-text-muted);
+  --cc-toggle-readonly-bg: var(--kockica-border);
+  --cc-cookie-category-block-bg: var(--kockica-surface-alt);
+  --cc-cookie-category-block-border: var(--kockica-border);
+  --cc-cookie-category-block-hover-bg: var(--kockica-border);
+  --cc-cookie-category-block-hover-border: var(--kockica-border);
+  --cc-cookie-category-expanded-block-bg: var(--kockica-surface-alt);
+  --cc-cookie-category-expanded-block-hover-bg: var(--kockica-border);
+}
+
+#cc-main .kockica-credit {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+#cc-main .kockica-credit a {
+  font-weight: 600;
+}
+
+.kockica-revisit {
+  /* Deliberately quiet: small, single-colour, no shadow. Override the --kockica-revisit-* tokens per site. */
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2147483000;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--kockica-revisit-border, rgba(20, 26, 38, 0.12));
+  border-radius: 50%;
+  background: var(--kockica-revisit-bg, rgba(255, 255, 255, 0.8));
+  /* #5b6475 on white = 5.9:1, above the 3:1 needed for a control (WCAG 1.4.11). */
+  color: var(--kockica-revisit-color, #5b6475);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.kockica-revisit--right {
+  left: auto;
+  right: 12px;
+}
+
+.kockica-revisit svg {
+  width: 20px;
+  height: auto;
+  transform: translateY(-1px);
+}
+
+.kockica-revisit:hover {
+  color: var(--kockica-text);
+  border-color: var(--kockica-border);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-kockica-theme='light']) .kockica-revisit {
+    --kockica-revisit-bg: rgba(21, 26, 36, 0.8);
+    --kockica-revisit-border: rgba(238, 241, 247, 0.14);
+    --kockica-revisit-color: #aab3c5;
+  }
+}
+
+.kockica-revisit:focus-visible,
+.kockica-iframe-placeholder button:focus-visible {
+  outline: 3px solid var(--kockica-focus);
+  outline-offset: 2px;
+}
+
+.kockica-iframe-placeholder {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  min-height: 200px;
+  padding: 24px;
+  border: 1px dashed var(--kockica-border);
+  border-radius: var(--kockica-radius);
+  background: var(--kockica-surface-alt);
+  color: var(--kockica-text);
+  font-family: var(--kockica-font);
+  text-align: center;
+}
+
+.kockica-iframe-placeholder p {
+  margin: 0;
+  max-width: 40ch;
+}
+
+.kockica-iframe-placeholder button {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: calc(var(--kockica-radius) - 4px);
+  background: var(--kockica-primary);
+  color: var(--kockica-on-primary);
+  font: 600 14px/1 var(--kockica-font);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cc-main {
+    --cc-modal-transition-duration: 0s;
+  }
+  .kockica-revisit {
+    transition: none;
+  }
+}
+
+@media print {
+  .kockica-revisit {
+    display: none;
+  }
+}
