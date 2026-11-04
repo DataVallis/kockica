@@ -18,20 +18,24 @@ jsDelivr may answer "Failed to fetch version info" for a few minutes after the v
 404). unpkg works at once: `https://unpkg.com/@datavallis/consent@<version>/dist/kockica.min.js`. To refresh jsDelivr open
 `https://purge.jsdelivr.net/npm/@datavallis/consent@<version>/dist/kockica.min.js`.
 
-## 2. Connect GitHub Actions (trusted publishing) — once
-1. https://www.npmjs.com/package/@datavallis/consent → **Settings** → **Trusted publishing** → **GitHub Actions**.
-2. Organization or user: your GitHub account/org · Repository: the repo name · Workflow filename: `release.yml`.
-3. Save. The first publish through it must happen within 2 days, or the connection expires.
-4. Optional, same page: "Require two-factor authentication and disallow tokens" so only the workflow can publish.
+## 2. Connect GitHub Actions (trusted publishing) — once (done 2026-11-04)
+1. https://www.npmjs.com/package/@datavallis/consent → **Settings** → **Trusted Publisher** → **GitHub Actions**.
+2. Organization or user `DataVallis` · Repository `kockica` · Workflow filename `release.yml` · Environment empty.
+3. **Allowed actions: tick "Allow npm publish"** (the workflow runs `npm publish`; without it the publisher may only
+   stage). "Allow npm dist-tag" stays off.
+4. Set up connection. The fields cannot be edited later (delete and recreate instead).
+5. After the first successful workflow publish: Publishing access → "Require two-factor authentication and disallow
+   bypass 2fa tokens", so only the workflow or the owner with 2FA can publish.
 
 Provenance is added automatically when the GitHub repository is **public**; with a private repo the package still publishes, without provenance.
 
 ## 3. Every later release
-```bash
-npm version patch              # 0.1.0 → 0.1.1, creates commit + tag v0.1.1
-git push origin main --follow-tags
-```
-The `Release` workflow checks that the tag matches `package.json`, runs all tests, and publishes.
+1. The agent's PR bumps `version` in `package.json` and adds the CHANGELOG entry; the owner merges it into `dev`.
+2. Owner: https://github.com/DataVallis/kockica/releases/new → tag `v<version>` (create new tag) → target `dev` →
+   title `v<version>` → **Publish release**.
+3. The `Release` workflow checks that the tag matches `package.json`, runs unit + E2E tests, and publishes.
+   Progress: GitHub → Actions → Release. A mismatch or a failing test publishes nothing.
+4. jsDelivr: purge `@<major.minor>` only for a patch inside an existing minor (section 4).
 
 ## Never put real client names in README or examples
 The README is published on npmjs.com with every version and cannot be edited afterwards. Use `my-site`, `Primer d.o.o.`, `example.com`.
