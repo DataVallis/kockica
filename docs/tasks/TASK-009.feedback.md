@@ -50,3 +50,22 @@ None.
 ## Open questions / risks
 - `googleMode: 'advanced'` default is the owner's product decision (ADR-019); some DPAs view cookieless pings critically.
 - Unknown trackers are not auto-blocked; the database needs care as vendors change URLs.
+
+## Review round 1 — CI on PR #2 (2026-11-04)
+CI failed on **mobile only**: "Settings" could not be clicked; with `actionTimeout` the log showed "Accept all … intercepts
+pointer events". Reproduced locally with CI's wider font (DejaVu): the new cookie table made the page wider than the
+phone, the browser zoomed out and the fixed banner ran off the bottom and right edge (footer with policy link hidden).
+
+Fix:
+- table wrapped in `.kockica-cookie-table__scroll` (own horizontal scroll) + basic table styles in `theme.css`;
+- first layer capped at the screen height and scrolls inside itself (`#cc-main .cm { max-height: …dvh }`).
+- Regression test "the generated cookie table never makes the page wider than the screen" at 320 px width.
+
+Deliberate break: scroll box removed → desktop ✘ + mobile ✘ (2 failed) → restored → 6 passed (`--repeat-each=3`).
+The first version of that test measured during the banner's slide-in animation and passed on a broken build; fixed by
+polling until the banner settles and by measuring `scrollWidth − clientWidth` (phones grow `innerWidth` with overflow).
+
+Outputs after the fix (this session):
+    npm run check → Tests 155 passed (155) · Start at 11:54:39 · CHECK_EXIT=0
+    PW_CHANNEL=chrome npx playwright test → 38 passed · E2E_EXIT=0
+    gzip dist/kockica.min.js → 26227 bytes

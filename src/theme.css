@@ -74,6 +74,22 @@
   --cc-cookie-category-expanded-block-hover-bg: var(--kockica-border);
 }
 
+/*
+ * Never taller than the screen: on small phones or with large text the first layer would otherwise run off the bottom,
+ * hiding buttons and the policy link. The box scrolls inside itself instead.
+ */
+#cc-main .cm {
+  max-height: calc(100vh - 2 * var(--cc-modal-margin, 1rem));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@supports (height: 100dvh) {
+  #cc-main .cm {
+    max-height: calc(100dvh - 2 * var(--cc-modal-margin, 1rem));
+  }
+}
+
 #cc-main .kockica-credit {
   margin-left: auto;
   white-space: nowrap;
@@ -162,6 +178,35 @@
   color: var(--kockica-on-primary);
   font: 600 14px/1 var(--kockica-font);
   cursor: pointer;
+}
+
+/* Cookie table shortcode: inherits the site's font and colours; only structure is set here. */
+.kockica-cookie-table__scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.kockica-cookie-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+
+.kockica-cookie-table th,
+.kockica-cookie-table td {
+  padding: 0.5em 0.75em;
+  border-bottom: 1px solid var(--kockica-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.kockica-cookie-table td:first-child code {
+  white-space: nowrap;
+}
+
+.kockica-cookie-table td:nth-child(3) {
+  min-width: 14em;
 }
 
 @media (prefers-reduced-motion: reduce) {

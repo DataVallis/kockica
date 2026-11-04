@@ -110,7 +110,8 @@ export function renderTableHtml(rows: CookieRows, language: string): string {
     const note = category === 'other' ? `<p>${escapeHtml(t.otherCookiesNote)}</p>` : '';
     parts.push(
       `<section class="kockica-cookie-table__group" data-category="${category}"><h3>${escapeHtml(categoryTitle(category, language))}</h3>${note}` +
-        `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></section>`,
+        // Own scroll box: a wide table must never make the whole page wider than the screen (it pushes the banner off it).
+        `<div class="kockica-cookie-table__scroll"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div></section>`,
     );
   }
   const onlyConsentCookie = Object.keys(rows).length === 1;

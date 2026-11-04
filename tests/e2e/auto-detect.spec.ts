@@ -139,3 +139,22 @@ test('googleMode basic: GA does not run until consent either', async ({ page }) 
   await expect.poll(gaRuns).toBe(1);
   await expect.poll(() => names(page)).toContain('_ga');
 });
+
+test('the generated cookie table never makes the page wider than the screen (banner stays on screen)', async ({ page }) => {
+  await setup(page, '/demo/auto.html');
+  // Narrowest common phone width: a table without its own scroll box always overflows here, whatever the font.
+  await page.setViewportSize({ width: 320, height: 640 });
+  await expect(page.locator('[data-kockica-cookie-table] table').first()).toBeVisible();
+  const measure = () =>
+    page.evaluate(() => ({
+      // clientWidth = layout width; on phones innerWidth grows with overflowing content, so it cannot be used.
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      zoomedOut: window.innerWidth - 320,
+      bannerBelowFold: document.querySelector('#cc-main .cm')!.getBoundingClientRect().bottom - window.innerHeight,
+    }));
+  // The banner slides in; wait until it has settled before judging its position.
+  await expect.poll(async () => (await measure()).bannerBelowFold).toBeLessThanOrEqual(0);
+  const m = await measure();
+  expect(m.overflow).toBeLessThanOrEqual(0);
+  expect(m.zoomedOut).toBeLessThanOrEqual(0);
+});
