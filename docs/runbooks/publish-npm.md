@@ -29,12 +29,12 @@ jsDelivr may answer "Failed to fetch version info" for a few minutes after the v
 
 Provenance is added automatically when the GitHub repository is **public**; with a private repo the package still publishes, without provenance.
 
-## 3. Every later release
-1. The agent's PR bumps `version` in `package.json` and adds the CHANGELOG entry; the owner merges it into `dev`.
-2. Owner: https://github.com/DataVallis/kockica/releases/new → tag `v<version>` (create new tag) → target `dev` →
-   title `v<version>` → **Publish release**.
-3. The `Release` workflow checks that the tag matches `package.json`, runs unit + E2E tests, and publishes.
-   Progress: GitHub → Actions → Release. A mismatch or a failing test publishes nothing.
+## 3. Every later release — merge = release (ADR-024)
+1. The agent's PR bumps `version` in `package.json` and adds the CHANGELOG section `## <version> — <date>`.
+2. The owner merges it into `dev`. That is the only manual step.
+3. The `Release` workflow sees a version that is not on npm yet, runs unit + E2E tests, publishes, then tags `v<version>`
+   and creates the GitHub release from the CHANGELOG section. Merges without a version bump publish nothing.
+   Progress: GitHub → Actions → Release. A failing test publishes nothing.
 4. jsDelivr: purge `@<major.minor>` only for a patch inside an existing minor (section 4).
 
 ## Never put real client names in README or examples
