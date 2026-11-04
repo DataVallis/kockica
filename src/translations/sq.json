@@ -1,0 +1,65 @@
+{
+  "consentTitle": "Cookies në këtë faqe",
+  "consentDescription": "Përdorim cookies të nevojshme që faqja të funksionojë. Me pëlqimin tuaj, do të përdornim gjithashtu cookies për {purposes}, përfshirë cookies të palëve të treta. Mund ta ndryshoni ose ta tërhiqni zgjedhjen tuaj në çdo kohë me butonin në këndin e poshtëm të faqes.",
+  "consentDescriptionNecessaryOnly": "Përdorim vetëm cookies të nevojshme që faqja të funksionojë. Ato nuk kërkojnë pëlqimin tuaj.",
+  "controllerLine": "Kontrollues i të dhënave: {controller}.",
+  "acceptAll": "Prano të gjitha",
+  "rejectAll": "Refuzo të gjitha",
+  "preferences": "Cilësimet",
+  "save": "Ruaj zgjedhjen",
+  "close": "Mbyll",
+  "serviceCounter": "shërbim|shërbime",
+  "preferencesTitle": "Cilësimet e cookies",
+  "introTitle": "Si i përdorim cookies",
+  "introDescription": "Cookies janë skedarë të vegjël që një faqe interneti ruan në shfletuesin tuaj. Zgjidhni më poshtë cilat i lejoni. Cookies të nevojshme janë gjithmonë aktive.",
+  "necessaryTitle": "Cookies të nevojshme",
+  "necessaryDescription": "Nevojiten që faqja të funksionojë në mënyrë të sigurt dhe të mbajë mend zgjedhjen tuaj për cookies. Nuk kërkojnë pëlqim.",
+  "categories": {
+    "functional": {
+      "title": "Cookies funksionale",
+      "description": "Mundësojnë funksione shtesë, si hartat e integruara dhe cilësimet e ruajtura.",
+      "purpose": "funksione shtesë"
+    },
+    "analytics": {
+      "title": "Cookies analitike",
+      "description": "Na ndihmojnë të kuptojmë si e përdorin vizitorët faqen (për shembull, cilat faqe vizitohen më shumë), që ta përmirësojmë.",
+      "purpose": "matjen e vizitave"
+    },
+    "marketing": {
+      "title": "Cookies reklamuese",
+      "description": "Përdoren nga partnerët reklamues dhe ofruesit e përmbajtjes së integruar (si videot) për të shfaqur reklama më të përshtatshme dhe për të matur performancën e tyre. Mund të ndjekin vizitat tuaja në faqe të tjera.",
+      "purpose": "reklamat"
+    }
+  },
+  "moreTitle": "Më shumë informacion",
+  "moreDescription": "Lexoni më shumë për cookies dhe të drejtat tuaja në {policyLink} tonë.",
+  "policyLinkText": "politikën e cookies",
+  "policyTitle": "Politika e cookies",
+  "and": "dhe",
+  "poweredBy": "Mundësuar nga",
+  "revisitLabel": "Cilësimet e cookies",
+  "iframeNotice": "Shfaqja e kësaj përmbajtjeje kërkon pëlqim për “{category}”.",
+  "iframeButton": "Lejo dhe shfaq",
+  "tableName": "Cookie",
+  "tableProvider": "Ofruesi",
+  "tablePurpose": "Qëllimi",
+  "tableDuration": "Kohëzgjatja",
+  "session": "Seanca",
+  "consentCookiePurpose": "Ruan zgjedhjen tuaj për cookies.",
+  "otherCookiesTitle": "Cookies të tjera",
+  "otherCookiesNote": "Cookies në këtë faqe që Kockica nuk i njeh. Për detaje kontaktoni kontrolluesin e të dhënave.",
+  "noCookies": "Në këtë faqe nuk u gjetën cookies që kërkojnë pëlqim.",
+  "trackerPurposes": {
+    "ga4": "Dallon vizitorët dhe vizitat për statistikat e përdorimit të faqes.",
+    "gtm": "Ngarkon etiketat e faqes. Vetë nuk vendos cookies; çdo etiketë respekton zgjedhjen tuaj.",
+    "googleAds": "Mat cilat reklama çojnë në vizita dhe konvertime dhe mundëson ritargetimin.",
+    "metaPixel": "Mat reklamat në Facebook dhe Instagram dhe shfaq reklama më të përshtatshme.",
+    "hotjar": "Regjistron si i përdorin vizitorët faqet (klikime, lëvizje), që t’i përmirësojmë.",
+    "clarity": "Regjistron si i përdorin vizitorët faqet (klikime, lëvizje), që t’i përmirësojmë.",
+    "linkedinInsight": "Mat reklamat në LinkedIn dhe krijon audienca për to.",
+    "tiktokPixel": "Mat reklamat në TikTok dhe shfaq reklama më të përshtatshme.",
+    "youtube": "Luan videot e integruara dhe mund të ndjekë shikimin e tyre për qëllime reklamimi.",
+    "vimeo": "Luan videot e integruara dhe numëron shikimet.",
+    "googleMaps": "Shfaq hartat e integruara dhe mban mend preferencat e hartës."
+  }
+}

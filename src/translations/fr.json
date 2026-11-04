@@ -1,0 +1,65 @@
+{
+  "consentTitle": "Cookies sur ce site",
+  "consentDescription": "Nous utilisons des cookies nécessaires au fonctionnement du site. Avec votre consentement, nous utiliserions aussi des cookies pour {purposes}, y compris des cookies de tiers. Vous pouvez modifier ou retirer votre choix à tout moment grâce au bouton situé dans le coin inférieur de la page.",
+  "consentDescriptionNecessaryOnly": "Nous utilisons uniquement des cookies nécessaires au fonctionnement du site. Ils ne nécessitent pas votre consentement.",
+  "controllerLine": "Responsable du traitement : {controller}.",
+  "acceptAll": "Tout accepter",
+  "rejectAll": "Tout refuser",
+  "preferences": "Paramètres",
+  "save": "Enregistrer mon choix",
+  "close": "Fermer",
+  "serviceCounter": "service|services",
+  "preferencesTitle": "Paramètres des cookies",
+  "introTitle": "Comment nous utilisons les cookies",
+  "introDescription": "Les cookies sont de petits fichiers qu’un site web enregistre dans votre navigateur. Choisissez ci-dessous ceux que vous autorisez. Les cookies nécessaires sont toujours actifs.",
+  "necessaryTitle": "Cookies nécessaires",
+  "necessaryDescription": "Indispensables au fonctionnement sécurisé du site et à la mémorisation de votre choix en matière de cookies. Ils ne nécessitent pas de consentement.",
+  "categories": {
+    "functional": {
+      "title": "Cookies fonctionnels",
+      "description": "Permettent des fonctionnalités supplémentaires, comme les cartes intégrées et la mémorisation de vos paramètres.",
+      "purpose": "des fonctionnalités supplémentaires"
+    },
+    "analytics": {
+      "title": "Cookies analytiques",
+      "description": "Nous aident à comprendre comment les visiteurs utilisent le site (par exemple, quelles pages sont les plus consultées) afin de l’améliorer.",
+      "purpose": "la mesure d’audience"
+    },
+    "marketing": {
+      "title": "Cookies publicitaires",
+      "description": "Utilisés par nos partenaires publicitaires et les fournisseurs de contenus intégrés (comme les vidéos) pour afficher des publicités plus pertinentes et mesurer leur efficacité. Ils peuvent suivre vos visites sur d’autres sites.",
+      "purpose": "la publicité"
+    }
+  },
+  "moreTitle": "Plus d’informations",
+  "moreDescription": "Pour en savoir plus sur les cookies et vos droits, consultez notre {policyLink}.",
+  "policyLinkText": "politique en matière de cookies",
+  "policyTitle": "Politique en matière de cookies",
+  "and": "et",
+  "poweredBy": "Propulsé par",
+  "revisitLabel": "Paramètres des cookies",
+  "iframeNotice": "L’affichage de ce contenu nécessite votre consentement à la catégorie « {category} ».",
+  "iframeButton": "Autoriser et afficher",
+  "tableName": "Cookie",
+  "tableProvider": "Fournisseur",
+  "tablePurpose": "Finalité",
+  "tableDuration": "Durée",
+  "session": "Session",
+  "consentCookiePurpose": "Enregistre votre choix en matière de cookies.",
+  "otherCookiesTitle": "Autres cookies",
+  "otherCookiesNote": "Cookies de ce site que Kockica ne reconnaît pas. Contactez le responsable du traitement pour plus de détails.",
+  "noCookies": "Aucun cookie nécessitant un consentement n’a été détecté sur cette page.",
+  "trackerPurposes": {
+    "ga4": "Distingue les visiteurs et les visites pour les statistiques d’utilisation du site.",
+    "gtm": "Charge les balises du site. Ne dépose aucun cookie lui-même ; chaque balise respecte votre choix.",
+    "googleAds": "Mesure quelles publicités mènent à des visites et à des conversions, et permet le reciblage.",
+    "metaPixel": "Mesure les publicités sur Facebook et Instagram et affiche des publicités plus pertinentes.",
+    "hotjar": "Enregistre la façon dont les visiteurs utilisent les pages (clics, défilement) afin de les améliorer.",
+    "clarity": "Enregistre la façon dont les visiteurs utilisent les pages (clics, défilement) afin de les améliorer.",
+    "linkedinInsight": "Mesure les publicités LinkedIn et crée des audiences pour celles-ci.",
+    "tiktokPixel": "Mesure les publicités TikTok et affiche des publicités plus pertinentes.",
+    "youtube": "Lit les vidéos intégrées et peut suivre leur visionnage à des fins publicitaires.",
+    "vimeo": "Lit les vidéos intégrées et compte les vues.",
+    "googleMaps": "Affiche les cartes intégrées et mémorise les préférences de carte."
+  }
+}

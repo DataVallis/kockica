@@ -1,0 +1,65 @@
+{
+  "consentTitle": "Pliki cookie na tej stronie",
+  "consentDescription": "Używamy niezbędnych plików cookie, których strona potrzebuje do działania. Za Twoją zgodą używalibyśmy także plików cookie w celu {purposes}, w tym plików cookie stron trzecich. Swój wybór możesz w każdej chwili zmienić lub wycofać za pomocą przycisku w dolnym rogu strony.",
+  "consentDescriptionNecessaryOnly": "Używamy wyłącznie niezbędnych plików cookie, których strona potrzebuje do działania. Nie wymagają one Twojej zgody.",
+  "controllerLine": "Administrator danych: {controller}.",
+  "acceptAll": "Zaakceptuj wszystkie",
+  "rejectAll": "Odrzuć wszystkie",
+  "preferences": "Ustawienia",
+  "save": "Zapisz wybór",
+  "close": "Zamknij",
+  "serviceCounter": "usługa|usługi",
+  "preferencesTitle": "Ustawienia plików cookie",
+  "introTitle": "Jak używamy plików cookie",
+  "introDescription": "Pliki cookie to małe pliki, które strona internetowa zapisuje w Twojej przeglądarce. Wybierz poniżej, na które się zgadzasz. Niezbędne pliki cookie są zawsze włączone.",
+  "necessaryTitle": "Niezbędne pliki cookie",
+  "necessaryDescription": "Potrzebne do bezpiecznego działania strony i zapamiętania Twojego wyboru dotyczącego plików cookie. Nie wymagają zgody.",
+  "categories": {
+    "functional": {
+      "title": "Funkcjonalne pliki cookie",
+      "description": "Umożliwiają dodatkowe funkcje, takie jak osadzone mapy i zapamiętane ustawienia.",
+      "purpose": "zapewnienia dodatkowych funkcji"
+    },
+    "analytics": {
+      "title": "Analityczne pliki cookie",
+      "description": "Pomagają nam zrozumieć, jak odwiedzający korzystają ze strony (np. które podstrony są najczęściej odwiedzane), abyśmy mogli ją ulepszać.",
+      "purpose": "pomiaru odwiedzin"
+    },
+    "marketing": {
+      "title": "Reklamowe pliki cookie",
+      "description": "Używane przez partnerów reklamowych i dostawców osadzonych treści (np. filmów) do wyświetlania trafniejszych reklam i mierzenia ich skuteczności. Mogą śledzić Twoje wizyty na innych stronach.",
+      "purpose": "reklamy"
+    }
+  },
+  "moreTitle": "Więcej informacji",
+  "moreDescription": "Więcej o plikach cookie i Twoich prawach przeczytasz w naszej {policyLink}.",
+  "policyLinkText": "polityce plików cookie",
+  "policyTitle": "Polityka plików cookie",
+  "and": "i",
+  "poweredBy": "Obsługiwane przez",
+  "revisitLabel": "Ustawienia plików cookie",
+  "iframeNotice": "Wyświetlenie tej treści wymaga zgody na kategorię „{category}”.",
+  "iframeButton": "Zezwól i pokaż",
+  "tableName": "Plik cookie",
+  "tableProvider": "Dostawca",
+  "tablePurpose": "Cel",
+  "tableDuration": "Czas przechowywania",
+  "session": "Sesja",
+  "consentCookiePurpose": "Zapisuje Twój wybór dotyczący plików cookie.",
+  "otherCookiesTitle": "Inne pliki cookie",
+  "otherCookiesNote": "Pliki cookie na tej stronie, których Kockica nie rozpoznaje. Szczegóły uzyskasz u administratora danych.",
+  "noCookies": "Na tej stronie nie wykryto plików cookie wymagających zgody.",
+  "trackerPurposes": {
+    "ga4": "Rozróżnia odwiedzających i wizyty na potrzeby statystyk korzystania ze strony.",
+    "gtm": "Ładuje tagi strony. Sam nie zapisuje plików cookie; każdy tag respektuje Twój wybór.",
+    "googleAds": "Mierzy, które reklamy prowadzą do wizyt i konwersji, oraz umożliwia remarketing.",
+    "metaPixel": "Mierzy reklamy na Facebooku i Instagramie oraz wyświetla trafniejsze reklamy.",
+    "hotjar": "Rejestruje, jak odwiedzający korzystają ze stron (kliknięcia, przewijanie), abyśmy mogli je ulepszać.",
+    "clarity": "Rejestruje, jak odwiedzający korzystają ze stron (kliknięcia, przewijanie), abyśmy mogli je ulepszać.",
+    "linkedinInsight": "Mierzy reklamy na LinkedInie i buduje dla nich grupy odbiorców.",
+    "tiktokPixel": "Mierzy reklamy na TikToku i wyświetla trafniejsze reklamy.",
+    "youtube": "Odtwarza osadzone filmy i może śledzić ich oglądanie na potrzeby reklam.",
+    "vimeo": "Odtwarza osadzone filmy i liczy wyświetlenia.",
+    "googleMaps": "Wyświetla osadzone mapy i zapamiętuje ustawienia mapy."
+  }
+}

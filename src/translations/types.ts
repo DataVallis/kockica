@@ -1,4 +1,5 @@
 import type { OptionalCategory } from '../types';
+import type { TrackerId } from '../trackers';
 
 export interface CategoryTexts {
   title: string;
@@ -55,4 +56,6 @@ export interface LanguageTexts {
   otherCookiesTitle: string;
   otherCookiesNote: string;
   noCookies: string;
+  /** What each known tracker is for, shown in the cookie tables. */
+  trackerPurposes: Record<TrackerId, string>;
 }

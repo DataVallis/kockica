@@ -1,0 +1,65 @@
+{
+  "consentTitle": "Súbory cookie na tejto stránke",
+  "consentDescription": "Používame nevyhnutné súbory cookie, ktoré stránka potrebuje na fungovanie. S vaším súhlasom by sme používali aj súbory cookie na účely {purposes}, vrátane súborov cookie tretích strán. Svoju voľbu môžete kedykoľvek zmeniť alebo odvolať pomocou tlačidla v dolnom rohu stránky.",
+  "consentDescriptionNecessaryOnly": "Používame iba nevyhnutné súbory cookie, ktoré stránka potrebuje na fungovanie. Nevyžadujú váš súhlas.",
+  "controllerLine": "Prevádzkovateľ: {controller}.",
+  "acceptAll": "Prijať všetky",
+  "rejectAll": "Odmietnuť všetky",
+  "preferences": "Nastavenia",
+  "save": "Uložiť voľbu",
+  "close": "Zavrieť",
+  "serviceCounter": "služba|služby",
+  "preferencesTitle": "Nastavenia súborov cookie",
+  "introTitle": "Ako používame súbory cookie",
+  "introDescription": "Súbory cookie sú malé súbory, ktoré webová stránka ukladá do vášho prehliadača. Nižšie si vyberte, ktoré povolíte. Nevyhnutné súbory cookie sú vždy zapnuté.",
+  "necessaryTitle": "Nevyhnutné súbory cookie",
+  "necessaryDescription": "Sú potrebné na bezpečné fungovanie stránky a na zapamätanie vašej voľby súborov cookie. Nevyžadujú súhlas.",
+  "categories": {
+    "functional": {
+      "title": "Funkčné súbory cookie",
+      "description": "Umožňujú ďalšie funkcie, napríklad vložené mapy a zapamätané nastavenia.",
+      "purpose": "ďalších funkcií"
+    },
+    "analytics": {
+      "title": "Analytické súbory cookie",
+      "description": "Pomáhajú nám pochopiť, ako návštevníci stránku používajú (napríklad ktoré podstránky sú najnavštevovanejšie), aby sme ju mohli zlepšovať.",
+      "purpose": "merania návštevnosti"
+    },
+    "marketing": {
+      "title": "Reklamné súbory cookie",
+      "description": "Používajú ich reklamní partneri a poskytovatelia vloženého obsahu (napríklad videí) na zobrazovanie relevantnejších reklám a meranie ich účinnosti. Môžu sledovať vaše návštevy iných stránok.",
+      "purpose": "reklamy"
+    }
+  },
+  "moreTitle": "Ďalšie informácie",
+  "moreDescription": "Viac o súboroch cookie a vašich právach nájdete v našich {policyLink}.",
+  "policyLinkText": "zásadách používania súborov cookie",
+  "policyTitle": "Zásady používania súborov cookie",
+  "and": "a",
+  "poweredBy": "Poháňa",
+  "revisitLabel": "Nastavenia súborov cookie",
+  "iframeNotice": "Zobrazenie tohto obsahu vyžaduje súhlas s kategóriou „{category}“.",
+  "iframeButton": "Povoliť a zobraziť",
+  "tableName": "Súbor cookie",
+  "tableProvider": "Poskytovateľ",
+  "tablePurpose": "Účel",
+  "tableDuration": "Doba uchovávania",
+  "session": "Relácia",
+  "consentCookiePurpose": "Ukladá vašu voľbu súborov cookie.",
+  "otherCookiesTitle": "Ostatné súbory cookie",
+  "otherCookiesNote": "Súbory cookie na tejto stránke, ktoré Kockica nerozpoznala. Podrobnosti vám poskytne prevádzkovateľ.",
+  "noCookies": "Na tejto stránke sa nezistili žiadne súbory cookie, ktoré vyžadujú súhlas.",
+  "trackerPurposes": {
+    "ga4": "Rozlišuje návštevníkov a návštevy pre štatistiky používania stránky.",
+    "gtm": "Načítava značky stránky. Sám súbory cookie neukladá; každá značka rešpektuje vašu voľbu.",
+    "googleAds": "Meria, ktoré reklamy vedú k návštevám a konverziám, a umožňuje remarketing.",
+    "metaPixel": "Meria reklamy na Facebooku a Instagrame a zobrazuje relevantnejšie reklamy.",
+    "hotjar": "Zaznamenáva, ako návštevníci používajú stránky (kliknutia, posúvanie), aby sme ich mohli zlepšiť.",
+    "clarity": "Zaznamenáva, ako návštevníci používajú stránky (kliknutia, posúvanie), aby sme ich mohli zlepšiť.",
+    "linkedinInsight": "Meria reklamy na LinkedIne a vytvára pre ne cieľové skupiny.",
+    "tiktokPixel": "Meria reklamy na TikToku a zobrazuje relevantnejšie reklamy.",
+    "youtube": "Prehráva vložené videá a môže zaznamenávať ich prehrávanie na reklamné účely.",
+    "vimeo": "Prehráva vložené videá a počíta zhliadnutia.",
+    "googleMaps": "Zobrazuje vložené mapy a pamätá si nastavenia mapy."
+  }
+}

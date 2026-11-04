@@ -4,6 +4,7 @@
  * Exposes window.Kockica = { init, getApi } for advanced use.
  */
 import { DVConsentConfigError, initConsent } from './index';
+import { setPackBase } from './translations/load';
 import type { DVConsentApi, DVConsentConfig, OptionalCategory, ServiceKey } from './types';
 
 const list = (value: string | undefined): string[] =>
@@ -55,6 +56,7 @@ function init(config: DVConsentConfig): DVConsentApi {
 const script = document.currentScript as HTMLScriptElement | null;
 if (script && script.dataset.siteId !== undefined) {
   injectStylesheet(script.src);
+  setPackBase(script.src);
   try {
     init(configFromScript(script));
   } catch (error) {

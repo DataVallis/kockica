@@ -1,25 +1,47 @@
 import type * as CC from 'vanilla-cookieconsent';
 import { escapeHtml, safeUrl } from '../html';
 import type { CookieRows } from '../cookie-table';
-import type { BuiltInLanguage, CategoryName, OptionalCategory } from '../types';
-import { de } from './de';
-import { en } from './en';
-import { hr } from './hr';
-import { it } from './it';
-import { sl } from './sl';
+import type { CategoryName, OptionalCategory } from '../types';
+import enJson from './en.json';
+import { isBuiltInLanguage } from './languages';
+import { importPack } from './load';
 import type { LanguageTexts } from './types';
 
 export type { LanguageTexts, CategoryTexts } from './types';
+export { BUILT_IN_LANGUAGES, isBuiltInLanguage } from './languages';
 
-export const BUILT_IN_TEXTS: Record<BuiltInLanguage, LanguageTexts> = { sl, en, de, it, hr };
+/** English is always bundled: the fallback for any language without a pack or whose pack fails to load. */
+export const EN_TEXTS = enJson as LanguageTexts;
 
-export function isBuiltInLanguage(code: string): code is BuiltInLanguage {
-  return Object.prototype.hasOwnProperty.call(BUILT_IN_TEXTS, code);
+const loaded = new Map<string, LanguageTexts>([['en', EN_TEXTS]]);
+const pending = new Map<string, Promise<LanguageTexts>>();
+
+/** Texts of a language loaded with `loadLanguage`; English for anything else. */
+export function textsFor(code: string): LanguageTexts {
+  return loaded.get(code) ?? EN_TEXTS;
 }
 
-/** Texts for a language; unknown languages fall back to English until the site supplies its own. */
-export function textsFor(code: string): LanguageTexts {
-  return isBuiltInLanguage(code) ? BUILT_IN_TEXTS[code] : en;
+/** Load a built-in language pack once. Never rejects: on failure it warns and resolves to English. */
+export function loadLanguage(code: string): Promise<LanguageTexts> {
+  const ready = loaded.get(code);
+  if (ready) return Promise.resolve(ready);
+  if (!isBuiltInLanguage(code) || code === 'en') return Promise.resolve(EN_TEXTS);
+  let promise = pending.get(code);
+  if (!promise) {
+    promise = importPack(code).then(
+      (texts) => {
+        loaded.set(code, texts);
+        return texts;
+      },
+      (error: unknown) => {
+        console.warn(`[Kockica] Could not load the "${code}" language pack; showing English.`, error);
+        pending.delete(code);
+        return EN_TEXTS;
+      },
+    );
+    pending.set(code, promise);
+  }
+  return promise;
 }
 
 export interface BuildContext {

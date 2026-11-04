@@ -1,12 +1,27 @@
 # UI and texts — how it works today (Built)
 
 ## Language packs
-`src/translations/<lang>.ts` export plain `LanguageTexts` (no HTML). `buildTranslation()` escapes every text, fills
-`{purposes}`, `{controller}`, `{policyLink}`, and builds the first layer (title, description + controller line, three buttons,
-footer with policy link and optional credit) and the second layer (intro, necessary, one section per offered category, more info).
-A unit test checks every pack has the same keys as `sl`, no empty strings and all placeholders.
+19 packs: `src/translations/<lang>.json`, plain `LanguageTexts` (no HTML) including `trackerPurposes` for the cookie
+tables. `languages.ts` lists them. English is imported statically (`EN_TEXTS`); `loadLanguage(code)` loads any other pack
+once and never rejects (failure → warning + English). Loader per build (ADR-023): `load.ts` = dynamic `import()` per pack
+(npm, code-split), `load-cdn.ts` = `fetch(<script folder>/lang/<code>.json)`; tsup swaps them for the CDN build and
+`scripts/build-langs.mjs` writes `dist/lang/`.
 
-Texts are drafts pending lawyer review (HANDOFF owner action).
+`initConsent` picks one language per page view (`pickLanguage`: `<html lang>` or browser language if listed, else the
+first configured), starts loading its pack at once and builds the engine config for that language only, at DOM ready
+after the pack arrived. Auto-blocking does not wait for it.
+
+`buildTranslation()` escapes every text, fills `{purposes}`, `{controller}`, `{policyLink}`, and builds the first layer
+(title, description + controller line, three buttons, footer with policy link and optional credit) and the second layer
+(intro, necessary, one section per offered category, more info). Each category's `purpose` is a phrase that fits the
+language's `consentDescription` sentence (e.g. Polish genitive after "w celu").
+
+Unit tests: every pack has the same keys as `en`, no empty strings, all placeholders, every tracker described, and no
+untranslated copies of English. E2E (`tests/e2e/languages.spec.ts`, `demo/languages.html?lang=xx`): every language
+renders, only its own pack is fetched, a 404 pack falls back to English.
+
+Texts are drafts pending lawyer / native-speaker review (HANDOFF owner action); the 14 packs added in 0.3.0 were written
+by the agent.
 
 ## Theme
 `src/theme.css` maps `--kockica-*` tokens onto vanilla's `--cc-*` variables, with a dark-mode set under `prefers-color-scheme`

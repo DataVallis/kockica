@@ -155,11 +155,27 @@ export interface Callbacks {
   onChange: CC.CookieConsentConfig['onChange'];
 }
 
+/**
+ * The language the banner shows, picked the way vanilla-cookieconsent would: the page's `<html lang>` (or the
+ * browser language) if the site lists it, else the site's first language.
+ */
+export function pickLanguage(
+  languages: readonly string[],
+  detect: 'document' | 'browser',
+  source: { documentLang: string; browserLang: string },
+): string {
+  const raw = detect === 'browser' ? source.browserLang : source.documentLang;
+  const code = (raw || '').slice(0, 2).toLowerCase();
+  return languages.includes(code) ? code : (languages[0] as string);
+}
+
 /** Build the vanilla-cookieconsent config. Pure: no DOM access, so it is unit-tested directly. */
 export function buildCookieConsentConfig(
   resolved: ResolvedConfig,
   callbacks: Callbacks,
   cookieRows?: (language: string) => CookieRows,
+  /** Build only this language (the one the page shows; its pack is loaded). Default: every configured language. */
+  only?: string,
 ): CC.CookieConsentConfig {
   const categories: Record<string, CC.Category> = {
     necessary: { enabled: true, readOnly: true },
@@ -187,7 +203,7 @@ export function buildCookieConsentConfig(
   }
 
   const translations: Record<string, CC.Translation> = {};
-  for (const lang of resolved.languages) {
+  for (const lang of only ? [only] : resolved.languages) {
     const base = buildTranslation(textsFor(lang), {
       controllerName: resolved.controllerName,
       policyUrl: resolved.policyUrl,
@@ -230,11 +246,9 @@ export function buildCookieConsentConfig(
       },
     },
     categories,
-    language: {
-      default: resolved.languages[0] as string,
-      autoDetect: resolved.autoDetectLanguage,
-      translations,
-    },
+    language: only
+      ? { default: only, translations }
+      : { default: resolved.languages[0] as string, autoDetect: resolved.autoDetectLanguage, translations },
     onFirstConsent: callbacks.onFirstConsent,
     onConsent: callbacks.onConsent,
     onChange: callbacks.onChange,

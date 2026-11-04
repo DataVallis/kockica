@@ -1,5 +1,4 @@
 import { matchCookie, matchIframe, matchScript, TRACKERS } from '../../src/trackers';
-import { BUILT_IN_TEXTS } from '../../src/translations';
 
 describe('tracker database', () => {
   it.each([
@@ -58,14 +57,9 @@ describe('tracker database', () => {
     expect(matchCookie('_gat_x')).toBeNull();
   });
 
-  it('every tracker has a purpose in every built-in language and a unique id', () => {
+  it('has unique ids (purposes per language are checked in translations.test.ts)', () => {
     const ids = TRACKERS.map((t) => t.id);
     expect(new Set(ids).size).toBe(ids.length);
-    for (const t of TRACKERS) {
-      for (const lang of Object.keys(BUILT_IN_TEXTS)) {
-        expect(t.purpose[lang as keyof typeof t.purpose]?.trim().length, `${t.id}.${lang}`).toBeGreaterThan(0);
-      }
-    }
   });
 
   it('marks only Google tags as google and only GTM as never blocked', () => {

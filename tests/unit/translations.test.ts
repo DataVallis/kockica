@@ -1,5 +1,6 @@
-import { BUILT_IN_TEXTS, buildTranslation, joinPurposes } from '../../src/translations';
-import type { LanguageTexts } from '../../src/translations';
+import { BUILT_IN_LANGUAGES, buildTranslation, EN_TEXTS, joinPurposes, loadLanguage, textsFor } from '../../src/translations';
+import { TRACKERS } from '../../src/trackers';
+import { PACKS } from './packs';
 
 function flatten(obj: object, prefix = ''): Record<string, unknown> {
   return Object.entries(obj).reduce<Record<string, unknown>>((acc, [k, v]) => {
@@ -10,12 +11,16 @@ function flatten(obj: object, prefix = ''): Record<string, unknown> {
   }, {});
 }
 
-const reference = flatten(BUILT_IN_TEXTS.sl);
+const reference = flatten(EN_TEXTS);
 
-describe.each(Object.entries(BUILT_IN_TEXTS))('language pack %s', (lang, texts) => {
+it('ships a pack file for every built-in language and nothing else', () => {
+  expect(Object.keys(PACKS).sort()).toEqual([...BUILT_IN_LANGUAGES].sort());
+});
+
+describe.each(Object.entries(PACKS))('language pack %s', (lang, texts) => {
   const flat = flatten(texts);
 
-  it('has exactly the same keys as sl', () => {
+  it('has exactly the same keys as en', () => {
     expect(Object.keys(flat).sort()).toEqual(Object.keys(reference).sort());
   });
 
@@ -36,11 +41,37 @@ describe.each(Object.entries(BUILT_IN_TEXTS))('language pack %s', (lang, texts) 
   it('has a reject button that differs from the accept button', () => {
     expect(texts.rejectAll).not.toBe(texts.acceptAll);
   });
+
+  it('describes every known tracker', () => {
+    expect(Object.keys(texts.trackerPurposes).sort()).toEqual(TRACKERS.map((t) => t.id).sort());
+  });
+
+  it('is translated, not a copy of English (except the code-like words)', () => {
+    if (lang === 'en') return;
+    // Words the language really uses as-is ("Cookie", "Session"); Italian sites say "cookie policy".
+    const allowed = new Set(['tableName', 'session', 'serviceCounter', ...(lang === 'it' ? ['policyLinkText', 'policyTitle'] : [])]);
+    const same = Object.entries(flat).filter(([k, v]) => v === reference[k] && !allowed.has(k));
+    expect(same.map(([k]) => k)).toEqual([]);
+  });
+});
+
+describe('loadLanguage', () => {
+  it('loads a pack once and makes it available to textsFor', async () => {
+    expect(textsFor('pl')).toBe(EN_TEXTS);
+    const pl = await loadLanguage('pl');
+    expect(pl.acceptAll).toBe('Zaakceptuj wszystkie');
+    expect(textsFor('pl')).toBe(pl);
+    expect(await loadLanguage('pl')).toBe(pl);
+  });
+
+  it('gives English for a language without a pack', async () => {
+    expect(await loadLanguage('ja')).toBe(EN_TEXTS);
+  });
 });
 
 describe('buildTranslation', () => {
   const ctx = { controllerName: 'Primer d.o.o.', policyUrl: 'https://example.com/cookies', categories: ['analytics', 'marketing'] as const, branding: true };
-  const t = buildTranslation(BUILT_IN_TEXTS.sl, { ...ctx, categories: [...ctx.categories] });
+  const t = buildTranslation(PACKS.sl!, { ...ctx, categories: [...ctx.categories] });
 
   it('names the controller and the purposes on the first layer (ZEKom-2, 225/1)', () => {
     expect(t.consentModal.description).toContain('Upravljavec: Primer d.o.o.');
@@ -59,7 +90,7 @@ describe('buildTranslation', () => {
   });
 
   it('drops the credit when branding is off', () => {
-    const plain = buildTranslation(BUILT_IN_TEXTS.sl, { ...ctx, categories: [...ctx.categories], branding: false });
+    const plain = buildTranslation(PACKS.sl!, { ...ctx, categories: [...ctx.categories], branding: false });
     expect(plain.consentModal.footer).not.toContain('Data Vallis');
   });
 
@@ -68,7 +99,7 @@ describe('buildTranslation', () => {
   });
 
   it('escapes HTML in the controller name and refuses javascript: policy URLs', () => {
-    const evil = buildTranslation(BUILT_IN_TEXTS.en, {
+    const evil = buildTranslation(EN_TEXTS, {
       controllerName: '<img src=x onerror=alert(1)>',
       policyUrl: 'javascript:alert(1)',
       categories: ['analytics'],
@@ -81,7 +112,7 @@ describe('buildTranslation', () => {
   });
 
   it('uses the necessary-only text when no optional category is offered', () => {
-    const none = buildTranslation(BUILT_IN_TEXTS.en, { ...ctx, categories: [] });
+    const none = buildTranslation(EN_TEXTS, { ...ctx, categories: [] });
     expect(none.consentModal.description).toContain('only use necessary cookies');
   });
 });
@@ -97,5 +128,3 @@ describe('joinPurposes', () => {
   });
 });
 
-// Keeps the type import used for type-checking the packs.
-export type _Checked = LanguageTexts;
