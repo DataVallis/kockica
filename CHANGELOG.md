@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 — 2026-11-04
+- Fix for single-page apps (Next.js, React Router …): a cookie table (`data-kockica-cookie-table`) or a consent-gated
+  iframe that appears after a client-side navigation is now filled / gated right away (was: only on full page loads).
+- README: Next.js App Router setup with a cookie policy URL per language.
+
 ## 0.3.0 — 2026-11-04
 - **19 built-in languages:** en, sl, de, hr, it, fr, es, pt, nl, da, pl, cs, sk, hu, bg, uk, ru, el, sq (new texts are
   drafts for native-speaker / lawyer review).

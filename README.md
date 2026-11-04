@@ -97,20 +97,63 @@ initConsent({
 });
 ```
 
-Call it once, client-side, as early as possible. With server rendering, put the Consent Mode defaults into `<head>`
-before Google Tag Manager:
+Call it once, client-side, as early as possible.
+
+### Next.js (App Router)
 
 ```tsx
-// app/layout.tsx (Next.js App Router)
-import { consentModeDefaultsSnippet } from '@datavallis/consent';
+// app/kockica.tsx
+'use client';
+import { initConsent } from '@datavallis/consent';
+import '@datavallis/consent/style.css';
 
-<head>
-  <script dangerouslySetInnerHTML={{ __html: consentModeDefaultsSnippet() }} />
-  {/* GTM after this line */}
-</head>
+// One cookie policy page per language. The first entry is the fallback language.
+const COOKIE_POLICY: Record<string, string> = {
+  en: '/en/cookie-policy',
+  de: '/de/cookie-richtlinie',
+};
+
+// Runs when the client bundle loads — before next/script tags (afterInteractive) are added.
+if (typeof window !== 'undefined') {
+  const lang = document.documentElement.lang.slice(0, 2);
+  initConsent({
+    siteId: 'my-site',
+    controller: { name: 'Example Ltd., Ljubljana' },
+    policyUrl: COOKIE_POLICY[lang] ?? COOKIE_POLICY.en!,
+    languages: Object.keys(COOKIE_POLICY),
+  });
+}
+
+export default function Kockica() {
+  return null;
+}
 ```
 
-In a single-page app, tags your code adds after start-up are caught as well.
+```tsx
+// app/[locale]/layout.tsx
+import { consentModeDefaultsSnippet } from '@datavallis/consent';
+import Kockica from '../kockica';
+
+export default async function Layout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return (
+    <html lang={locale}>
+      <head>
+        {/* Consent Mode defaults before Google tags */}
+        <script dangerouslySetInnerHTML={{ __html: consentModeDefaultsSnippet() }} />
+      </head>
+      <body>
+        <Kockica />
+        {children}
+      </body>
+    </html>
+  );
+}
+```
+
+On the cookie policy page: `<div data-kockica-cookie-table suppressHydrationWarning />`. Tables, gated iframes and
+tags that appear after a client-side navigation are handled too. The banner keeps the language of the page it was first
+shown on until the next full page load.
 
 ## Options
 
