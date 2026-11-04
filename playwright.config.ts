@@ -9,6 +9,8 @@ export default defineConfig({
   reporter: 'list',
   use: {
     baseURL: `http://localhost:${PORT}`,
+    // A stuck click reports its own call log (what intercepts it) instead of a bare test timeout.
+    actionTimeout: 10_000,
     // CI installs Playwright's own Chromium. Locally, PW_CHANNEL=chrome uses an installed Google Chrome instead.
     ...(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}),
   },
