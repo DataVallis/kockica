@@ -17,6 +17,7 @@ The agent asks the owner only for: accounts (GitHub, npm, DNS), secrets, product
 After 0.1.0 is published and the pilot site runs it, or ~3 hours of work.
 
 ## Bootstrap a fresh session
+Node 22.18+ required (`.nvmrc`, `devEngines`); Node 20 fails in vitest/undici with `Cannot read properties of undefined (reading 'bind')`.
 ```bash
 npm ci
 npm run check
