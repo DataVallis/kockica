@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0 — 2026-11-05
+- **Automatic re-consent:** when the page offers a category the visitor has not been shown (e.g. a tracker added later
+  through GTM, on load or after start), the banner appears again; earlier choices stay, the new category starts off.
+  No `revision` bump needed. Option `reconsentOnNewCategories` (default `true`). Choices saved by 0.4 are not asked
+  again just because of the upgrade.
+- **GTM offers every category:** with Google Tag Manager on the page the banner offers functional, analytics and
+  advertising, so "Accept all" covers tags added to the container later. Option `gtmOffersAllCategories` (default `true`).
+- Consent log records and `onChange` get a `trigger`: `first`, `change` or `reconsent`.
+- ADR-025.
+
 ## 0.4.1 — 2026-11-05
 - The "Powered by Kockica" credit links to https://datavallis.com/kockica (was the Data Vallis home page); URL now
   HTML-escaped in the link.

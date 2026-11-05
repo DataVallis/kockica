@@ -7,14 +7,16 @@ import { applyIframes } from './iframes';
 import { buildLogRecord, sendLogRecord } from './log';
 import { bindPreferenceLinks, mountRevisitButton, unmountRevisitButton } from './revisit';
 import { SERVICE_PRESETS } from './services';
+import { mergeSeen, readSeen, SEEN_KEY, unseenCategories } from './reconsent';
 import { readStoredCategories, toState } from './state';
 import { loadLanguage, textsFor } from './translations';
-import type { CategoryName, ConsentState, DVConsentApi, DVConsentConfig, ServiceKey } from './types';
+import type { CategoryName, ConsentState, ConsentTrigger, DVConsentApi, DVConsentConfig, ServiceKey } from './types';
 
 export type {
   CategoryName,
   ConsentAction,
   ConsentState,
+  ConsentTrigger,
   DVConsentApi,
   DVConsentConfig,
   OptionalCategory,
@@ -85,6 +87,10 @@ export function initConsent(config: DVConsentConfig): DVConsentApi {
           if (!ready) return;
           if (!effective.services.includes(tracker.id)) effective = { ...effective, services: [...effective.services, tracker.id] };
           renderTables();
+          // A tracker added after start (GTM, a widget, a client-side route) may bring a category the banner does
+          // not offer yet: rebuild the banner with it and, if the visitor already chose, ask about it (ADR-025).
+          const next = withDetected(resolved, blocker?.detected() ?? []);
+          if (next.categories.some((c) => !effective.categories.includes(c))) scheduleRebuild();
         },
         onIframeBlocked: () => renderIframes(accepted, currentLanguage()),
       })
@@ -104,9 +110,63 @@ export function initConsent(config: DVConsentConfig): DVConsentApi {
     return current;
   };
 
-  const record = (state: ConsentState): void => {
-    if (resolved.logEndpoint) sendLogRecord(resolved.logEndpoint, buildLogRecord(resolved.siteId, state, window.location));
-    config.onChange?.(state);
+  const record = (state: ConsentState, trigger: ConsentTrigger): void => {
+    if (resolved.logEndpoint) sendLogRecord(resolved.logEndpoint, buildLogRecord(resolved.siteId, state, window.location, trigger));
+    config.onChange?.(state, trigger);
+  };
+
+  // --- Automatic re-consent (ADR-025) ---
+  // The cookie's data.offered lists every category the visitor has been shown.
+  let asking = false; // the banner is open because of new categories
+  let askedAnswered = false; // the visitor's answer to that was already logged (onChange)
+
+  const saveSeen = (): void => {
+    const seen = readSeen(CookieConsent.getCookie('data'));
+    CookieConsent.setCookieData({ value: { [SEEN_KEY]: mergeSeen(seen, offered) }, mode: 'update' });
+  };
+  // The engine may write its cookie after its callbacks return; saving on the next task keeps our data in it.
+  const saveSeenSoon = (): void => {
+    setTimeout(() => {
+      if (CookieConsent.validConsent()) saveSeen();
+    }, 0);
+  };
+
+  /** After the engine (re)starts: migrate a pre-0.5 cookie, or ask about categories the visitor has not seen. */
+  const checkSeen = (): void => {
+    if (!CookieConsent.validConsent()) return;
+    const seen = readSeen(CookieConsent.getCookie('data'));
+    if (!seen) {
+      saveSeen(); // cookie from 0.4 or older: treat what is offered now as seen, no banner
+      return;
+    }
+    if (resolved.reconsentOnNewCategories && unseenCategories(offered, seen).length > 0) {
+      asking = true;
+      askedAnswered = false;
+      CookieConsent.show(true); // previous choices stay ticked, new categories start off
+    }
+  };
+
+  /** The visitor closed the banner / settings after being asked again: remember it even if nothing changed. */
+  const onModalHide = (): void => {
+    if (!asking) return;
+    setTimeout(() => {
+      const root = document.documentElement.classList;
+      if (root.contains('show--consent') || root.contains('show--preferences')) return; // moved to the other layer
+      if (!CookieConsent.validConsent()) return;
+      asking = false;
+      saveSeen();
+      if (!askedAnswered && current) record(current, 'reconsent');
+    }, 0);
+  };
+
+  let rebuildTimer: ReturnType<typeof setTimeout> | null = null;
+  const scheduleRebuild = (): void => {
+    if (rebuildTimer) return;
+    rebuildTimer = setTimeout(() => {
+      rebuildTimer = null;
+      CookieConsent.reset(false); // keeps the cookie
+      start();
+    }, 50);
   };
 
   // Footer links etc.: <a href="#" data-kockica-preferences>Cookie settings</a>
@@ -126,21 +186,29 @@ export function initConsent(config: DVConsentConfig): DVConsentApi {
           refresh(cookie);
         },
         onFirstConsent: ({ cookie }) => {
-          record(refresh(cookie));
+          const state = refresh(cookie);
+          saveSeenSoon();
+          record(state, 'first');
         },
         onChange: ({ cookie }) => {
-          record(refresh(cookie));
+          const state = refresh(cookie);
+          saveSeenSoon();
+          record(state, asking ? 'reconsent' : 'change');
+          if (asking) askedAnswered = true;
         },
+        onModalHide,
       },
       rowsFor,
       language,
     );
     void CookieConsent.run(ccConfig).then(() => {
       ready = true;
+      pageWatcher?.disconnect();
       pageWatcher = watchPage(() => {
         renderTables();
         renderIframes(accepted, currentLanguage());
       });
+      checkSeen();
       if (!CookieConsent.validConsent()) {
         // Before any choice: keep gated iframes empty and show their placeholders.
         renderIframes(['necessary'], currentLanguage());
@@ -162,6 +230,7 @@ export function initConsent(config: DVConsentConfig): DVConsentApi {
       CookieConsent.reset(true);
       blocker?.stop();
       pageWatcher?.disconnect();
+      if (rebuildTimer) clearTimeout(rebuildTimer);
       unmountRevisitButton();
       current = null;
       api = null;

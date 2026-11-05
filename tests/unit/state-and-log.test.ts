@@ -58,6 +58,7 @@ describe('consent log', () => {
       consentId: cookie.consentId,
       revision: 2,
       action: 'custom',
+      trigger: 'first',
       accepted: ['necessary', 'analytics'],
       rejected: ['marketing'],
       language: 'sl',

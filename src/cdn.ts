@@ -34,6 +34,8 @@ export function configFromScript(el: HTMLScriptElement): DVConsentConfig {
   if (d.respectGpc === 'true') config.respectGpc = true;
   if (d.autoBlock === 'false') config.autoBlock = false;
   if (d.googleMode === 'basic') config.googleMode = 'basic';
+  if (d.reconsentOnNewCategories === 'false') config.reconsentOnNewCategories = false;
+  if (d.gtmOffersAllCategories === 'false') config.gtmOffersAllCategories = false;
   return config;
 }
 

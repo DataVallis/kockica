@@ -74,6 +74,19 @@ a visitor has them in the browser, or when you add them to `services`.
 
 Without consent a gated iframe shows a placeholder with an "Allow and show" button.
 
+## When Kockica asks again
+
+Kockica remembers which categories each visitor has been shown. When the page later offers a category they have not
+seen — marketing adds Meta Pixel through Google Tag Manager, a page gets a YouTube video — the banner appears again:
+their earlier choices stay ticked, the new category starts off. Nobody has to bump `revision`.
+
+With Google Tag Manager on the page, the banner offers all three categories from the start, so "Accept all" already
+covers tags added to the container later — including tags that GTM itself holds back until a Consent Mode signal is
+granted, which no script can see in advance.
+
+Not covered: a script Kockica does not recognise, pasted straight into the HTML. Tag it (see above). `revision` still
+asks everyone again, e.g. after you change the texts or your policy.
+
 ## Changing consent later
 
 A small single-colour button with the Data Vallis cubes sits in the bottom-left corner (`revisitPosition: 'right'` moves it).
@@ -177,6 +190,8 @@ shown on until the next full page load.
 | `consentMode` | `true` | Google Consent Mode v2 |
 | `logEndpoint` | none | HTTPS URL; logging is off without it |
 | `revision` | `0` | Bump to ask everyone again |
+| `reconsentOnNewCategories` | `true` | Ask again when the page offers a category the visitor has not seen |
+| `gtmOffersAllCategories` | `true` | With GTM on the page, offer functional, analytics and advertising |
 | `expiresAfterDays` | `182` | 1–395 |
 | `cookieDomain` | current host | `.example.com` shares consent across subdomains |
 | `layout` / `position` | `'box'` / `'bottom left'` | `'bar'` / `'bottom'` |
@@ -185,7 +200,7 @@ shown on until the next full page load.
 | `branding` | `true` | "Powered by Kockica · Data Vallis" credit in the banner footer (nofollow) |
 | `respectGpc` | `false` | Honour Global Privacy Control |
 | `translations` | — | Per-language overrides, merged over built-in texts |
-| `onChange` | — | `(state) => void` after every choice |
+| `onChange` | — | `(state, trigger) => void` after every choice; `trigger` is `first`, `change` or `reconsent` |
 
 Script tag: the same options as `data-*` attributes (`data-google-mode="basic"`, `data-auto-block="false"`, `data-services="ga4,vimeo"` …).
 List only the languages your site really has: the banner speaks the page's language (`<html lang>`), or the first one
@@ -202,6 +217,7 @@ any text you do not override. Self-hosting the CDN build? Copy `kockica.min.js`,
   "consentId": "8c0e…",
   "revision": 0,
   "action": "accept_all | reject_all | custom",
+  "trigger": "first | change | reconsent",
   "accepted": ["necessary", "analytics"],
   "rejected": ["marketing"],
   "language": "en",
