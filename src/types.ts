@@ -16,6 +16,9 @@ export type ServiceKey = TrackerId;
 /** What the visitor did, as recorded in the consent log. */
 export type ConsentAction = 'accept_all' | 'reject_all' | 'custom';
 
+/** Why the choice was made: first visit, the visitor changed it, or Kockica asked again about a new category. */
+export type ConsentTrigger = 'first' | 'change' | 'reconsent';
+
 export interface ConsentState {
   consentId: string;
   revision: number;
@@ -49,6 +52,16 @@ export interface DVConsentConfig {
    * until consent; 'basic' blocks them until consent like any other tracker.
    */
   googleMode?: 'advanced' | 'basic';
+  /**
+   * Ask again when the page offers a category the visitor has not been shown (e.g. a tracker added later through
+   * GTM). Default true. `revision` still asks everyone again regardless.
+   */
+  reconsentOnNewCategories?: boolean;
+  /**
+   * When Google Tag Manager is on the page, offer all three optional categories, so "Accept all" also covers tags
+   * added to the container later. Default true.
+   */
+  gtmOffersAllCategories?: boolean;
   /** Extra optional categories to show even without a preset (e.g. your own scripts). */
   categories?: OptionalCategory[];
   /** Send Google Consent Mode v2 signals (default + update). Default: true. */
@@ -79,7 +92,7 @@ export interface DVConsentConfig {
   /** Override or add texts per language. Merged over the built-in texts. */
   translations?: Record<string, DeepPartial<CC.Translation>>;
   /** Called after the first choice and every change. */
-  onChange?: (state: ConsentState) => void;
+  onChange?: (state: ConsentState, trigger: ConsentTrigger) => void;
 }
 
 export type DeepPartial<T> = { [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K] };

@@ -108,6 +108,8 @@ Replace `0.4` with the current major.minor (`npm view @datavallis/consent versio
 - Google tags stay loaded but cookieless until consent (`googleMode: 'advanced'`, default). Set `googleMode: 'basic'`
   only if the owner asks.
 - Remove trackers the owner says are not used.
+- Tell the owner: when marketing later adds a known tracker (or anything through GTM), Kockica asks visitors again by
+  itself; no developer and no `revision` bump needed. Only unknown scripts pasted into HTML need tagging.
 
 ## 5. Policy pages and footer
 

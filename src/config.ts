@@ -28,6 +28,8 @@ export interface ResolvedConfig {
   explicitCategories: OptionalCategory[];
   autoBlock: boolean;
   googleMode: 'advanced' | 'basic';
+  reconsentOnNewCategories: boolean;
+  gtmOffersAllCategories: boolean;
   consentMode: boolean;
   logEndpoint: string | null;
   revision: number;
@@ -102,6 +104,8 @@ export function resolveConfig(config: DVConsentConfig): ResolvedConfig {
     explicitCategories: OPTIONAL_CATEGORIES.filter((c) => (config.categories ?? []).includes(c)),
     autoBlock: config.autoBlock ?? true,
     googleMode: config.googleMode === 'basic' ? 'basic' : 'advanced',
+    reconsentOnNewCategories: config.reconsentOnNewCategories ?? true,
+    gtmOffersAllCategories: config.gtmOffersAllCategories ?? true,
     consentMode: config.consentMode ?? true,
     logEndpoint,
     revision,
@@ -125,8 +129,10 @@ export function withDetected(resolved: ResolvedConfig, detected: readonly Servic
   const services = [...new Set([...resolved.services, ...detected])];
   const wanted = new Set<OptionalCategory>([...resolved.explicitCategories, ...services.map((s) => SERVICE_PRESETS[s].category)]);
   if (services.includes('gtm')) {
+    // A tag manager can add anything later; with gtmOffersAllCategories "Accept all" covers it in advance (ADR-025).
     wanted.add('analytics');
     wanted.add('marketing');
+    if (resolved.gtmOffersAllCategories) wanted.add('functional');
   }
   return { ...resolved, services, categories: OPTIONAL_CATEGORIES.filter((c) => wanted.has(c)) };
 }
@@ -154,6 +160,7 @@ export interface Callbacks {
   onFirstConsent: CC.CookieConsentConfig['onFirstConsent'];
   onConsent: CC.CookieConsentConfig['onConsent'];
   onChange: CC.CookieConsentConfig['onChange'];
+  onModalHide?: CC.CookieConsentConfig['onModalHide'];
 }
 
 /**
@@ -253,5 +260,6 @@ export function buildCookieConsentConfig(
     onFirstConsent: callbacks.onFirstConsent,
     onConsent: callbacks.onConsent,
     onChange: callbacks.onChange,
+    onModalHide: callbacks.onModalHide,
   };
 }

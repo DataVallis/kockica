@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kockica — re-consent demo</title>
+    <!--
+      Re-consent demo (ADR-025). Query parameters simulate a site whose tags change over time:
+        ?pixel=1  the page also has Meta Pixel (as if marketing added it through GTM)
+        ?off=1    data-reconsent-on-new-categories="false"
+        ?site=x   data-site-id (separate log records per test)
+      Visit without ?pixel, choose, then visit with ?pixel=1: Kockica asks again about advertising.
+    -->
+    <script>
+      (function () {
+        var q = new URLSearchParams(location.search);
+        var attrs = [
+          'src="../dist/kockica.min.js"',
+          'data-site-id="' + (q.get('site') || 'demo-reconsent').replace(/[^a-z0-9-]/gi, '') + '"',
+          'data-controller="Example Ltd., Ljubljana"',
+          'data-policy-url="/cookie-policy"',
+          'data-languages="en"',
+          'data-log-endpoint="' + location.origin + '/log"',
+        ];
+        if (q.get('off') === '1') attrs.push('data-reconsent-on-new-categories="false"');
+        document.write('<script ' + attrs.join(' ') + '><\/script>');
+      })();
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TEST"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-TEST');
+      if (new URLSearchParams(location.search).get('pixel') === '1') {
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+        document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '000000000000000');
+      }
+    </script>
+    <style>body { font: 16px/1.5 system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; }</style>
+  </head>
+  <body>
+    <h1>Re-consent demo</h1>
+    <p><a href="?">Page with Google Analytics</a> · <a href="?pixel=1">Same page + Meta Pixel</a></p>
+    <p><a href="#" data-kockica-preferences>Cookie settings</a></p>
+  </body>
+</html>

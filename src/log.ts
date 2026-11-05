@@ -1,4 +1,4 @@
-import type { ConsentState } from './types';
+import type { ConsentState, ConsentTrigger } from './types';
 
 declare const __KOCKICA_VERSION__: string;
 
@@ -14,6 +14,8 @@ export interface ConsentLogRecord {
   consentId: string;
   revision: number;
   action: ConsentState['action'];
+  /** first visit, a change by the visitor, or Kockica asking again about a new category. */
+  trigger: ConsentTrigger;
   accepted: string[];
   rejected: string[];
   language: string;
@@ -23,12 +25,18 @@ export interface ConsentLogRecord {
   sdkVersion: string;
 }
 
-export function buildLogRecord(siteId: string, state: ConsentState, location: Pick<Location, 'origin' | 'pathname'>): ConsentLogRecord {
+export function buildLogRecord(
+  siteId: string,
+  state: ConsentState,
+  location: Pick<Location, 'origin' | 'pathname'>,
+  trigger: ConsentTrigger = 'first',
+): ConsentLogRecord {
   return {
     siteId,
     consentId: state.consentId,
     revision: state.revision,
     action: state.action,
+    trigger,
     accepted: [...state.accepted],
     rejected: [...state.rejected],
     language: state.language,

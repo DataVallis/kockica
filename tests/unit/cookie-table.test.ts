@@ -102,8 +102,8 @@ describe('detected trackers in the banner', () => {
     expect(withDetected(base, ['ga4', 'youtube', 'vimeo']).categories).toEqual(['functional', 'analytics', 'marketing']);
   });
 
-  it('Google Tag Manager brings analytics and marketing', () => {
-    expect(withDetected(base, ['gtm']).categories).toEqual(['analytics', 'marketing']);
+  it('Google Tag Manager brings every category (gtmOffersAllCategories, ADR-025)', () => {
+    expect(withDetected(base, ['gtm']).categories).toEqual(['functional', 'analytics', 'marketing']);
   });
 
   it('keeps categories the site listed itself', () => {

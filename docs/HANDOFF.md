@@ -31,6 +31,7 @@ Package only. Demo: `npm run demo` → http://localhost:4321/demo/. CDN after pu
 `https://cdn.jsdelivr.net/npm/@datavallis/consent@0.1/dist/kockica.min.js`.
 
 ## Done
+- 2026-11-05 — 0.5.0 (PR `feat/auto-reconsent`): automatic re-consent on new categories, GTM offers every category, log `trigger` (ADR-025). 289 unit + 98 E2E green. 0.4.1: credit links to datavallis.com/kockica.
 - 2026-11-04 — 0.4.0 (PR `feat/nordic-languages`): sv, fi, nb packs; `no`/`nn` → `nb`. 280 unit + 88 E2E green. Merge publishes automatically.
 - 2026-11-04 — 0.3.2 (PR `docs/agents-md`): `AI-INSTALL.md` in the package, linked from README, for AI agents installing Kockica on a site. Merging it is the first automatic release (ADR-024).
 - 2026-11-04 — 0.3.1 published by the owner (manually). Trusted publishing connected (DataVallis/kockica, release.yml, npm publish allowed); first release through it: the next version bump merged into `dev` (merge = release, ADR-024). Beachrex integration prompt handed to the owner's dev agent (remove CookieYes, install Kockica).
