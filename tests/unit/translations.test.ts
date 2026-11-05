@@ -87,6 +87,7 @@ describe('buildTranslation', () => {
     expect(t.consentModal.footer).toContain('href="https://example.com/cookies">Politika piškotkov</a>');
     expect(t.consentModal.footer).toContain('rel="nofollow noopener"');
     expect(t.consentModal.footer).toContain('Data Vallis');
+    expect(t.consentModal.footer).toContain('href="https://datavallis.com/kockica?utm_source=kockica&amp;utm_medium=banner"');
   });
 
   it('drops the credit when branding is off', () => {
