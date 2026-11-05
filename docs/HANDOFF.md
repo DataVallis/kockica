@@ -52,7 +52,7 @@ Package only. Demo: `npm run demo` → http://localhost:4321/demo/. CDN after pu
 4. Lawyer review of the sl/en banner texts (`src/translations/sl.ts`, `en.ts`).
 5. Confirm working mode A/B and the `respectGpc` default (ADR-013).
 6. Approve the dependencies listed in the TASK-001 feedback.
-7. Later: DNS for `kockica.datavallis.com` (docs + demo page), then switch `CREDIT_URL`.
+7. `CREDIT_URL` points to https://datavallis.com/kockica (0.4.1). A `kockica.datavallis.com` subdomain is not needed for now.
 
 ## Parked ideas
 Cookie scanner, dashboard, IAB TCF, geo-targeting (from the original CookieYes-style plan).

@@ -60,10 +60,10 @@ export function joinPurposes(items: string[], and: string): string {
 }
 
 /** Credit link. Switch to https://kockica.datavallis.com/ once that subdomain is live (HANDOFF owner action). */
-export const CREDIT_URL = 'https://datavallis.com/?utm_source=kockica&utm_medium=banner';
+export const CREDIT_URL = 'https://datavallis.com/kockica?utm_source=kockica&utm_medium=banner';
 
 export function brandingHtml(texts: LanguageTexts): string {
-  return `<span class="kockica-credit">${escapeHtml(texts.poweredBy)} <a href="${CREDIT_URL}" target="_blank" rel="nofollow noopener">Kockica</a> · Data Vallis</span>`;
+  return `<span class="kockica-credit">${escapeHtml(texts.poweredBy)} <a href="${escapeHtml(CREDIT_URL)}" target="_blank" rel="nofollow noopener">Kockica</a> · Data Vallis</span>`;
 }
 
 /** Turn plain language texts into a vanilla-cookieconsent translation. */

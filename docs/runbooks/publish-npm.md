@@ -50,5 +50,5 @@ https://cdn.jsdelivr.net/npm/@datavallis/consent@0.1/dist/kockica.min.js
 `style.css` is loaded from the same folder by the script.
 
 ## 5. Later: kockica.datavallis.com
-A DNS record for the subdomain pointing at a static page (docs + demo). When it is live, change `CREDIT_URL` in
+A DNS record for the subdomain pointing at a static page (docs + demo). (Superseded in 0.4.1: `CREDIT_URL` points to datavallis.com/kockica.) When it is live, change `CREDIT_URL` in
 `src/translations/index.ts` to `https://kockica.datavallis.com/` (one line, next release).

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 — 2026-11-05
+- The "Powered by Kockica" credit links to https://datavallis.com/kockica (was the Data Vallis home page); URL now
+  HTML-escaped in the link.
+
 ## 0.4.0 — 2026-11-04
 - New languages: Swedish (`sv`), Finnish (`fi`), Norwegian Bokmål (`nb`) — 22 built in. Drafts for native-speaker /
   lawyer review.
