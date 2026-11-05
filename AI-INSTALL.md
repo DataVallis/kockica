@@ -85,7 +85,7 @@ First element in `<head>`:
 
 ```html
 <script
-  src="https://cdn.jsdelivr.net/npm/@datavallis/consent@0.4/dist/kockica.min.js"
+  src="https://cdn.jsdelivr.net/npm/@datavallis/consent@0.5/dist/kockica.min.js"
   data-site-id="my-site"
   data-controller="Example Ltd., Ljubljana"
   data-policy-url="/cookie-policy"
@@ -93,7 +93,7 @@ First element in `<head>`:
 ></script>
 ```
 
-Replace `0.4` with the current major.minor (`npm view @datavallis/consent version`). On multilingual sites, output the page's own policy URL in
+Replace `0.5` with the current major.minor (`npm view @datavallis/consent version`). On multilingual sites, output the page's own policy URL in
 `data-policy-url` from the template. List only languages the site really has.
 
 ## 4. Trackers and embeds

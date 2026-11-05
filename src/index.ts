@@ -1,4 +1,5 @@
 import * as CookieConsent from 'vanilla-cookieconsent';
+import { warnIfAdsWithoutTcf } from './ads-warning';
 import { startAutoBlocking } from './autoblock';
 import { buildCookieConsentConfig, COOKIE_NAME, offeredCategories, pickLanguage, resolveConfig, withDetected } from './config';
 import { buildCookieRows, renderCookieTables, TABLE_ATTRIBUTE, visibleCookieNames, type CookieRows } from './cookie-table';
@@ -87,6 +88,7 @@ export function initConsent(config: DVConsentConfig): DVConsentApi {
           if (!ready) return;
           if (!effective.services.includes(tracker.id)) effective = { ...effective, services: [...effective.services, tracker.id] };
           renderTables();
+          if (tracker.id === 'googleAds') warnIfAdsWithoutTcf();
           // A tracker added after start (GTM, a widget, a client-side route) may bring a category the banner does
           // not offer yet: rebuild the banner with it and, if the visitor already chose, ask about it (ADR-025).
           const next = withDetected(resolved, blocker?.detected() ?? []);
@@ -177,6 +179,7 @@ export function initConsent(config: DVConsentConfig): DVConsentApi {
   onDomReady(() => void textsReady.then(start));
 
   function start(): void {
+    warnIfAdsWithoutTcf();
     effective = withDetected(resolved, blocker?.detected() ?? []);
     offered = offeredCategories(effective);
     const ccConfig = buildCookieConsentConfig(

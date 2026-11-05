@@ -5,8 +5,10 @@ Kockica finds the trackers on the page, blocks them until the visitor agrees, bu
 cookie table for your policy page by itself. GDPR / ePrivacy / ZEKom-2 ready, Google Consent Mode v2 built in.
 Built on the MIT-licensed [vanilla-cookieconsent](https://github.com/orestbida/cookieconsent) (see `NOTICE`).
 
-> Default texts are drafts and must be reviewed by a data-protection lawyer before commercial use.
-> This package helps you comply; it is not legal advice.
+> **Legal notice.** Kockica is a technical tool, not legal advice, and using it does not by itself make a website
+> compliant. The site operator, as controller, is responsible for its configuration, texts and policies. The default
+> texts are templates (not reviewed by a lawyer); have them reviewed before commercial use. Provided "as is" under the
+> MIT licence, without warranty.
 
 ## Installing with an AI agent
 
@@ -20,7 +22,7 @@ First thing in `<head>`, before any other tag:
 
 ```html
 <script
-  src="https://cdn.jsdelivr.net/npm/@datavallis/consent@0.4/dist/kockica.min.js"
+  src="https://cdn.jsdelivr.net/npm/@datavallis/consent@0.5/dist/kockica.min.js"
   data-site-id="my-site"
   data-controller="Example Ltd., Ljubljana"
   data-policy-url="/cookie-policy"
@@ -64,6 +66,13 @@ Kockica does not know are not blocked automatically; tag them the same way.
 
 The cookie table shows what Kockica knows about the page it runs on. Tags that appear on only some pages are listed once
 a visitor has them in the browser, or when you add them to `services`.
+
+### Not for personalised Google ads
+
+Kockica is **not a Google-certified CMP** and does not implement **IAB TCF**. Google requires one for personalised
+AdSense, Ad Manager and AdMob ads to visitors in the EEA, UK and Switzerland; without it they get only
+non-personalised or limited ads. When a page loads AdSense or Ad Manager, Kockica says so in the browser console.
+Google Analytics, Google Ads conversion tracking and remarketing tags work normally through Consent Mode v2.
 
 ## Tagging elements yourself (optional)
 

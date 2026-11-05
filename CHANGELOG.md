@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1 — 2026-11-05
+- Console warning when a page loads Google AdSense or Ad Manager: Kockica is not a Google-certified CMP / IAB TCF, so
+  personalised ads in the EEA, UK and Switzerland need another CMP. README section "Not for personalised Google ads".
+- README legal notice: technical tool, not legal advice, no compliance guarantee, templates to be reviewed.
+- CDN snippets in README and AI-INSTALL.md use `@0.5`.
+
 ## 0.5.0 — 2026-11-05
 - **Automatic re-consent:** when the page offers a category the visitor has not been shown (e.g. a tracker added later
   through GTM, on load or after start), the banner appears again; earlier choices stay, the new category starts off.
