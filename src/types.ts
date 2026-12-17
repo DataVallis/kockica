@@ -85,6 +85,12 @@ export interface DVConsentConfig {
   revisitButton?: boolean;
   /** Corner of the floating button. Default: 'left'. */
   revisitPosition?: 'left' | 'right';
+  /**
+   * Show the banner and the floating button when the page is inside an iframe, e.g. a site editor's live preview.
+   * Default: false — a framed page shows nothing and stays deny-by-default (trackers stay blocked); a stored
+   * choice still applies, and `show()` / `showPreferences()` / `data-kockica-preferences` links still work.
+   */
+  showInFrames?: boolean;
   /** Show the "Kockica · Data Vallis" credit in the banner footer. Default: true. */
   branding?: boolean;
   /** Honour the browser's Global Privacy Control signal. Default: false. */

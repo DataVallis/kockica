@@ -1,4 +1,4 @@
-import { buildCookieConsentConfig, deepMerge, DVConsentConfigError, pickLanguage, resolveConfig } from '../../src/config';
+import { buildCookieConsentConfig, deepMerge, DVConsentConfigError, isFramed, pickLanguage, quietInFrame, resolveConfig } from '../../src/config';
 import { loadLanguage } from '../../src/translations';
 import type { DVConsentConfig } from '../../src/types';
 
@@ -186,5 +186,37 @@ describe('deepMerge', () => {
   });
   it('returns the base for an undefined override', () => {
     expect(deepMerge({ a: 1 }, undefined)).toEqual({ a: 1 });
+  });
+});
+
+describe('framed pages (editor preview)', () => {
+  it('isFramed: top window is not framed, a child or a cross-origin parent is', () => {
+    const top = {} as Window;
+    expect(isFramed(Object.assign(top, { self: top, top }))).toBe(false);
+    expect(isFramed({ self: {}, top: {} } as unknown as Window)).toBe(true);
+    const crossOrigin = {
+      self: {},
+      get top(): Window {
+        throw new Error('SecurityError');
+      },
+    } as unknown as Window;
+    expect(isFramed(crossOrigin)).toBe(true);
+  });
+
+  it('a framed page shows no banner, no floating button and no re-consent prompt', () => {
+    const quiet = quietInFrame(resolveConfig(base), true);
+    expect(quiet.autoShow).toBe(false);
+    expect(quiet.revisitButton).toBe(false);
+    expect(quiet.reconsentOnNewCategories).toBe(false);
+    expect(buildCookieConsentConfig(quiet, noop).autoShow).toBe(false);
+    // Deny-by-default stays: optional categories are still off.
+    expect(buildCookieConsentConfig(quietInFrame(resolveConfig({ ...base, services: ['ga4'] }), true), noop).categories.analytics?.enabled).toBe(false);
+  });
+
+  it('a top-level page, or showInFrames: true, keeps the banner', () => {
+    expect(buildCookieConsentConfig(quietInFrame(resolveConfig(base), false), noop).autoShow).toBe(true);
+    const shown = quietInFrame(resolveConfig({ ...base, showInFrames: true }), true);
+    expect(shown.autoShow).toBe(true);
+    expect(shown.revisitButton).toBe(true);
   });
 });

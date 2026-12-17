@@ -29,6 +29,7 @@ export function configFromScript(el: HTMLScriptElement): DVConsentConfig {
   if (d.layout === 'bar' || d.layout === 'box') config.layout = d.layout;
   if (d.consentMode === 'false') config.consentMode = false;
   if (d.revisitButton === 'false') config.revisitButton = false;
+  if (d.showInFrames === 'true') config.showInFrames = true;
   if (d.revisitPosition === 'right') config.revisitPosition = 'right';
   if (d.branding === 'false') config.branding = false;
   if (d.respectGpc === 'true') config.respectGpc = true;

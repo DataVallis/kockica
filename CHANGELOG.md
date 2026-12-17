@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.2 — 2026-12-17
+- **No banner inside iframes:** a page shown in an iframe (e.g. a site editor's live preview) shows no banner, no
+  floating button and no re-consent prompt. Nothing is unblocked: without a stored choice the framed page stays
+  deny-by-default. Option `showInFrames` (default `false`; CDN `data-show-in-frames="true"`) brings the old behaviour
+  back. ADR-026.
+
 ## 0.5.1 — 2026-11-05
 - Console warning when a page loads Google AdSense or Ad Manager: Kockica is not a Google-certified CMP / IAB TCF, so
   personalised ads in the EEA, UK and Switzerland need another CMP. README section "Not for personalised Google ads".

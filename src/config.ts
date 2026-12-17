@@ -38,6 +38,9 @@ export interface ResolvedConfig {
   layout: 'box' | 'bar';
   position: string;
   revisitButton: boolean;
+  /** Show the banner on its own (false when the page is framed and showInFrames is off). */
+  autoShow: boolean;
+  showInFrames: boolean;
   revisitPosition: 'left' | 'right';
   branding: boolean;
   respectGpc: boolean;
@@ -114,6 +117,8 @@ export function resolveConfig(config: DVConsentConfig): ResolvedConfig {
     layout,
     position: config.position ?? (layout === 'bar' ? 'bottom' : 'bottom left'),
     revisitButton: config.revisitButton ?? true,
+    autoShow: true,
+    showInFrames: config.showInFrames ?? false,
     revisitPosition: config.revisitPosition === 'right' ? 'right' : 'left',
     branding: config.branding ?? true,
     respectGpc: config.respectGpc ?? false,
@@ -232,7 +237,7 @@ export function buildCookieConsentConfig(
   return {
     mode: 'opt-in',
     revision: resolved.revision,
-    autoShow: true,
+    autoShow: resolved.autoShow,
     manageScriptTags: true,
     autoClearCookies: true,
     hideFromBots: true,
@@ -262,4 +267,22 @@ export function buildCookieConsentConfig(
     onChange: callbacks.onChange,
     onModalHide: callbacks.onModalHide,
   };
+}
+
+/** True when the page runs inside an iframe (a cross-origin parent throws on access, which also means framed). */
+export function isFramed(win: Window = window): boolean {
+  try {
+    return win.self !== win.top;
+  } catch {
+    return true;
+  }
+}
+
+/**
+ * A framed page (e.g. an editor's live preview) shows no banner, no floating button and no re-consent prompt unless
+ * showInFrames is on. Nothing is unblocked: without a stored choice the page stays deny-by-default.
+ */
+export function quietInFrame(resolved: ResolvedConfig, framed: boolean): ResolvedConfig {
+  if (!framed || resolved.showInFrames) return resolved;
+  return { ...resolved, autoShow: false, revisitButton: false, reconsentOnNewCategories: false };
 }

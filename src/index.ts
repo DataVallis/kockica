@@ -1,7 +1,16 @@
 import * as CookieConsent from 'vanilla-cookieconsent';
 import { warnIfAdsWithoutTcf } from './ads-warning';
 import { startAutoBlocking } from './autoblock';
-import { buildCookieConsentConfig, COOKIE_NAME, offeredCategories, pickLanguage, resolveConfig, withDetected } from './config';
+import {
+  buildCookieConsentConfig,
+  COOKIE_NAME,
+  isFramed,
+  offeredCategories,
+  pickLanguage,
+  quietInFrame,
+  resolveConfig,
+  withDetected,
+} from './config';
 import { buildCookieRows, renderCookieTables, TABLE_ATTRIBUTE, visibleCookieNames, type CookieRows } from './cookie-table';
 import { setConsentModeDefaults, updateConsentMode } from './consent-mode';
 import { applyIframes } from './iframes';
@@ -45,7 +54,8 @@ export function initConsent(config: DVConsentConfig): DVConsentApi {
     console.warn('[@datavallis/consent] initConsent() was already called; returning the existing instance.');
     return api;
   }
-  const resolved = resolveConfig(config);
+  // In an iframe (e.g. a site editor's preview) the banner stays hidden unless showInFrames is on.
+  const resolved = quietInFrame(resolveConfig(config), isFramed());
   if (resolved.consentMode) setConsentModeDefaults();
 
   // What the visitor allowed so far (read straight from the cookie, before the engine starts).

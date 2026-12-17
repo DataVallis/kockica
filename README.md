@@ -205,6 +205,7 @@ shown on until the next full page load.
 | `cookieDomain` | current host | `.example.com` shares consent across subdomains |
 | `layout` / `position` | `'box'` / `'bottom left'` | `'bar'` / `'bottom'` |
 | `revisitButton` | `true` | Small floating settings button |
+| `showInFrames` | `false` | Show the banner and button when the page is inside an iframe (CDN: `data-show-in-frames="true"`). Off: a framed page, e.g. a site editor's live preview, shows nothing and stays deny-by-default |
 | `revisitPosition` | `'left'` | `'right'` |
 | `branding` | `true` | "Powered by Kockica · Data Vallis" credit in the banner footer (nofollow) |
 | `respectGpc` | `false` | Honour Global Privacy Control |
