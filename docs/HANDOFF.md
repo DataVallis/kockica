@@ -31,6 +31,7 @@ Package only. Demo: `npm run demo` → http://localhost:4321/demo/. CDN after pu
 `https://cdn.jsdelivr.net/npm/@datavallis/consent@0.1/dist/kockica.min.js`.
 
 ## Done
+- 2026-12-26 — 0.5.2 (PR `feat/compact-mobile-banner`): compact first layer on phones (Accept/Reject in one row). 293 unit + 116 E2E green. US no-banner mode discussed and dropped by the owner.
 - 2026-11-05 — 0.5.1 (PR `feat/legal-notice-adsense`): console warning for AdSense / Ad Manager (no TCF), README legal notice, snippets `@0.5`. Terms of Service draft for paid services is a Claude Doc (owner: lawyer review).
 - 2026-11-05 — 0.5.0 (PR `feat/auto-reconsent`): automatic re-consent on new categories, GTM offers every category, log `trigger` (ADR-025). 289 unit + 98 E2E green. 0.4.1: credit links to datavallis.com/kockica.
 - 2026-11-04 — 0.4.0 (PR `feat/nordic-languages`): sv, fi, nb packs; `no`/`nn` → `nb`. 280 unit + 88 E2E green. Merge publishes automatically.

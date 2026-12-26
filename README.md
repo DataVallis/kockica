@@ -51,6 +51,8 @@ On your cookie policy page, add the table:
   same tables appear in the banner's settings. Purposes and durations are localised.
 - **Compliant defaults:** opt-in, no pre-ticked boxes, *Accept all* / *Reject all* / *Settings* on the first layer with
   identical styling (EDPB Cookie Banner Taskforce), controller and purposes named on the first layer (ZEKom-2, art. 225/1).
+- **Compact on phones:** Accept all and Reject all side by side, Settings below; the banner takes about 40% of a
+  typical phone screen instead of half.
 - **Withdrawal** as easy as consent: a small single-colour button (Data Vallis cubes) or your own footer link.
 - **Consent log** (optional): one record per choice sent to your endpoint, with no IP or other personal data from the browser.
 - **22 languages built in:** en, sl, de, hr, it, fr, es, pt, nl, da, pl, cs, sk, hu, bg, uk, ru, el, sq, sv, fi, nb (`no` / `nn` pages get Bokmål). A page loads only

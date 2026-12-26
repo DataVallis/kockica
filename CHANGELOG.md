@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.2 — 2026-12-26
+- Compact banner on phones: Accept all and Reject all side by side with the same size and style, Settings below,
+  tighter spacing and slightly smaller text; buttons stay at least 44 px high. Takes 39% of a Pixel 7 screen (was
+  50%) and 61% of an iPhone SE (was 84%). Desktop unchanged. Sites that shrank the banner with their own CSS can
+  remove it.
+
 ## 0.5.1 — 2026-11-05
 - Console warning when a page loads Google AdSense or Ad Manager: Kockica is not a Google-certified CMP / IAB TCF, so
   personalised ads in the EEA, UK and Switzerland need another CMP. README section "Not for personalised Google ads".
