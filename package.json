@@ -3,8 +3,15 @@
   "version": "0.5.2",
   "description": "Data Vallis cookie consent: GDPR / ZEKom-2 ready banner, Google Consent Mode v2, service presets and consent log, built on vanilla-cookieconsent.",
   "license": "MIT",
+  "homepage": "https://datavallis.com/kockica",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DataVallis/kockica.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DataVallis/kockica/issues"
+  },
   "author": "Data Vallis d.o.o. <https://datavallis.com>",
-  "homepage": "https://datavallis.com",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
