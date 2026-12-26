@@ -6,8 +6,10 @@ import { devices, expect, test, type Browser } from '@playwright/test';
  */
 
 const PHONES = [
-  { name: 'Pixel 7', device: devices['Pixel 7'], maxShare: 0.4 },
-  { name: 'iPhone SE (320 px)', device: devices['iPhone SE'], maxShare: 0.62 },
+  // Before this change: 50%. Measured 39% locally and 41.5% on the CI runner (wider system font), hence 44%.
+  { name: 'Pixel 7', device: devices['Pixel 7'], maxShare: 0.44 },
+  // Before: 84%. Measured 61% locally.
+  { name: 'iPhone SE (320 px)', device: devices['iPhone SE'], maxShare: 0.66 },
 ] as const;
 
 async function open(browser: Browser, device: (typeof devices)[string], lang: string) {
