@@ -29,13 +29,17 @@ by the agent.
 Palette comes from the cubes mark: buttons `#1db682` with dark text (6.7:1), hover `#84d860`; links, toggles and focus use
 `--kockica-strong` (`#0f7a57`, 5.3:1 on white; `#84d860` in dark mode). White text on the brand teal is only 2.6:1, so it is not used.
 
-Phones (≤ 640 px): compact first layer. Accept all and Reject all side by side (same size and style), Settings below,
+Phones (≤ 640 px): compact first layer. Reject all (left) and Accept all (right) side by side, same size and style —
+visual order only (CSS `order`), keyboard and screen-reader order stay Accept, Reject; desktop keeps Accept first. Settings below,
 tighter spacing, 14 px text (13 px at ≤ 360 px); buttons ≥ 44 px high; stacked again below 300 px. Overrides
 vanilla's own mobile rules, which stack every button. Measured: Pixel 7 50 % → 39 % of the screen, iPhone SE
 84 % → 61 %. Guarded by `tests/e2e/mobile-compact.spec.ts` (height share, same row, equal size, tap height,
 no horizontal scroll, desktop unchanged).
 
 ## Revisit button
+Not mounted, and the banner not shown (`autoShow: false`), when only necessary cookies are offered
+(`hideWhenNecessaryOnly`, default true); a tracker detected later rebuilds the engine and the banner appears.
+
 `#kockica-revisit`, fixed bottom-left (or `--right` modifier via `revisitPosition`), 36×36, translucent background, no shadow.
 The icon `CUBES_SVG` in `src/revisit.ts` is the official mark from `assets/datavallis-icon-black.svg` with every fill set to
 `currentColor`, so it takes the button colour (`--kockica-revisit-color`, default `#5b6475`, 5.9:1 on white; `#aab3c5` in dark mode).

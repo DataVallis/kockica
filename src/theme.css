@@ -131,6 +131,12 @@
     margin-top: 0.5rem !important;
   }
 
+  /* Phones: Reject all on the left, Accept all on the right (owner's choice; same size and style either way).
+     Visual order only: keyboard and screen-reader order stay Accept, Reject. */
+  #cc-main .cm .cm__btn-group .cm__btn[data-role='necessary'] {
+    order: -1;
+  }
+
   #cc-main .cm .cm__btn-group .cm__btn {
     flex: 1 1 0 !important;
     min-width: 0;

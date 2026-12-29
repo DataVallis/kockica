@@ -38,6 +38,7 @@ export interface ResolvedConfig {
   layout: 'box' | 'bar';
   position: string;
   revisitButton: boolean;
+  hideWhenNecessaryOnly: boolean;
   revisitPosition: 'left' | 'right';
   branding: boolean;
   respectGpc: boolean;
@@ -114,6 +115,7 @@ export function resolveConfig(config: DVConsentConfig): ResolvedConfig {
     layout,
     position: config.position ?? (layout === 'bar' ? 'bottom' : 'bottom left'),
     revisitButton: config.revisitButton ?? true,
+    hideWhenNecessaryOnly: config.hideWhenNecessaryOnly ?? true,
     revisitPosition: config.revisitPosition === 'right' ? 'right' : 'left',
     branding: config.branding ?? true,
     respectGpc: config.respectGpc ?? false,
@@ -232,7 +234,8 @@ export function buildCookieConsentConfig(
   return {
     mode: 'opt-in',
     revision: resolved.revision,
-    autoShow: true,
+    // Only necessary cookies: nothing to choose, so no banner until a tracker brings an optional category.
+    autoShow: !(resolved.hideWhenNecessaryOnly && resolved.categories.length === 0),
     manageScriptTags: true,
     autoClearCookies: true,
     hideFromBots: true,

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 — 2026-12-29
+- **No banner when there is nothing to choose:** a site with only necessary cookies shows no banner and no corner
+  button (the law does not require one); the cookie table and footer "Cookie settings" link still work. As soon as a
+  tracker brings an optional category, the banner appears by itself. Option `hideWhenNecessaryOnly` (default `true`;
+  `data-hide-when-necessary-only="false"` to show it anyway).
+- **Phones:** Reject all on the left, Accept all on the right (same size and style). Desktop keeps Accept all first.
+- CDN snippets in README and AI-INSTALL.md use `@0.6`.
+
 ## 0.5.2 — 2026-12-26
 - Compact banner on phones: Accept all and Reject all side by side with the same size and style, Settings below,
   tighter spacing and slightly smaller text; buttons stay at least 44 px high. Takes 39% of a Pixel 7 screen (was
