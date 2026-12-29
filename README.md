@@ -22,7 +22,7 @@ First thing in `<head>`, before any other tag:
 
 ```html
 <script
-  src="https://cdn.jsdelivr.net/npm/@datavallis/consent@0.5/dist/kockica.min.js"
+  src="https://cdn.jsdelivr.net/npm/@datavallis/consent@0.6/dist/kockica.min.js"
   data-site-id="my-site"
   data-controller="Example Ltd., Ljubljana"
   data-policy-url="/cookie-policy"
@@ -51,7 +51,9 @@ On your cookie policy page, add the table:
   same tables appear in the banner's settings. Purposes and durations are localised.
 - **Compliant defaults:** opt-in, no pre-ticked boxes, *Accept all* / *Reject all* / *Settings* on the first layer with
   identical styling (EDPB Cookie Banner Taskforce), controller and purposes named on the first layer (ZEKom-2, art. 225/1).
-- **Compact on phones:** Accept all and Reject all side by side, Settings below; the banner takes about 40% of a
+- **No banner when there is nothing to choose:** a site with only necessary cookies shows no banner; it appears by itself
+  when a tracker is added.
+- **Compact on phones:** Reject all and Accept all side by side, Settings below; the banner takes about 40% of a
   typical phone screen instead of half.
 - **Withdrawal** as easy as consent: a small single-colour button (Data Vallis cubes) or your own footer link.
 - **Consent log** (optional): one record per choice sent to your endpoint, with no IP or other personal data from the browser.
@@ -208,6 +210,7 @@ shown on until the next full page load.
 | `layout` / `position` | `'box'` / `'bottom left'` | `'bar'` / `'bottom'` |
 | `revisitButton` | `true` | Small floating settings button |
 | `revisitPosition` | `'left'` | `'right'` |
+| `hideWhenNecessaryOnly` | `true` | With only necessary cookies, show no banner and no corner button (appears by itself once a tracker is added) |
 | `branding` | `true` | "Powered by Kockica · Data Vallis" credit in the banner footer (nofollow) |
 | `respectGpc` | `false` | Honour Global Privacy Control |
 | `translations` | — | Per-language overrides, merged over built-in texts |

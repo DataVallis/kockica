@@ -83,6 +83,11 @@ export interface DVConsentConfig {
    * With false, give visitors another always-visible way, e.g. a footer link with `data-kockica-preferences`.
    */
   revisitButton?: boolean;
+  /**
+   * With only necessary cookies there is nothing to accept or reject: show no banner and no corner button (the law
+   * does not require one). It appears by itself once a tracker brings an optional category. Default true.
+   */
+  hideWhenNecessaryOnly?: boolean;
   /** Corner of the floating button. Default: 'left'. */
   revisitPosition?: 'left' | 'right';
   /** Show the "Kockica · Data Vallis" credit in the banner footer. Default: true. */

@@ -105,7 +105,9 @@ export function initConsent(config: DVConsentConfig): DVConsentApi {
     if (resolved.consentMode) updateConsentMode(current.accepted);
     renderIframes(current.accepted, currentLanguage());
     renderTables();
-    if (resolved.revisitButton) {
+    const nothingToChoose = resolved.hideWhenNecessaryOnly && offered.length === 1;
+    if (nothingToChoose) unmountRevisitButton();
+    else if (resolved.revisitButton) {
       const button = mountRevisitButton(textsFor(currentLanguage()).revisitLabel, () => CookieConsent.showPreferences());
       button.classList.toggle('kockica-revisit--right', resolved.revisitPosition === 'right');
     }

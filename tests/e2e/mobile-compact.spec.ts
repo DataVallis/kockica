@@ -44,6 +44,7 @@ test.describe('compact banner on phones', () => {
       const reject = (await page.locator('#cc-main .cm__btn[data-role="necessary"]').boundingBox())!;
       const settings = (await page.locator('#cc-main .cm__btn[data-role="show"]').boundingBox())!;
       expect(Math.abs(accept.y - reject.y)).toBeLessThan(1); // same row
+      expect(reject.x).toBeLessThan(accept.x); // phones: Reject left, Accept right (owner's choice)
       expect(Math.abs(accept.width - reject.width)).toBeLessThan(1); // same size
       expect(Math.abs(accept.height - reject.height)).toBeLessThan(1);
       for (const b of [accept, reject, settings]) expect(b.height).toBeGreaterThanOrEqual(44);
@@ -58,7 +59,7 @@ test.describe('compact banner on phones', () => {
     const { context, page } = await open(browser, { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } }, 'en');
     const accept = (await page.locator('#cc-main .cm__btn[data-role="all"]').boundingBox())!;
     const reject = (await page.locator('#cc-main .cm__btn[data-role="necessary"]').boundingBox())!;
-    expect(reject.y).toBeGreaterThan(accept.y + accept.height - 1);
+    expect(reject.y).toBeGreaterThan(accept.y + accept.height - 1); // desktop keeps Accept first
     await context.close();
   });
 });

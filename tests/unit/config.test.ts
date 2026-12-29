@@ -188,3 +188,20 @@ describe('deepMerge', () => {
     expect(deepMerge({ a: 1 }, undefined)).toEqual({ a: 1 });
   });
 });
+
+describe('sites with only necessary cookies', () => {
+  const noop = { onFirstConsent: () => {}, onConsent: () => {}, onChange: () => {} };
+  const base = { siteId: 's', controller: { name: 'Example Ltd.' }, policyUrl: '/p' };
+
+  it('do not show the banner by itself (nothing to accept or reject)', () => {
+    expect(buildCookieConsentConfig(resolveConfig(base), noop).autoShow).toBe(false);
+  });
+
+  it('show it as soon as an optional category is offered', () => {
+    expect(buildCookieConsentConfig(resolveConfig({ ...base, categories: ['analytics'] }), noop).autoShow).toBe(true);
+  });
+
+  it('can be told to show it anyway', () => {
+    expect(buildCookieConsentConfig(resolveConfig({ ...base, hideWhenNecessaryOnly: false }), noop).autoShow).toBe(true);
+  });
+});

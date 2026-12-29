@@ -1,6 +1,6 @@
 {
   "name": "@datavallis/consent",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "description": "Data Vallis cookie consent: GDPR / ZEKom-2 ready banner, Google Consent Mode v2, service presets and consent log, built on vanilla-cookieconsent.",
   "license": "MIT",
   "homepage": "https://datavallis.com/kockica",
